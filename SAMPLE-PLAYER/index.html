@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>LD01-U02 Building trust — full unit (51 screens) | Keyway Training Consult Ltd</title>
+<style>
+/* ============================================================
+   SAGACIA Course Player — LD01-U02 Building trust (SAGACIA CATALYST CONSULTING / KEYWAY TRAINING CONSULT LTD)
+   Premium Edition v2 — curated frame, frosted-glass chrome
+   Zero external dependencies (system fonts only)
+   ============================================================ */
+
+:root{
+  --primary:#11406E;--primary-dark:#0E2A47;
+  --accent:#195D9C;--accent-deep:#11406E;--accent-soft:#E8F1F9;--accent-glow:#195D9C;
+  --surface:#F7F9FC;--ink:#17222E;--ink-soft:#33414F;
+  --success:#2E7D32;--success-soft:#E6F2E7;
+  --danger:#C62828;--danger-soft:#FBEAEA;
+  --white:#FFFFFF;--gray100:#F3F4F6;--gray200:#E7E9EE;--gray300:#D3DCE6;
+  --gray400:#9CA3AF;--gray500:#6B7280;--gray600:#4B5563;--gray700:#374151;
+  --radius:12px;--radius-lg:16px;
+  --hairline:1px solid rgba(23,34,46,.08);
+  --hairline-dark:1px solid rgba(255,255,255,.12);
+  --shadow:0 1px 2px rgba(23,34,46,.05),0 4px 14px rgba(23,34,46,.07);
+  --shadow-lg:0 10px 30px rgba(23,34,46,.12),0 2px 8px rgba(23,34,46,.08);
+  --font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --transition:0.35s var(--ease);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;font-family:var(--font)}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(130% 130% at 50% 0%, #11406E 0%, #0E2A47 55%, #081C31 100%);
+}
+button{font-family:inherit}
+
+/* ── Canvas — the curated frame ── */
+#canvas-wrap{
+  position:relative;width:1280px;height:720px;overflow:hidden;
+  background:var(--surface);border-radius:22px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.09),
+    0 2px 6px rgba(0,0,0,.55),
+    0 22px 48px rgba(0,0,0,.45),
+    0 64px 140px rgba(0,0,0,.6);
+}
+/* machined inner-edge sheen */
+#canvas-wrap::after{
+  content:"";position:absolute;inset:0;border-radius:22px;z-index:600;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+
+/* ── Topbar — frosted glass ── */
+.topbar{
+  position:absolute;top:0;left:0;right:0;height:56px;z-index:100;
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+  background:rgba(247,249,252,.82);backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:var(--hairline);
+}
+.topbar-logo{height:30px;width:auto;flex-shrink:0}
+.topbar-title{font-size:13px;font-weight:600;color:var(--ink-soft);letter-spacing:-.1px;
+  flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-title span{color:var(--ink);font-weight:750}
+.topbar-menu-btn{width:40px;height:40px;border:none;background:transparent;cursor:pointer;
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  transition:background .2s var(--ease),transform .2s var(--ease)}
+.topbar-menu-btn:hover{background:rgba(23,34,46,.06)}
+.topbar-menu-btn:active{transform:scale(.94)}
+.topbar-menu-btn svg{width:21px;height:21px;stroke:var(--ink);stroke-width:2;stroke-linecap:round;fill:none}
+
+/* ── Main area ── */
+.main-area{position:absolute;top:56px;bottom:68px;left:0;right:0;overflow:hidden;background:var(--surface)}
+
+/* screen transition */
+.screen-container{position:absolute;inset:0;opacity:0;transform:translateY(14px) scale(.995);
+  transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.screen-container.active{opacity:1;transform:none}
+
+/* ── Bottombar — frosted glass control deck ── */
+.bottombar{
+  position:absolute;bottom:0;left:0;right:0;height:68px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  background:rgba(247,249,252,.86);backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-top:var(--hairline);
+}
+.bb-progress{display:flex;flex-direction:column;gap:5px;min-width:170px}
+.bb-progress-bar{width:170px;height:4px;border-radius:99px;background:rgba(23,34,46,.10);overflow:hidden}
+.bb-progress-fill{height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-glow));
+  transition:width .45s var(--ease)}
+.bb-progress-text{font-size:10.5px;font-weight:600;color:var(--gray500);letter-spacing:.4px}
+.bb-nav{display:flex;align-items:center;gap:10px}
+.bb-btn{
+  display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;
+  border:none;border-radius:99px;cursor:pointer;font-size:13px;font-weight:650;letter-spacing:.1px;
+  transition:background .2s var(--ease),color .2s var(--ease),transform .15s var(--ease),box-shadow .2s var(--ease);
+}
+.bb-btn svg{width:15px;height:15px;flex-shrink:0}
+.bb-btn:active{transform:scale(.96)}
+.bb-btn[disabled]{opacity:.32;pointer-events:none}
+.bb-btn-prev{background:transparent;color:var(--ink-soft);box-shadow:inset 0 0 0 1px rgba(23,34,46,.14)}
+.bb-btn-prev:hover{background:rgba(23,34,46,.05)}
+.bb-btn-prev svg{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.bb-btn-next{background:var(--ink);color:#fff;box-shadow:0 2px 10px rgba(23,34,46,.28)}
+.bb-btn-next:hover{background:#000}
+.bb-btn-next svg{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.bb-btn-play{background:var(--accent);color:#fff;box-shadow:0 2px 12px rgba(25,93,156,.38)}
+.bb-btn-play:hover{background:var(--accent-deep)}
+.bb-btn-transcript{background:transparent;color:var(--ink-soft);box-shadow:inset 0 0 0 1px rgba(23,34,46,.14)}
+.bb-btn-transcript:hover{background:rgba(23,34,46,.05)}
+.bb-btn-transcript svg{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.narr-sheet{position:absolute;left:0;top:0;right:0;bottom:0;display:none;z-index:60;
+  background:rgba(8,28,49,.55);align-items:center;justify-content:center}
+.narr-sheet.open{display:flex}
+.narr-sheet-card{width:min(860px,92%);max-height:76%;background:#fff;border-radius:18px;
+  display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(0,0,0,.45);overflow:hidden}
+.narr-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--ink);color:#fff}
+.narr-sheet-title{font-weight:700;font-size:15px;letter-spacing:.02em}
+.narr-sheet-close{border:none;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer;flex-shrink:0}
+.narr-sheet-close:hover{background:rgba(255,255,255,.24)}
+.narr-sheet-body{padding:18px 24px;overflow-y:auto;font-size:16.5px;line-height:1.7;color:#17222E;white-space:pre-wrap}
+.narr-sheet-body::-webkit-scrollbar{width:8px}
+.narr-sheet-body::-webkit-scrollbar-thumb{background:rgba(23,34,46,.16);border-radius:99px}
+
+/* ── Drawer (course menu) ── */
+.drawer-overlay{position:absolute;inset:0;z-index:200;background:rgba(8,28,49,.42);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:348px;z-index:210;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-left:var(--hairline);box-shadow:-24px 0 60px rgba(0,0,0,.18);
+  transform:translateX(102%);transition:transform .38s var(--ease);
+  display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-header{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;border-bottom:var(--hairline)}
+.drawer-header-title{font-size:14px;font-weight:750;letter-spacing:-.1px;color:var(--ink)}
+.drawer-close{width:36px;height:36px;border:none;background:transparent;border-radius:10px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.drawer-close:hover{background:rgba(23,34,46,.06)}
+.drawer-close svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 14px 22px}
+.drawer-section{margin-top:14px}
+.drawer-section:first-child{margin-top:2px}
+.drawer-section-title{font-size:10.5px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--gray400);padding:0 10px 8px}
+.drawer-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;
+  cursor:pointer;font-size:12.5px;font-weight:550;color:var(--ink-soft);
+  border:1px solid transparent;transition:background .18s,border-color .18s}
+.drawer-item:hover{background:rgba(23,34,46,.045)}
+.drawer-item.current{background:var(--accent-soft);border-color:rgba(25,93,156,.28);color:var(--ink)}
+.drawer-item span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-item-check{width:18px;height:18px;flex-shrink:0;border-radius:50%;
+  border:1.5px solid var(--gray300);display:flex;align-items:center;justify-content:center}
+.drawer-item-check svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:3;
+  stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.drawer-item-check.visited{background:var(--success);border-color:var(--success)}
+.drawer-item-check.visited svg{opacity:1}
+.drawer-item-type{flex-shrink:0;font-size:9px;font-weight:750;letter-spacing:.8px;text-transform:uppercase;
+  padding:3px 8px;border-radius:99px;background:var(--gray100);color:var(--gray500)}
+.drawer-item-type.t-title{background:#E8F1F9;color:#11406E}
+.drawer-item-type.t-video{background:var(--accent-soft);color:var(--accent-deep)}
+.drawer-item-type.t-widget{background:#E8F1F9;color:#195D9C}
+.drawer-item-type.t-quiz{background:var(--success-soft);color:var(--success)}
+.drawer-item-type.t-resources{background:#E8F1F9;color:#195D9C}
+.drawer-item-type.t-outcomes{background:#E8F1F9;color:#11406E}
+
+/* ── Entrance animation ── */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+
+/* ============================================================
+   TITLE SCREEN — cinematic cover with curated keyline
+   ============================================================ */
+.title-screen{position:absolute;inset:0;overflow:hidden;background:#081C31}
+.title-bg{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:.52;transform:scale(1.04);animation:fadeIn 1.2s var(--ease) both}
+.title-scrim{position:absolute;inset:0;
+  background:linear-gradient(115deg,rgba(8,28,49,.92) 0%,rgba(8,28,49,.72) 42%,rgba(8,28,49,.30) 100%),
+             linear-gradient(0deg,rgba(8,28,49,.78) 0%,rgba(8,28,49,0) 34%)}
+.title-keyline{position:absolute;inset:14px;border-radius:14px;z-index:5;pointer-events:none;
+  border:1px solid rgba(255,255,255,.20);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 40px rgba(0,0,0,.22)}
+.title-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;
+  justify-content:center;padding:0 88px;max-width:100%}
+.title-logo{height:34px;width:auto;margin-bottom:30px;animation:riseIn .7s var(--ease) .05s both}
+.title-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  animation:riseIn .7s var(--ease) .12s both}
+.title-rule{display:inline-block;width:30px;height:1px;background:rgba(255,255,255,.42)}
+.title-eyebrow .title-code,.title-eyebrow{font-size:11px;font-weight:650;letter-spacing:2.6px;
+  text-transform:uppercase;color:rgba(255,255,255,.80)}
+.title-code{font-size:11px;font-weight:650;letter-spacing:2.6px;text-transform:uppercase;color:rgba(255,255,255,.80)}
+.title-heading{font-size:46px;line-height:1.07;font-weight:800;letter-spacing:-1.4px;color:#fff;
+  max-width:780px;text-wrap:balance;animation:riseIn .7s var(--ease) .2s both}
+.title-lead{margin-top:16px;font-size:16px;line-height:1.6;font-weight:450;color:rgba(255,255,255,.74);
+  max-width:600px;animation:riseIn .7s var(--ease) .3s both}
+.title-meta{display:inline-flex;align-items:stretch;margin-top:30px;border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  animation:riseIn .7s var(--ease) .4s both}
+.title-meta-item{padding:13px 26px;display:flex;flex-direction:column;gap:3px}
+.title-meta-item + .title-meta-item{border-left:1px solid rgba(255,255,255,.12)}
+.title-meta-label{font-size:9.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:rgba(255,255,255,.52)}
+.title-meta-value{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.title-cta{margin-top:32px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;
+  height:46px;padding:0 28px;border:none;border-radius:99px;cursor:pointer;
+  background:#fff;color:#111;font-size:14px;font-weight:700;letter-spacing:.1px;
+  box-shadow:0 6px 24px rgba(0,0,0,.35);
+  transition:transform .2s var(--ease),box-shadow .25s var(--ease);
+  animation:riseIn .7s var(--ease) .5s both}
+.title-cta svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;
+  stroke-linejoin:round;fill:none;transition:transform .2s var(--ease)}
+.title-cta:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,.45)}
+.title-cta:hover svg{transform:translateX(3px)}
+.title-cta:active{transform:scale(.97)}
+
+/* ============================================================
+   OUTCOMES SCREEN — crafted cards
+   ============================================================ */
+.outcomes-screen{position:absolute;inset:0;overflow-y:auto;display:flex;
+  background:
+    radial-gradient(90% 60% at 85% -10%,rgba(25,93,156,.10) 0%,rgba(25,93,156,0) 60%),
+    radial-gradient(70% 50% at 8% 110%,rgba(14,42,71,.07) 0%,rgba(14,42,71,0) 60%),
+    var(--surface)}
+.oc-inner{width:100%;max-width:1120px;margin:0 auto;padding:38px 56px 34px;
+  display:flex;flex-direction:column}
+.oc-eyebrow{display:flex;align-items:center;gap:14px;justify-content:center;
+  font-size:11px;font-weight:750;letter-spacing:2.8px;text-transform:uppercase;color:var(--accent-deep);
+  animation:riseIn .6s var(--ease) both}
+.oc-rule{display:inline-block;width:34px;height:1px;background:rgba(17,64,110,.4)}
+.oc-heading{margin-top:12px;text-align:center;font-size:34px;font-weight:800;letter-spacing:-1px;
+  color:var(--ink);animation:riseIn .6s var(--ease) .06s both}
+.oc-lead{margin-top:8px;text-align:center;font-size:14px;color:var(--gray500);font-weight:500;
+  animation:riseIn .6s var(--ease) .12s both}
+.oc-grid{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.oc-grid-dense{margin-top:24px;gap:14px}
+.oc-grid-dense .oc-card{padding:17px 17px 16px;border-radius:15px}
+.oc-grid-dense .oc-card-top{margin-bottom:11px}
+.oc-grid-dense .oc-num{min-width:34px;height:25px;font-size:11.5px}
+.oc-grid-dense .oc-check{width:22px;height:22px}
+.oc-grid-dense .oc-card-title{font-size:14.5px}
+.oc-grid-dense .oc-card-desc{margin-top:5px;font-size:12px}
+.oc-card{position:relative;background:#fff;border:1px solid rgba(23,34,46,.07);border-radius:18px;
+  padding:22px 20px 20px;box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+  animation:riseIn .6s var(--ease) both}
+.oc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.oc-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-glow))}
+.oc-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.oc-num{display:inline-flex;align-items:center;justify-content:center;
+  min-width:38px;height:28px;padding:0 10px;border-radius:99px;
+  background:var(--accent-soft);color:var(--accent-deep);
+  font-size:12.5px;font-weight:800;letter-spacing:.6px}
+.oc-check{width:24px;height:24px;border-radius:50%;background:var(--success-soft);
+  display:flex;align-items:center;justify-content:center}
+.oc-check svg{width:12px;height:12px;fill:none;stroke:var(--success);stroke-width:2.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.oc-card-title{font-size:15.5px;font-weight:750;letter-spacing:-.2px;color:var(--ink);line-height:1.35}
+.oc-card-desc{margin-top:7px;font-size:12.5px;line-height:1.6;color:var(--gray600)}
+.oc-foot{margin-top:22px;align-self:center;display:flex;align-items:center;gap:10px;
+  padding:10px 18px;border-radius:99px;background:rgba(14,42,71,.06);
+  border:1px solid rgba(14,42,71,.12);
+  font-size:12px;font-weight:600;color:var(--primary);
+  animation:riseIn .6s var(--ease) .55s both}
+.oc-foot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary);flex-shrink:0}
+
+/* ============================================================
+   PLATE SCREEN — image dominant, glass caption
+   ============================================================ */
+.plate-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#081C31}
+.plate-image-area{position:relative;flex:1;overflow:hidden}
+.plate-image-area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  animation:fadeIn .6s var(--ease) both}
+.plate-image-area img.plate-contain{object-fit:contain}
+.plate-image-area img.plate-blur{object-fit:cover;filter:blur(30px) brightness(.8) saturate(1.1);
+  transform:scale(1.2)}
+/* ── WORKSHOP BRIEFING MODE — instruction bullets over relevant workshop image ── */
+.brief-panel{position:absolute;left:26px;top:26px;bottom:26px;width:min(560px,46%);
+  display:flex;flex-direction:column;border-radius:18px;padding:22px 24px;
+  background:rgba(8,28,49,.74);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 16px 40px rgba(0,0,0,.4);animation:riseIn .55s var(--ease) .1s both;overflow:hidden}
+.brief-list{margin-top:12px;overflow-y:auto;flex:1;padding-right:6px}
+.brief-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.brief-item:last-child{border-bottom:none}
+.brief-num{width:24px;height:24px;flex-shrink:0;border-radius:8px;background:var(--accent);
+  color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.brief-text{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.92);font-weight:600}
+.brief-note{margin-top:10px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.66);font-weight:600;letter-spacing:.2px}
+.brief-list::-webkit-scrollbar{width:6px}
+.brief-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+/* ── MOBILE BEST-EXPERIENCE NOTICE (once per device) ── */
+.mobile-notice{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:rgba(8,28,49,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mobile-notice-card{width:87em;border-radius:5.2em;padding:6.8em 6.2em;text-align:center;
+  background:#fff;box-shadow:0 6em 15em rgba(0,0,0,.45);animation:riseIn .5s var(--ease) both}
+.mobile-notice-icon{width:13.4em;height:13.4em;margin:0 auto;border-radius:4.1em;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center}
+.mobile-notice-icon svg{width:6.7em;height:6.7em;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mobile-notice-title{margin-top:3.6em;font-size:4.4em;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.mobile-notice-text{margin-top:2.1em;font-size:3.4em;line-height:1.55;color:var(--ink-soft);font-weight:600}
+.mobile-notice-btn{margin-top:4.6em;width:100%;border:none;border-radius:3.1em;padding:3.4em 0;cursor:pointer;
+  background:var(--ink);color:#fff;font-size:3.5em;font-weight:700;font-family:var(--font)}
+.plate-overlay-card{position:absolute;left:26px;bottom:26px;max-width:520px;
+  padding:13px 18px;border-radius:14px;
+  background:rgba(8,28,49,.62);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 12px 32px rgba(0,0,0,.35);animation:riseIn .55s var(--ease) .1s both}
+.plate-section-tag{font-size:10px;font-weight:750;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent-glow)}
+.plate-title{margin-top:4px;font-size:19px;font-weight:750;letter-spacing:-.3px;color:#fff}
+.plate-transcript-panel{position:absolute;right:26px;bottom:26px;width:340px;max-height:54%;
+  overflow-y:auto;padding:15px 17px;border-radius:14px;
+  background:rgba(255,255,255,.94);border:1px solid rgba(23,34,46,.08);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--shadow-lg);font-size:12.5px;line-height:1.65;color:var(--gray700);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.plate-transcript-panel.open{opacity:1;transform:none;pointer-events:auto}
+.plate-bottom-bar{flex-shrink:0;display:flex;align-items:center;gap:12px;height:92px;
+  padding:0 22px;background:rgba(247,249,252,.96);border-top:var(--hairline)}
+.plate-bullet-strip{display:flex;gap:10px;flex:1;min-width:0;overflow:hidden}
+.plate-bullet{display:flex;align-items:center;gap:9px;min-width:0;
+  padding:9px 13px;border-radius:11px;background:var(--gray100);border:1px solid rgba(23,34,46,.05);
+  animation:riseIn .5s var(--ease) both}
+.plate-bullet:nth-child(2){animation-delay:.08s}
+.plate-bullet:nth-child(3){animation-delay:.16s}
+.plate-bullet:nth-child(4){animation-delay:.24s}
+.plate-bullet-icon{width:19px;height:19px;flex-shrink:0;border-radius:50%;
+  background:var(--success-soft);display:flex;align-items:center;justify-content:center}
+.plate-bullet-icon svg{width:10px;height:10px;fill:none;stroke:var(--success);stroke-width:2.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.plate-bullet-text{font-size:12px;font-weight:600;color:var(--ink-soft);line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.plate-transcript-btn{width:38px;height:38px;flex-shrink:0;border:none;border-radius:11px;
+  background:var(--gray100);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s}
+.plate-transcript-btn:hover{background:var(--gray200)}
+.plate-transcript-btn svg{width:17px;height:17px;stroke:var(--gray600)}
+
+/* ============================================================
+   VIDEO SCREEN
+   ============================================================ */
+.video-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
+.video-area{position:relative;flex:1;min-height:0;background:#000}
+.video-area video{display:block}
+.video-play-overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;
+  justify-content:center;background:rgba(0,0,0,.28);cursor:pointer;
+  transition:opacity .3s var(--ease)}
+.video-play-overlay.hidden{opacity:0;pointer-events:none}
+.video-play-circle{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .25s var(--ease),background .25s var(--ease)}
+.video-play-overlay:hover .video-play-circle{transform:scale(1.07);background:rgba(255,255,255,.22)}
+.video-play-circle svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.video-info-bar{flex-shrink:0;height:54px;display:flex;align-items:center;gap:18px;padding:0 24px;
+  background:#081C31;border-top:1px solid rgba(255,255,255,.08)}
+.video-info-title{font-size:13.5px;font-weight:700;color:#fff;letter-spacing:-.1px;white-space:nowrap}
+.video-info-lead{flex:1;font-size:12.5px;color:rgba(255,255,255,.55);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ============================================================
+   WIDGET SCREEN
+   ============================================================ */
+.widget-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface)}
+.widget-body{position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.widget-inner{width:1280px;height:720px;transform-origin:top left;flex-shrink:0}
+.widget-fallback{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;
+  align-items:center;justify-content:center;color:var(--gray500);font-size:13.5px;font-weight:550}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--gray200);
+  border-top-color:var(--accent);animation:spin .8s linear infinite}
+
+/* ============================================================
+   QUIZ SCREENS
+   ============================================================ */
+.quiz-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface)}
+.quiz-topbar{flex-shrink:0;height:52px;display:flex;align-items:center;gap:16px;padding:0 26px;
+  background:#fff;border-bottom:var(--hairline)}
+.quiz-topbar-title{flex:1;font-size:14px;font-weight:750;letter-spacing:-.1px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-dots{display:flex;gap:6px;align-items:center}
+.quiz-dot{width:8px;height:8px;border-radius:50%;background:var(--gray300);transition:all .25s var(--ease)}
+.quiz-dot.current{background:var(--accent);transform:scale(1.25);
+  box-shadow:0 0 0 4px rgba(25,93,156,.18)}
+.quiz-dot.correct{background:var(--success)}
+.quiz-dot.wrong{background:var(--danger)}
+.quiz-body{flex:1;overflow-y:auto;padding:28px 34px 30px}
+.quiz-question-tag{display:inline-block;padding:5px 12px;border-radius:99px;
+  background:var(--accent-soft);color:var(--accent-deep);
+  font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.quiz-question-text{margin-top:14px;font-size:20px;font-weight:750;letter-spacing:-.3px;
+  line-height:1.42;color:var(--ink);max-width:860px}
+.quiz-option{display:flex;align-items:center;gap:14px;margin-top:11px;padding:14px 16px;
+  background:#fff;border:1px solid var(--gray200);border-radius:13px;cursor:pointer;
+  font-size:14px;font-weight:550;color:var(--ink-soft);line-height:1.45;
+  transition:border-color .18s,background .18s,transform .18s var(--ease),box-shadow .18s}
+.quiz-option:hover{border-color:var(--gray400);transform:translateY(-1px);box-shadow:var(--shadow)}
+.quiz-option.selected{border-color:var(--accent);background:rgba(232,241,249,.55);color:var(--ink)}
+.quiz-option.selected .quiz-option-marker{background:var(--accent);border-color:var(--accent);color:#fff}
+.quiz-option.correct-reveal{border-color:var(--success);background:var(--success-soft)}
+.quiz-option.correct-reveal .quiz-option-marker{background:var(--success);border-color:var(--success);color:#fff}
+.quiz-option.wrong-reveal{border-color:var(--danger);background:var(--danger-soft)}
+.quiz-option.wrong-reveal .quiz-option-marker{background:var(--danger);border-color:var(--danger);color:#fff}
+.quiz-option-marker{width:27px;height:27px;flex-shrink:0;border-radius:50%;
+  border:1.5px solid var(--gray300);display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:750;color:var(--gray500);transition:all .18s}
+.quiz-option-marker svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;
+  stroke-linecap:round;stroke-linejoin:round}
+.quiz-checkbox{width:21px;height:21px;flex-shrink:0;border-radius:6px;border:1.5px solid var(--gray300);
+  transition:all .18s}
+.quiz-option.selected .quiz-checkbox{background:var(--accent);border-color:var(--accent);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat}
+.quiz-feedback{margin-top:18px;padding:13px 16px;border-radius:12px;font-size:13px;font-weight:600;
+  line-height:1.55;animation:riseIn .35s var(--ease) both}
+.quiz-feedback.correct{background:var(--success-soft);border:1px solid rgba(46,125,50,.22);color:#1E5B23}
+.quiz-feedback.wrong{background:var(--danger-soft);border:1px solid rgba(198,40,40,.20);color:#8F1D1D}
+.quiz-submit-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;margin-right:10px;
+  height:42px;padding:0 22px;border:none;border-radius:99px;cursor:pointer;
+  background:var(--ink);color:#fff;font-size:13.5px;font-weight:650;
+  box-shadow:0 2px 10px rgba(23,34,46,.25);
+  transition:background .2s,transform .15s var(--ease)}
+.quiz-submit-btn:hover{background:#000}
+.quiz-submit-btn:active{transform:scale(.96)}
+.quiz-btn-review{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(23,34,46,.16)}
+.quiz-btn-review:hover{background:var(--gray100)}
+
+/* results */
+.quiz-results{display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:44px 20px;animation:riseIn .5s var(--ease) both}
+.quiz-results-badge{position:relative;width:112px;height:112px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:28px;font-weight:800;letter-spacing:-.5px}
+.quiz-results-badge small{font-size:11px;font-weight:650;opacity:.75;letter-spacing:.4px}
+.quiz-results-badge.pass{background:var(--success-soft);color:var(--success);
+  box-shadow:inset 0 0 0 2px rgba(46,125,50,.30),0 10px 30px rgba(46,125,50,.14)}
+.quiz-results-badge.fail{background:var(--danger-soft);color:var(--danger);
+  box-shadow:inset 0 0 0 2px rgba(198,40,40,.28),0 10px 30px rgba(198,40,40,.12)}
+.quiz-results-msg{margin-top:20px;font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.quiz-results-sub{margin-top:8px;font-size:13px;line-height:1.6;color:var(--gray500);max-width:520px}
+.quiz-results-actions{margin-top:26px;display:flex;gap:10px}
+.quiz-results-actions .quiz-submit-btn{margin-top:0;margin-right:0}
+
+/* quiz-pass confetti (delight pilot) */
+.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+.confetti-p{position:absolute;top:-16px;width:9px;height:14px;opacity:0;
+  animation:confettiFall var(--cd,2.2s) cubic-bezier(.3,.4,.5,1) var(--cw,0s) forwards}
+@keyframes confettiFall{
+  0%{transform:translateX(0) translateY(0) rotate(0);opacity:1}
+  12%{opacity:1}
+  82%{opacity:1}
+  100%{transform:translateX(var(--cx,0px)) translateY(108vh) rotate(var(--cr,540deg));opacity:0}}
+
+/* sequence */
+.quiz-seq-list{margin-top:18px;display:flex;flex-direction:column;gap:9px;max-width:720px}
+.quiz-seq-item{display:flex;align-items:center;gap:14px;padding:13px 15px;background:#fff;
+  border:1px solid var(--gray200);border-radius:13px;cursor:grab;
+  font-size:14px;font-weight:550;color:var(--ink-soft);
+  transition:border-color .18s,box-shadow .18s,transform .18s var(--ease),opacity .18s}
+.quiz-seq-item:hover{border-color:var(--gray400)}
+.quiz-seq-item.dragging{opacity:.55;cursor:grabbing;border-style:dashed}
+.quiz-seq-item.drag-over{border-color:var(--accent);box-shadow:0 0 0 3px rgba(25,93,156,.16)}
+.quiz-seq-num{width:27px;height:27px;flex-shrink:0;border-radius:50%;background:var(--accent-soft);
+  color:var(--accent-deep);display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800}
+.quiz-seq-item span{flex:1}
+.quiz-seq-arrows{display:flex;flex-direction:column;gap:2px}
+.quiz-seq-arrows button{width:26px;height:19px;border:none;border-radius:6px;background:var(--gray100);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.quiz-seq-arrows button:hover{background:var(--gray200)}
+.quiz-seq-arrows svg{width:12px;height:12px;fill:none;stroke:var(--gray600);stroke-width:2.4;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* hotspot */
+.quiz-hotspot-area{position:relative;margin-top:16px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--gray200);box-shadow:var(--shadow)}
+.quiz-hotspot-marker{position:absolute;width:34px;height:34px;border-radius:50%;cursor:pointer;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.20);border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 2px 10px rgba(0,0,0,.35);transition:all .2s var(--ease)}
+.quiz-hotspot-marker:hover{background:rgba(255,255,255,.42);transform:translate(-50%,-50%) scale(1.12)}
+.quiz-hotspot-marker.selected{background:var(--accent);border-color:#fff}
+.quiz-hotspot-marker.correct-hit{background:var(--success);border-color:#fff}
+.quiz-hotspot-marker.wrong-hit{background:var(--danger);border-color:#fff}
+.quiz-hotspot-pulse{position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.85);animation:pulseRing 1.8s var(--ease) infinite}
+
+/* classify / drag-to-bucket */
+.quiz-classify-pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:860px}
+.quiz-classify-chip{padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--gray200);
+  cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);
+  transition:all .18s var(--ease)}
+.quiz-classify-chip:hover{border-color:var(--gray400);transform:translateY(-1px);box-shadow:var(--shadow)}
+.quiz-classify-chip.selected{background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 4px 14px rgba(25,93,156,.35)}
+.quiz-classify-chip.placed{cursor:default}
+.quiz-classify-chip.correct-chip{background:var(--success-soft);border-color:rgba(46,125,50,.35);color:#1E5B23}
+.quiz-classify-chip.wrong-chip{background:var(--danger-soft);border-color:rgba(198,40,40,.30);color:#8F1D1D}
+.quiz-classify-area{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:14px;margin-top:22px}
+.quiz-cat-bucket{min-height:118px;padding:13px;border-radius:14px;cursor:pointer;
+  background:rgba(23,34,46,.028);border:1.5px dashed rgba(23,34,46,.16);
+  transition:all .18s var(--ease)}
+.quiz-cat-bucket:hover{border-color:var(--gray400)}
+.quiz-cat-bucket.drag-over{border-color:var(--accent);background:rgba(232,241,249,.5);
+  box-shadow:0 0 0 3px rgba(25,93,156,.14)}
+.quiz-cat-title{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--gray600);padding-bottom:10px;border-bottom:var(--hairline);margin-bottom:10px}
+.quiz-cat-items{display:flex;flex-direction:column;gap:7px}
+
+/* ============================================================
+   RESOURCES SCREEN
+   ============================================================ */
+.resources-screen{position:absolute;inset:0;overflow-y:auto;
+  background:
+    radial-gradient(80% 55% at 90% -10%,rgba(25,93,156,.09) 0%,rgba(25,93,156,0) 60%),
+    var(--surface)}
+.resources-title{padding:46px 64px 0;font-size:30px;font-weight:800;letter-spacing:-.8px;
+  color:var(--ink);animation:riseIn .55s var(--ease) both}
+.resources-lead{padding:8px 64px 0;font-size:14px;color:var(--gray500);font-weight:500;
+  animation:riseIn .55s var(--ease) .08s both}
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;padding:28px 64px 46px}
+.resource-card{background:#fff;border:1px solid rgba(23,34,46,.07);border-radius:16px;
+  padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+  animation:riseIn .55s var(--ease) both}
+.resource-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.resource-card-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center}
+.resource-card-icon svg{width:22px;height:22px;fill:none;stroke:var(--accent-deep);stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.resource-card-name{font-size:14.5px;font-weight:750;letter-spacing:-.2px;color:var(--ink)}
+.resource-card-desc{font-size:12px;line-height:1.6;color:var(--gray500);flex:1}
+.resource-card-dl{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px;border-radius:99px;background:var(--ink);color:#fff;border:none;cursor:pointer;
+  font-size:12px;font-weight:650;text-decoration:none;
+  transition:background .2s,transform .15s var(--ease)}
+.resource-card-dl:hover{background:#000}
+.resource-card-dl:active{transform:scale(.96)}
+.resource-card-dl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* scrollbars */
+.drawer-body::-webkit-scrollbar,.quiz-body::-webkit-scrollbar,.outcomes-screen::-webkit-scrollbar,
+.resources-screen::-webkit-scrollbar,.plate-transcript-panel::-webkit-scrollbar{width:8px}
+.drawer-body::-webkit-scrollbar-thumb,.quiz-body::-webkit-scrollbar-thumb,
+.outcomes-screen::-webkit-scrollbar-thumb,.resources-screen::-webkit-scrollbar-thumb,
+.plate-transcript-panel::-webkit-scrollbar-thumb{background:rgba(23,34,46,.16);border-radius:99px}
+
+
+/* ============================================================
+   v3 — Trade identity, brand watermark, robustness
+   ============================================================ */
+/* stop flex-stretch on title children (logo was stretching full width) */
+.title-overlay{align-items:flex-start}
+.title-logo{height:40px;width:auto;align-self:flex-start;background:#fff;border-radius:10px;
+  padding:6px 14px;box-shadow:0 4px 18px rgba(0,0,0,.30)}
+
+/* colourful trade emblem — gradient bolt tile, top-right of cover */
+.trade-emblem{position:absolute;top:34px;right:40px;z-index:6;width:64px;height:64px;border-radius:18px;
+  background:linear-gradient(135deg,#3E7CB8 0%,#195D9C 45%,#11406E 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(25,93,156,.42),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:riseIn .7s var(--ease) .3s both}
+.trade-emblem svg{width:32px;height:32px;fill:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+
+/* small bolt in the Trade meta value */
+.meta-bolt{display:inline-flex;width:15px;height:15px;margin-right:7px;vertical-align:-2px}
+.meta-bolt svg{width:15px;height:15px;fill:var(--accent-glow)}
+
+/* unobtrusive brand watermark on plate imagery */
+.brand-watermark{position:absolute;right:18px;top:18px;z-index:6;height:26px;width:auto;
+  background:rgba(255,255,255,.92);border-radius:8px;padding:4px 10px;pointer-events:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.25)}
+
+/* asset preflight notice (shown only if local media fails to load) */
+.asset-notice{position:absolute;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;
+  background:rgba(8,28,49,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.asset-notice-card{max-width:540px;background:#fff;border-radius:20px;padding:36px 40px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.asset-notice-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;
+  background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.asset-notice-icon svg{width:30px;height:30px;fill:var(--accent-deep)}
+.asset-notice-title{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.asset-notice-text{margin-top:10px;font-size:13.5px;line-height:1.65;color:var(--gray600)}
+
+
+/* ============================================================
+   v4 — fixed (non-scrolling) quiz stage
+   ============================================================ */
+.quiz-body{overflow:hidden;padding:16px 30px 14px}
+.quiz-question-tag{padding:4px 11px}
+.quiz-question-text{margin-top:10px;font-size:18px;line-height:1.35}
+.quiz-option{margin-top:8px;padding:11px 14px;font-size:13.5px}
+.quiz-option-marker{width:25px;height:25px}
+.quiz-feedback{margin-top:12px;padding:11px 14px}
+.quiz-submit-btn{margin-top:14px;height:38px;padding:0 20px}
+.quiz-seq-list{margin-top:12px;gap:7px}
+.quiz-seq-item{padding:10px 13px;font-size:13.5px}
+.quiz-seq-num{width:25px;height:25px}
+.quiz-classify-pool{margin-top:12px;gap:8px}
+.quiz-classify-chip{padding:8px 14px;font-size:12.5px}
+.quiz-classify-area{margin-top:14px;gap:12px}
+.quiz-cat-bucket{min-height:92px;padding:11px}
+.quiz-hotspot-area{margin-top:12px}
+.quiz-results{padding:28px 20px}
+.quiz-results-badge{width:96px;height:96px;font-size:24px}
+
+/* ============================================================
+   v5 — image containment + video resilience
+   ============================================================ */
+img{max-width:100%}
+.quiz-hotspot-area{height:300px}
+.quiz-hotspot-area img{width:100%;height:100%;object-fit:contain;background:#081C31}
+.video-ext-link{flex-shrink:0;font-size:12px;font-weight:600;color:rgba(255,255,255,.5);
+  text-decoration:none;white-space:nowrap}
+.video-ext-link:hover{color:#fff;text-decoration:underline}
+.video-offline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.85);font-size:14px;line-height:1.6;padding:30px;text-align:center;
+  background:radial-gradient(ellipse at center,#081C31 0%,#000 100%)}
+
+/* ── Bold Plate Styles — Procedural / Diagnostic / LO ── */
+.plate-procedural{position:absolute;inset:0;background:linear-gradient(135deg,#0E2A47 0%,#11406E 100%);overflow:hidden}
+.plate-procedural .procedure-svg{position:absolute;inset:0;width:100%;height:100%}
+.plate-procedural .procedure-svg g[class^="step-"]{opacity:0}
+.plate-procedural .title{position:absolute;top:24px;left:24px;
+  background:linear-gradient(135deg,#195D9C 0%,#3E7CB8 100%);color:#fff;
+  padding:14px 28px;font-size:28px;font-weight:bold;border-radius:8px;
+  box-shadow:0 4px 20px rgba(25,93,156,.4);z-index:10}
+
+.plate-diagnostic{position:absolute;inset:0;background:#081C31;overflow:hidden}
+.plate-diagnostic .comparison{display:flex;gap:20px;padding:80px 20px 20px 20px;height:100%;box-sizing:border-box}
+.plate-diagnostic .panel{flex:1;position:relative;overflow:hidden;border-radius:12px}
+.plate-diagnostic .panel img{width:100%;height:100%;object-fit:cover}
+.plate-diagnostic .panel .label{position:absolute;bottom:20px;left:20px;
+  background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;font-size:20px;font-weight:bold;border-radius:8px}
+.plate-diagnostic .panel.correct .label{background:rgba(46,125,50,.8)}
+.plate-diagnostic .panel.incorrect .label{background:rgba(198,40,40,.8)}
+.plate-diagnostic .panel .annotation{opacity:0;position:absolute;
+  background:rgba(198,40,40,.9);color:#fff;padding:8px 16px;font-size:16px;
+  font-weight:bold;border-radius:6px;max-width:280px;line-height:1.3}
+.plate-diagnostic .title{position:absolute;top:24px;left:24px;
+  background:linear-gradient(135deg,#C62828 0%,#8F1D1D 100%);color:#fff;
+  padding:14px 28px;font-size:28px;font-weight:bold;border-radius:8px;
+  box-shadow:0 4px 20px rgba(198,40,40,.4);z-index:10}
+
+.plate-lo{position:absolute;inset:0;background:linear-gradient(135deg,#0E2A47 0%,#11406E 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:80px 60px 60px 60px;box-sizing:border-box;overflow:hidden}
+.plate-lo .lead{color:#aaa;font-size:20px;margin-bottom:40px;text-align:center}
+.plate-lo .objectives-list{list-style:none;padding:0;margin:0;width:100%;max-width:900px}
+.plate-lo .objectives-list .objective{opacity:.5;background:rgba(255,255,255,.1);
+  border-left:4px solid #555;color:#ccc;padding:20px 30px;margin-bottom:16px;
+  font-size:22px;line-height:1.4;border-radius:0 8px 8px 0}
+.plate-lo .objectives-list .objective .obj-number{display:inline-block;background:#555;
+  color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;
+  line-height:32px;font-weight:bold;margin-right:16px}
+.plate-lo .objectives-list .objective.group-1{animation:loLightUp .5s ease-in 8s forwards}
+.plate-lo .objectives-list .objective.group-1 .obj-number{animation:loNumberLightUp .5s ease-in 8s forwards}
+.plate-lo .objectives-list .objective.group-2{animation:loLightUp .5s ease-in 18s forwards}
+.plate-lo .objectives-list .objective.group-2 .obj-number{animation:loNumberLightUp .5s ease-in 18s forwards}
+.plate-lo .title{position:absolute;top:24px;left:24px;
+  background:linear-gradient(135deg,#2E7D32 0%,#1E5B23 100%);color:#fff;
+  padding:14px 28px;font-size:28px;font-weight:bold;border-radius:8px;
+  box-shadow:0 4px 20px rgba(46,125,50,.4);z-index:10}
+
+@keyframes stepInBold{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes highlightIn{from{opacity:0}to{opacity:1}}
+@keyframes loLightUp{from{opacity:.5;background:rgba(255,255,255,.1);border-left-color:#555;color:#ccc}
+  to{opacity:1;background:rgba(255,255,255,.2);border-left-color:#195D9C;color:#fff}}
+@keyframes loNumberLightUp{from{background:#555}to{background:#195D9C}}
+
+
+.plate-conceptual{position:absolute;inset:0;background:#081C31;overflow:hidden;display:flex;flex-direction:column}
+.plate-conceptual .image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.plate-conceptual .title{position:absolute;top:24px;left:24px;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(8px);color:#fff;
+  padding:14px 28px;font-size:28px;font-weight:bold;border-radius:8px;z-index:10}
+.plate-conceptual .lead{position:absolute;bottom:40px;left:24px;right:24px;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);color:#fff;
+  padding:16px 24px;font-size:20px;line-height:1.4;border-radius:8px;z-index:10;text-align:center}
+
+/* ============================================================
+   MOBILE REFLOW — portrait-first learning layout (<900px)
+   The stage stops letterboxing and reflows: chrome sticks,
+   screens stack, widgets go fluid (wg-m contract).
+   ============================================================ */
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  body{display:block;background:var(--surface);padding-bottom:96px}
+  #canvas-wrap{width:100%;height:auto;min-height:100vh;border-radius:0;overflow:visible;box-shadow:none}
+  #canvas-wrap::after{content:none}
+  .topbar{position:sticky;top:0;height:50px;padding:0 12px}
+  .main-area{position:static;overflow:visible;height:auto}
+  .screen-container{position:relative;inset:auto;transform:none;opacity:1;transition:none;height:auto}
+  .bottombar{position:fixed;left:0;right:0;bottom:0;height:auto;padding:10px 12px;flex-wrap:wrap;gap:8px}
+  .bb-progress{flex:1 1 100%;min-width:0;flex-direction:row;align-items:center;gap:10px}
+  .bb-progress-bar{width:auto;flex:1;height:5px}
+  .bb-nav{width:100%;justify-content:stretch;gap:8px}
+  .bb-btn{min-height:44px;font-size:13px;padding:0 14px;flex:1;justify-content:center}
+  /* title */
+  .title-screen{position:relative;inset:auto;min-height:88vh}
+  .title-heading{font-size:29px}
+  .title-meta{flex-wrap:wrap;gap:10px}
+  /* outcomes */
+  .oc-inner{padding:24px 16px}
+  .oc-heading{font-size:24px}
+  .oc-grid,.oc-grid-dense{grid-template-columns:1fr;gap:12px}
+  /* plate / briefing */
+  .plate-screen{position:relative;inset:auto;height:auto}
+  .plate-image-area{flex:none;height:auto;aspect-ratio:16/10}
+  .brief-panel{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px}
+  .brief-list{overflow:visible;flex:none}
+  .brief-text{font-size:14px}
+  .plate-overlay-card{position:relative;left:auto;bottom:auto;max-width:none;margin:12px}
+  .plate-bottom-bar{height:auto;flex-direction:column;align-items:stretch;padding:10px 12px;gap:8px}
+  .plate-bullet-strip{flex-direction:column;overflow:visible;gap:8px}
+  .plate-bullet-text{font-size:13.5px;white-space:normal}
+  /* video */
+  .video-screen{position:relative;inset:auto;height:auto}
+  .video-area{flex:none;aspect-ratio:16/9;min-height:0}
+  .video-info-bar{height:auto;padding:10px 14px;flex-direction:column;align-items:flex-start;gap:4px}
+  .video-info-title{white-space:normal}
+  .video-info-lead{white-space:normal}
+  /* widget — fluid contract: engines ship .wg-m sections */
+  .widget-screen{position:relative;inset:auto;height:auto}
+  .widget-body{flex:none;overflow:visible;height:auto!important}
+  .widget-inner{width:100%!important;height:auto!important;transform:none!important}
+  /* quiz */
+  .quiz-screen{position:relative;inset:auto;height:auto}
+  .quiz-topbar{height:auto;padding:10px 14px;flex-wrap:wrap}
+  .quiz-body{overflow:visible;padding:16px 14px 22px}
+  .quiz-question-text{font-size:17px}
+  .quiz-option{padding:13px 14px}
+  .quiz-seq-list{max-width:none}
+  /* resources */
+  .resources-screen{position:relative;inset:auto;height:auto;overflow:visible}
+  /* transcript sheet + drawer */
+  .narr-sheet-card{width:94%;max-height:84%}
+  .narr-sheet-body{font-size:15.5px}
+  .drawer{width:min(360px,88%)}
+}
+@media (max-width:520px){
+  body{padding-bottom:136px}
+  .bb-nav{flex-wrap:wrap}
+  .bb-btn{flex:1 1 42%;min-width:0}
+  .bb-btn-prev{order:1}
+  .bb-btn-next{order:2}
+  #btnPlay{order:3}
+  #btnTranscript{order:4}
+}
+</style>
+<style id="kb-css">
+@keyframes kw-kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.08) translate(-1.2%,1%)}}
+.tp-kb{animation:kw-kb 18s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion: reduce){.tp-kb{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="canvas-wrap">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-logo" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#fff;overflow:hidden;flex:0 0 auto;box-shadow:0 1px 4px rgba(8,28,49,.25)"><img src="brand/keyway-logo.jpg" alt="" style="width:30px;height:30px;object-fit:contain;border-radius:6px"></div>
+    <div class="topbar-title"><span>LD01 · Unit 02</span> — Building trust · full unit</div>
+    <button class="topbar-menu-btn" id="menuBtn" aria-label="Course menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Main content area -->
+  <div class="main-area" id="mainArea"></div>
+
+  <!-- Bottombar -->
+  <div class="bottombar" id="bottomBar">
+    <div class="bb-progress">
+      <div class="bb-progress-bar"><div class="bb-progress-fill" id="progressFill" style="width:0%"></div></div>
+      <span class="bb-progress-text" id="progressText">0%</span>
+    </div>
+    <div class="bb-nav">
+      <button class="bb-btn bb-btn-prev" id="btnPrev" aria-label="Back to the previous screen" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <button class="bb-btn bb-btn-play" id="btnPlay" aria-label="Play or stop the narration for this screen" title="Play or stop the narration for this screen">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><polygon points="6,3 20,12 6,21"/></svg>
+        <span id="playLabel">Narration</span>
+      </button>
+      <button class="bb-btn bb-btn-transcript" id="btnTranscript" aria-label="Read the narration transcript for this screen" title="Read the narration" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Transcript</span>
+      </button>
+      <button class="bb-btn bb-btn-resources" id="btnResources" aria-label="Open the resources panel for this unit" title="Resources">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Resources</span>
+      </button>
+      <button class="bb-btn bb-btn-next" id="btnNext" aria-label="Next screen">
+        Next
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Resources sheet -->
+  <div class="narr-sheet" id="resSheet">
+    <div class="narr-sheet-card">
+      <div class="narr-sheet-head">
+        <span class="narr-sheet-title">Resources — LD01-U02 Building trust</span>
+        <button class="narr-sheet-close" id="resSheetClose" aria-label="Close resources">✕</button>
+      </div>
+      <div class="narr-sheet-body" id="resSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Narration transcript sheet -->
+  <div class="narr-sheet" id="narrSheet">
+    <div class="narr-sheet-card">
+      <div class="narr-sheet-head">
+        <span class="narr-sheet-title" id="narrSheetTitle">Transcript</span>
+        <button class="narr-sheet-close" id="narrSheetClose" aria-label="Close transcript">&#10005;</button>
+      </div>
+      <div class="narr-sheet-body" id="narrSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Drawer overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <!-- Drawer -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <span class="drawer-header-title">Course Menu</span>
+      <button class="drawer-close" id="drawerClose">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<script src="content/widgets/sagacia-core.js"></script>
+<script>
+/* ============================================================
+   SAGACIA Engine — LD01-U02 Building trust — full unit (51 screens, seven phases)
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ── SCREEN DATA ── */
+const SCREENS=[{"id": "T01", "n": 1, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "Building trust through consistency and communication", "lead": "Keyway Training Consult Ltd \u00b7 LD01 \u00b7 Unit 02", "copy": "", "narration": "Welcome. I am Mrs. Adaeze Nwosu. I coach leaders for a living. I spent twenty years in operations management. One lesson stayed with me. Trust grows when words and actions match. In this unit we follow one leader. His name is Mr. Tamuno Briggs. We watch one working week of his life. You will find the say-do gap. That is the distance between what a leader says and what he does. You will run the follow-through loop. You will judge promises with evidence, not feelings. Then you will do the same on a promise of your own. Tap Begin when you are ready. We will walk together.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "title", "unit": "LD01-U02", "badgeLine": "LD01 \u00b7 Unit 02", "name": "Building trust through consistency and communication", "sponsor": "Sponsor: Keyway Training Consult Ltd", "mentor": "Your mentor: Mrs. Adaeze Nwosu, leadership coach", "producer": "Produced by Sagacia Catalyst Consulting", "plate": "content/plates/CINE_T01_title.png", "emblem": "brand/keyway-logo.jpg", "phases": [{"k": "A", "name": "Welcome and the case"}, {"k": "B", "name": "You try: run the loop"}, {"k": "C", "name": "Mark together"}, {"k": "D", "name": "Write clear commitments"}, {"k": "E", "name": "The method travels"}, {"k": "F", "name": "Independent check (scored)"}, {"k": "G", "name": "Apply it to your own promise"}], "intent": "Tap Begin to meet your mentor and the case."}, "assets": {"plate": "content/plates/CINE_T01_title.png", "narration": "content/audio-mp3/T01-narration.mp3"}, "phase": "A", "pc": [], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S01", "n": 2, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "Walk in with me", "lead": "Phase A \u00b7 Welcome", "copy": "", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "film", "video": "content/video/mentor_S01.mp4", "poster": "content/video/mentor_S01_poster.jpg", "captions": "content/video/mentor_S01.vtt", "transcript": "Hello and welcome. I am Mrs. Adaeze Nwosu. I coach leaders for a living. Trust is the currency of leadership. People follow a leader whose words and actions match. In this unit we follow one leader, Mr. Tamuno Briggs. We watch one working week of his life. You will learn the follow-through loop. Follow-through means doing what you promised, or flagging early, then reporting back. The loop has four moves. You promise clearly, write it down, do it or flag early, and report back. Keep one promise of your own in mind as we work. Let us begin.", "glConcept": "This unit teaches one habit. You close the loop on every promise. Follow-through means doing it, or flagging early, then reporting back. The loop is four moves. You promise clearly, write it down, do it or flag early, and report back.", "intent": "Press play once and meet your mentor. Then tap Continue."}, "assets": {"plate": "content/plates/CINE_S02a_case.png"}, "phase": "A", "pc": [], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "O01", "n": 3, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "What you will be able to do", "lead": "Phase A \u00b7 Learning outcomes", "copy": "", "narration": "Before we begin, here is what you will be able to do. One outcome holds the whole unit. You will judge a promise with evidence and close a commitment of your own. Three moves carry it. First, you will explain the say-do gap and the loop. The gap is the distance between words and actions. Second, you will judge a commitment against two checks. Check 1 is the say-do match. Check 2 is the loop closed. You will use the record, not your feelings. Third, you will write and close a checkable commitment of your own. Everything you do builds your follow-through pack.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "outcomes", "lo": {"code": "LD01-U02-LO01", "text": "Judge a commitment against the say-do match and the closed loop. Use the record as evidence. Then write and close a checkable commitment of your own.", "plain": "Judge a promise with evidence. Then write and close a commitment someone can check."}, "pcs": [{"code": "PC01", "head": "Explain the gap and the loop", "text": "Explain the say-do gap and the four moves of the follow-through loop.", "plain": "The say-do gap is the distance between words and actions. The loop is promise clearly, write it down, do it or flag early, and report back."}, {"code": "PC02", "head": "Judge with evidence", "text": "Judge a commitment against Check 1 and Check 2 using the record.", "plain": "Check 1 is the say-do match. Check 2 is the loop closed. Met means the record shows it. Missing means it is not there."}, {"code": "PC03", "head": "Write and close your own", "text": "Write a checkable commitment of your own and close the loop on it.", "plain": "A commitment is a promise someone can check. You write it, do it or flag early, and report back."}], "ev": "Everything you do here builds your follow-through pack. It is one page from your own promise, ready to show a colleague.", "intent": "Read what you will be able to do, then tap Continue.", "plateImg": "content/plates/CINE_O01_outcomes.png", "plateCap": "A team lead holds the checklist her team will meet."}, "assets": {"plate": "content/plates/CINE_O01_outcomes.png", "narration": "content/audio-mp3/O01-narration.mp3"}, "phase": "A", "pc": ["PC01", "PC02", "PC03"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "W01", "n": 4, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "Why this matters", "lead": "Phase A \u00b7 Why", "copy": "", "narration": "Before we meet our leader, let us be clear about why this matters. Think of a leader everyone stops believing. He promises a call, then goes quiet. He promises a roster, then forgets. People start chasing him. Trust drains away one open promise at a time. You have met this leader. You may have been this leader. The fix is not working harder. The fix is closing the loop on every promise. When words and actions match, people stop chasing and start trusting. That is the skill this unit builds. Next you will meet Mr. Tamuno Briggs, a team lead facing exactly this problem.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "why", "beats": [{"k": "The topic", "head": "Consistency and communication", "text": "Trust grows when what a leader says and what he does are the same thing. When they match, people believe his promises.", "plain": "Your words and your actions must match. That match is what people trust."}, {"k": "The context", "head": "A familiar office moment", "text": "A leader promises a call, then goes quiet. People chase him. Every office has met this moment.", "plain": "An open promise makes people chase you. Chasing spends trust."}, {"k": "Why you study it", "head": "Promises people can trust", "text": "When you close the loop, nobody has to chase you. That is the skill this unit builds, and you will use it on your own promise.", "plain": "Closing the loop means reporting back. Then nobody has to chase you."}], "handover": "Next you will meet Mr. Tamuno Briggs. He leads customer service at a courier office. His team has stopped believing his promises.", "intent": "Read why this skill matters in your own work, then tap Continue.", "plateImg": "content/plates/CINE_W01_why.png", "plateCap": "Two colleagues face a parcel and a silent phone."}, "assets": {"plate": "content/plates/CINE_W01_why.png", "narration": "content/audio-mp3/W01-narration.mp3"}, "phase": "A", "pc": ["PC01"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S02a", "n": 5, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "Meet Mr. Tamuno's team", "lead": "Phase A \u00b7 The case", "copy": "", "narration": "Mr. Tamuno Briggs leads customer service at SwiftParcel. It is a courier office in Port Harcourt. He manages six staff. Customers chase him every day. His role carries one promise. He does what he says he will do. He does it by the time he named. That is a commitment. A commitment is a promise someone can check. Doing it, or flagging early, then reporting back, is follow-through. But listen to what his team hears when things slip. He says, 'I have been busy.' That distance between words and actions is the say-do gap. When it stays open, people stop believing promises. There is no question yet.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "case-story", "cine": 1, "hero": "content/plates/CINE_S02a_case.png", "badge": "One case, deeply", "heroSub": "Mr. Tamuno Briggs leads customer service at SwiftParcel. It is a courier office in Port Harcourt. He manages six staff. Customers chase him every day. His team has stopped believing his promises.", "labOutcome": "What his role promises", "outcome": "He does what he says he will do. He does it by the time he named. Customers and staff can trust his word.", "glOutcome": "A commitment is a promise someone can check. It names exactly what you will do. It names by when you will do it. Follow-through means doing it, or flagging early. Then you report back to the person.", "labTask": "What his team hears when things slip", "task": "I have been busy.", "glTask": "That is the say-do gap. It is the distance between what a leader says and what he does. When the gap stays open, people stop believing promises. They start chasing you.", "intent": "Meet the team with me. There is no decision yet. Tap Continue when you are ready."}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S02a-narration.mp3"}, "phase": "A", "pc": ["PC01"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S02b", "n": 6, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "The two promises", "lead": "Phase A \u00b7 The case", "copy": "", "narration": "Promise A went to a customer, Mrs. Bob. He said, 'I will call you by three p.m. today. I will tell you where your parcel is.' He did not call. Mrs. Bob called him twice. He said, 'I have been busy.' Promise B went to his team. He said, 'I will post the new shift roster by Friday.' He posted it on Friday at nine in the morning. He added a note in the team group. Follow-through is the loop. You promise clearly, write it down, do it or flag early, and report back. Closing the loop means telling the person the outcome.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "case-prices", "ctx": [{"kind": "prices", "asset": "A01", "items": [{"name": "Promise A \u00b7 to Mrs. Bob, a customer", "said": "I will call you by 3 p.m. today. I will tell you where your parcel is.", "happened": "He did not call. Mrs. Bob called him twice. He said, 'I have been busy.'"}, {"name": "Promise B \u00b7 to his team", "said": "I will post the new shift roster by Friday.", "happened": "He posted it on Friday at 9 a.m. He added a note in the team group."}]}], "glPrices": "Same leader, same week. Only the follow-through differs. Follow-through is the loop. You promise clearly. You write it down. You do it, or flag early. You report back. Closing the loop means telling the person the outcome. Then nobody has to chase you.", "coach": "Notice the difference. Promise A left Mrs. Bob chasing twice. Promise B closed the loop before anyone asked. Learning to see that difference is the whole unit.", "intent": "Read both promises. Read what he said and what happened. Then tap Continue.", "plateImg": "content/plates/CINE_S02a_case.png", "plateCap": "Mr. Tamuno's office carries every lesson in this unit."}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S02b-narration.mp3"}, "phase": "A", "pc": ["PC01"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S03", "n": 7, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "What you will hold at the end", "lead": "Phase A \u00b7 The pack", "copy": "", "narration": "Before we go further, look at what you will carry out of this unit. We call it your follow-through pack. It is one page from your own promise. It holds your promise and your checkable commitment. It holds what counts as done and your revision. It holds two situations and your judgement with evidence. It ends with one colleague's review. You will not write it today in one sitting. We build it piece by piece at the end. Every piece comes from work you already did here. The loop and the two checks are your tools. You will carry them into every promise.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "cards": [{"lab": "Your follow-through pack", "big": "One page from your own promise. Your commitment, your checks, your evidence, and a colleague's review.", "sub": "You build it piece by piece in the last phase. Nothing is written in one sitting."}], "glosses": [{"k": "In plain words", "t": "The pack is proof that you can close a loop. It shows your promise, your checks, and your evidence. It is your own promise, not a case study."}], "intent": "Read the card, then tap Continue.", "plateImg": "content/plates/CINE_S03_loop.png", "plateCap": "A notebook carries the four moves of the loop."}, "assets": {"plate": "content/plates/CINE_S03_loop.png", "narration": "content/audio-mp3/S03-narration.mp3"}, "phase": "A", "pc": ["PC03"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S04a", "n": 8, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "Watch me: the follow-through loop", "lead": "Phase A \u00b7 Watch me", "copy": "", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "film", "video": "content/video/mentor_S04a.mp4", "poster": "content/video/mentor_S04a_poster.jpg", "captions": "content/video/mentor_S04a.vtt", "transcript": "Watch me run the loop on Promise A. Tamuno told Mrs. Bob he would call by three p.m. He did not call. She chased him twice. Now watch the four moves. Move one, promise clearly. He named the call and the time, so the promise was clear. Move two, write it down. He kept no record, so only he remembered it. Move three, do it or flag early. He did neither. He did not call, and he did not flag before three. Move four, report back. He never told her the outcome. The loop stayed open. That is why she chased.", "glConcept": "The loop has four moves. You promise clearly, write it down, do it or flag early, and report back. Promise A broke at move three and move four. He did not deliver, and he did not report back.", "intent": "Press play and watch the loop once. Then tap Continue. I will replay my thinking beside you."}, "assets": {"plate": "content/plates/CINE_S02a_case.png"}, "phase": "A", "pc": ["PC01"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S04b", "n": 9, "secN": 1, "type": "widget", "engine": "teach-proof", "title": "Follow my four moves", "lead": "Phase A \u00b7 Watch me", "copy": "", "narration": "Move one is promise clearly. Say exactly what you will do and by when. That is a commitment someone can check. Move two is write it down. Put it where both sides can see it. Memory is not a record. Move three is do it, or flag early. If you cannot deliver, tell the person before the deadline, not after. Move four is report back. Say it is done, or say what changed. Watch the loop run on Promise B. He promised the roster by Friday. He posted it on Friday morning. He announced it in the team group. Run the loop on one promise you make this week.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "moves", "steps": [{"t": "Promise clearly", "board": ["He told his team: 'I will post the new shift roster by Friday.'", "It names what he will do and by when.", "It is a commitment they can check."], "coach": "Say exactly what you will do and by when. A warm intention nobody can check is not a commitment."}, {"t": "Write it down", "board": ["He wrote it in the shared log and the team group.", "The note said: 'Roster goes up by Friday.'", "Both sides can see it. Memory is not a record."], "coach": "Put it where both sides can see it. Use a shared log, a message, or a notebook. If only you remember it, only you can lose it."}, {"t": "Do it, or flag early", "board": ["On Friday at 9 a.m. he posted the roster, as promised.", "If Friday had slipped, the flag goes out before Friday.", "He would say: 'The roster will come Monday. Sorry for the wait.'"], "coach": "Deliver as promised. If you cannot, tell the person before the deadline, not after. An early flag keeps trust. A late silence spends it."}, {"t": "Report back", "board": ["He posted a note in the team group.", "It said: 'The roster is up. Check your shifts.'", "The outcome is told back. The loop is closed. Nobody chased."], "coach": "Close the loop. Say it is done, or say what changed. Never make people chase you. Run the loop on one promise you make this week."}], "glHow": "Each move is one habit of the follow-through loop. They build on each other. Take them in order. Tap once per move.", "intent": "Tap Next move to walk the loop with me. Take one move at a time.", "plateImg": "content/plates/CINE_S02a_case.png", "plateCap": "Mr. Tamuno's office carries every lesson in this unit."}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S04b-narration.mp3"}, "phase": "A", "pc": ["PC01"], "sec": "Phase A \u00b7 Welcome and the case"}, {"id": "S05", "n": 10, "secN": 2, "type": "widget", "engine": "teach-proof", "title": "Your turn: run the loop", "lead": "Phase B \u00b7 You try", "copy": "", "narration": "Now you try the loop I just modelled. Here is a third promise from Tamuno. He told his manager, 'I will send the weekly complaint summary.' He named no day. He sent it on Monday. He did not tell anyone. Read it slowly. Where did the loop break? Move one asks for a clear promise. He named the what but no when. Move four asks him to report back. He told nobody. Two moves broke. The summary arrived, yet his manager still had to ask. Pick the move that broke first.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "ctx": [{"kind": "prices", "items": [{"name": "Promise C \u00b7 to his manager", "said": "I will send the weekly complaint summary.", "happened": "He sent it on Monday. He did not tell anyone."}]}], "stem": "He named no day and told nobody. Which move broke first?", "choices": [{"v": "Promise clearly", "cap": "he named the what but no when", "ok": true}, {"v": "Write it down", "cap": "the record is not the first break here", "ok": false}, {"v": "Report back", "cap": "this broke too, but it broke second", "ok": false}], "fbOk": "Yes. A commitment names the what and the when. He gave no day, so nobody could check it. The loop broke at move one.", "fbNo": "Read the promise again. He said he would send the summary, but he named no day. A commitment needs a when. The first break is promise clearly. Report back broke second.", "glChoices": "The loop runs in order. Promise clearly comes first. If the promise names no when, the later moves cannot save it.", "coach": "Do not judge the whole week at once. Find the first move that broke. That is where the repair begins.", "intent": "Pick the move that broke first.", "plateImg": "content/plates/CINE_S05_office.png", "plateCap": "A courier officer pauses with his scanner and his log."}, "assets": {"plate": "content/plates/CINE_S05_office.png", "narration": "content/audio-mp3/S05-narration.mp3"}, "phase": "B", "pc": ["PC01"], "sec": "Phase B \u00b7 You try: run the loop"}, {"id": "S06", "n": 11, "secN": 2, "type": "widget", "engine": "teach-proof", "title": "Read the commitment aloud", "lead": "Phase B \u00b7 You try", "copy": "", "narration": "We will read three promises together. A commitment is a promise someone can check. It names exactly what you will do. It names by when you will do it. Hold each promise beside that test. One names the what and the when. The others name a warm intention with no time you can check. When the when is missing, marking becomes guesswork. Nobody can point to a deadline that was never named. Pick the wording that is checkable. Read each one slowly before you tap. A named time protects both sides.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "stem": "Which wording is a commitment someone can check?", "choices": [{"v": "I will email the receipt by noon today.", "cap": "names the what and the when", "ok": true}, {"v": "I will sort it out soon.", "cap": "no time you can check", "ok": false}, {"v": "I will try my best on it.", "cap": "a warm intention, not a promise", "ok": false}], "fbOk": "Right. It names the what, the receipt, and the when, noon today. Both sides can check it. That is a commitment.", "fbNo": "A commitment names the what and the when. Soon and try my best name no time you can check. Only the receipt by noon today is checkable.", "glOutcome": "A commitment is a promise someone can check. Find the what and the when. If either is missing, it is only an intention.", "coach": "Read each promise aloud. Your ear catches a missing when faster than your eye does.", "intent": "Pick the wording that is checkable.", "plateImg": "content/plates/CINE_S05_office.png", "plateCap": "A courier officer pauses with his scanner and his log."}, "assets": {"plate": "content/plates/CINE_S05_office.png", "narration": "content/audio-mp3/S06-narration.mp3"}, "phase": "B", "pc": ["PC01", "PC02"], "sec": "Phase B \u00b7 You try: run the loop"}, {"id": "S07", "n": 12, "secN": 2, "type": "widget", "engine": "teach-proof", "title": "Ebi: I assumed you knew", "lead": "Phase B \u00b7 You try", "copy": "", "narration": "Meet a staff member, Ebi. Ebi fixed a customer's problem. Ebi did not tell Tamuno. When Tamuno asked, Ebi said, 'I assumed you knew.' It is easy to call that careless. Look closer. Ebi did the work. The say-do match is met. But the loop stayed open. Nobody reported the outcome back. Tamuno had to ask. Assuming someone knows is not reporting back. The fix is one sentence: 'It is done. Here is what changed.' Pick where the fault sits. The answer changes how you coach every quiet worker after today.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "pupil": "Ebi, a staff member", "script": "Ebi fixed the customer's problem. Ebi did not tell Tamuno. Ebi said, 'I assumed you knew.'", "stem": "Ebi did the work but told nobody. Where does the fault sit?", "choices": [{"v": "The loop was never closed", "cap": "the outcome was not reported back", "ok": true}, {"v": "Ebi is careless", "cap": "blames the worker for an open loop", "ok": false}, {"v": "The work was not done", "cap": "the work was done but the report was missing", "ok": false}], "fbOk": "Exactly. Ebi did the work, so Check 1 is met. But nobody reported back. The loop stayed open. Assuming is not reporting.", "fbNo": "Read the record again. Ebi fixed the problem. The work was done. What is missing is the report back. The fault is an open loop, not a careless worker.", "glChoices": "Check 1 asks if the action matched the promise. Check 2 asks if the outcome was told back. Ebi met the first and missed the second.", "coach": "Notice how kindly this changes coaching. You stop hunting for fault in people. You start repairing the report back.", "intent": "Pick where the fault sits.", "plateImg": "content/plates/CINE_S05_office.png", "plateCap": "A courier officer pauses with his scanner and his log."}, "assets": {"plate": "content/plates/CINE_S05_office.png", "narration": "content/audio-mp3/S07-narration.mp3"}, "phase": "B", "pc": ["PC01"], "sec": "Phase B \u00b7 You try: run the loop"}, {"id": "S08", "n": 13, "secN": 2, "type": "widget", "engine": "teach-proof", "title": "Watch the leader revise", "lead": "Phase B \u00b7 Watch me", "copy": "", "narration": "Now watch Tamuno revise a vague promise, move by move. He begins with his old words: 'I will sort out the complaints soon.' Soon names no time. He reads the promise aloud and hears the missing when. He names the visible product: a summary, sent, by a named day. He strips the vague word soon. He demands the what and the when in the promise itself. He writes it where both sides can see it. Finally he adds the report back. Six moves, one repaired promise. Watch the board grow with each tap.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "moves", "glHow": "Each move changes one thing only. The board shows his promise exactly as it stands after that move. You can see the revision grow.", "steps": [{"t": "Read the promise aloud", "board": ["Old promise: 'I will sort out the complaints soon.'", "Soon names no time.", "Nobody can check it."], "coach": "The promise is the contract. Read it aloud. Your ear catches the missing when."}, {"t": "Name the visible product", "board": ["Product I must see:", "a complaint summary", "sent to the manager", "by a named day"], "coach": "If you cannot list the product, you cannot check the promise."}, {"t": "Strip the vague word", "board": ["Old: 'I will sort it out soon.'", "Removed: soon names no deadline."], "coach": "Soon is a warm intention. It lets every day pass without a check."}, {"t": "Demand the what and the when", "board": ["'I will send the complaint summary by Friday 4 p.m.'", "Now the what and the when live inside the promise."], "coach": "Name the action and the deadline. Both sides can now check it."}, {"t": "Write it where both sides see it", "board": ["He posts it in the shared log.", "The manager can see the deadline.", "Memory is not a record."], "coach": "Put it where both sides can see it. A shared log beats a private memory."}, {"t": "Add the report back", "board": ["'I will confirm it in the team group when sent.'", "The loop now closes.", "Nobody has to chase."], "coach": "Close the loop. Say it is done, or say what changed. Never make people chase you."}], "intent": "Tap Next move and follow all six moves.", "plateImg": "content/plates/CINE_S08_revise.png", "plateCap": "A leader walks his team through the revised promise."}, "assets": {"plate": "content/plates/CINE_S08_revise.png", "narration": "content/audio-mp3/S08-narration.mp3"}, "phase": "B", "pc": ["PC02"], "sec": "Phase B \u00b7 You try: run the loop"}, {"id": "S09", "n": 14, "secN": 2, "type": "widget", "engine": "teach-proof", "title": "What changed and why", "lead": "Phase B \u00b7 Recap", "copy": "", "narration": "Hold the two promises side by side and hear the difference. Before: 'I will sort out the complaints soon.' Soon names no time, so nobody can check it. After: 'I will send the complaint summary by Friday 4 p.m. I will confirm it in the team group.' Now the what and the when are named. Both sides can see it. The report back closes the loop. That match, between a vague intention and a checkable commitment, is the whole skill. You will use it on every promise you make after today.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "cards": [{"lab": "Before", "big": "'I will sort out the complaints soon.'", "sub": "Soon names no time. Nobody can check it."}, {"lab": "After", "big": "'I will send the summary by Friday 4 p.m. I will confirm it in the team group.'", "sub": "The what and the when are named. The report back closes the loop."}], "glosses": [{"k": "Why this is the whole skill", "t": "A commitment names the what and the when. Both sides can check it. The report back closes the loop. Revise every vague promise until it is checkable."}], "intent": "Read the recap card, then tap Continue.", "plateImg": "content/plates/CINE_S08_revise.png", "plateCap": "A leader walks his team through the revised promise."}, "assets": {"plate": "content/plates/CINE_S08_revise.png", "narration": "content/audio-mp3/S09-narration.mp3"}, "phase": "B", "pc": ["PC01", "PC02"], "sec": "Phase B \u00b7 You try: run the loop"}, {"id": "S10v", "n": 15, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "Watch me mark Promise A", "lead": "Phase C \u00b7 Watch me mark", "copy": "", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "film", "video": "content/video/mentor_S10v.mp4", "poster": "content/video/mentor_S10v_poster.jpg", "captions": "content/video/mentor_S10v.vtt", "transcript": "Now watch me mark Promise A and listen to the language I use. I do not give one overall tick. I mark the checks one by one. Check 1 is the say-do match. It asks one question. Did the action match the promise, the what and the when? Tamuno said he would call by three p.m. He did not call. Mrs. Bob called him twice. So Check 1 is Missing. Missing means it is not there. I quote his record. I name the check. I give the verdict. The mark follows the evidence, never my feelings. Now your turn. You will mark Check 2 beside me.", "glConcept": "Marking follows evidence. You quote their own record, name the check, then give the verdict. Met means the record shows it. Missing means it is not there. The mark is never a bare tick.", "intent": "Press play and watch me mark once. Then tap Continue. You will mark beside me."}, "assets": {"plate": "content/plates/CINE_S02a_case.png"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S10", "n": 16, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "How I mark Check 1", "lead": "Phase C \u00b7 Mark together", "copy": "", "narration": "Here is the record for Promise A. He said, 'I will call you by three p.m. today. I will tell you where your parcel is.' He did not call. Mrs. Bob called him twice. He said, 'I have been busy.' Check One is the say-do match. Did the action match the promise, the what and the when? He did not call by three, so Check One is MISSING. MISSING means it is not there. MET means the record shows it. A criterion is one promise you test at a time. The judgement has three parts. His record, the check, and the verdict. Never give one overall tick.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "model", "pupil": "Promise A \u00b7 the record", "script": "He said: 'I will call you by 3 p.m. today. I will tell you where your parcel is.' He did not call. Mrs. Bob called him twice. He said, 'I have been busy.'", "model": {"crit": "C1", "verdict": "Missing", "evidence": "He did not call by 3 p.m. She called him twice.", "words": "Quote his record. Name the check. Give the verdict, Met or Missing. Never give one overall tick.", "text": "Say-do match: the action matched the promise. It matched what he said and by when he said it."}, "glC1": "Check 1 is the say-do match. We write it C1. It asks one question. Did the action match the promise? Did he do what he said, by when he said it? His record answers it. He did not call by 3 p.m.", "glWords": "Two words carry this skill. MET means the record shows it. MISSING means it is not there. A criterion is one promise you test at a time. We write Check 1 as C1 and Check 2 as C2. That only keeps your record tidy.", "glModel": "A judgement always has three parts. First, their own words or record. Second, the check name. Third, Met or Missing. Never give one overall tick for the whole promise.", "coach": "Point to his record before you judge. The verdict follows the evidence. It never follows your feelings.", "intent": "Read his record, then read my mark. This is the pattern you will copy. Tap Continue.", "plateImg": "content/plates/CINE_S02a_case.png", "plateCap": "Mr. Tamuno's office carries every lesson in this unit."}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S10-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S11", "n": 17, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "You mark Check 2", "lead": "Phase C \u00b7 Mark together", "copy": "", "narration": "Now you mark. Judge Check Two on Promise A. Check Two is the loop closed. In plain words, was the outcome told back to Mrs. Bob? Did she hear it without chasing? Read the record again. Point to the words that earn your judgement before you tap. The two buttons say it with me. MET means the record shows it. MISSING means it is not there. She called him twice before he answered. So nothing was reported back. If you miss, I will explain what the mistake would cost. The rows you got right stay marked. One decision, then we move on.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "Promise A \u00b7 the record", "script": "He said: 'I will call you by 3 p.m. today. I will tell you where your parcel is.' He did not call. Mrs. Bob called him twice. He said, 'I have been busy.'", "learner": {"crit": "C2", "text": "Loop closed: the outcome was told back to Mrs. Bob. She did not have to chase him.", "answer": "Missing"}, "fbOk": "Check 2 is MISSING. It is not there. He made no call and sent no message. Mrs. Bob called him twice before he answered. Your record now shows the loop stayed open. The outcome was never reported back.", "fbNo": "Recording Met would tell Mrs. Bob her two chases count for nothing. Your record would hide an open loop. Read again. She called him twice. He only said, 'I have been busy.' Nothing was reported back before the chasing. Retry. Your correct rows are kept.", "coach": "Point to the words that earn the judgement before you tap. That habit is the whole skill.", "glC2": "Check 2 is the loop closed. We write it C2. It asks one question. Was the outcome told back to the person? Did they hear it without chasing? That is all it asks.", "hint": "Met means the record shows it. Missing means it is not there. Point to his record first, then tap.", "intent": "One decision. Is Check 2 Met or Missing? Point to his record, then tap.", "artefact": {"img": "content/artefacts/ART_whatsapp.jpg", "what": "The chase messages", "record": ["Tamuno promised to call Mrs. Bob by 3 p.m. today.", "He did not call her.", "Mrs. Bob called him twice.", "He said, 'I have been busy.'", "The outcome was never reported back to her."]}}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S11-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S12a", "n": 18, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "You mark Promise B: Check 1", "lead": "Phase C \u00b7 Mark together", "copy": "", "narration": "Now you mark Promise B alone, one check at a time. This is the promise to his team. He said, 'I will post the new shift roster by Friday.' He posted it on Friday at nine in the morning. Check 1 is the say-do match. It asks one question. Did the action match the promise, the what and the when? He named Friday. He posted on Friday. Read the record slowly. Point to the words that show the match. Met means the record shows it. Missing means it is not there. One decision, then we mark Check 2.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "Promise B \u00b7 the record", "script": "He said: 'I will post the new shift roster by Friday.' He posted it on Friday at 9 a.m. He added a note in the team group.", "learner": {"crit": "C1", "text": "Say-do match: he posted the roster by the day he named.", "answer": "Met"}, "glC2": "Check 1 is the say-do match. We write it C1. It asks one question. Did he do what he said, by when he said it? His record answers it.", "hint": "Met means the record shows it. Missing means it is not there. Point to his record first, then tap.", "fbOk": "Check 1 is MET. The record shows it. He named Friday and posted on Friday morning. The action matched the promise, the what and the when.", "fbNo": "Read the record again. He said by Friday. He posted on Friday at 9 a.m. The action matched the promise. Check 1 is Met because the record shows it. Retry. Your correct rows are kept.", "coach": "Point to the day he named and the day he posted. The match is in the record, not in your memory.", "intent": "One decision. Is Check 1 Met or Missing on Promise B?", "artefact": {"img": "content/artefacts/ART_team_board.jpg", "what": "The team task board", "record": ["He said, 'I will post the new shift roster by Friday.'", "He posted it on Friday at 9 a.m.", "The record shows the action matched the promise."]}}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S12a-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S12b", "n": 19, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "You mark Promise B: Check 2", "lead": "Phase C \u00b7 Mark together", "copy": "", "narration": "Second check on the same promise, and still one decision only. Check 2 is the loop closed. It asks one question. Was the outcome told back to the team? Did they hear it without chasing? Read the record again. He posted the roster on Friday. He added a note in the team group. The note told them it was up. Nobody had to ask. Point to the words that show the report back. Met means the record shows it. Missing means it is not there. One decision, then we lay both promises side by side.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "Promise B \u00b7 the record", "script": "He said: 'I will post the new shift roster by Friday.' He posted it on Friday at 9 a.m. He added a note in the team group.", "learner": {"crit": "C2", "text": "Loop closed: he told the team the roster was up. Nobody chased.", "answer": "Met"}, "glC2": "Check 2 is the loop closed. We write it C2. It asks one question. Was the outcome told back to the person? Did they hear it without chasing?", "hint": "Met means the record shows it. Missing means it is not there. Point to his record first, then tap.", "fbOk": "Check 2 is MET. The record shows it. He added a note in the team group. The team heard the outcome without chasing. The loop is closed.", "fbNo": "Read the record again. He added a note in the team group. That note told them the roster was up. The outcome was reported back. Check 2 is Met. Retry. Your correct rows are kept.", "coach": "The note in the team group is the report back. Point to it before you judge.", "intent": "One decision. Is Check 2 Met or Missing on Promise B?", "artefact": {"img": "content/artefacts/ART_notebook.jpg", "what": "The note to the team", "record": ["He posted the roster on Friday at 9 a.m.", "He added a note in the team group.", "The note said, 'The roster is up. Check your shifts.'", "The team heard the outcome without chasing."]}}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S12b-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S13", "n": 20, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "Side by side: what each promise proves", "lead": "Phase C \u00b7 Recap", "copy": "", "narration": "Lay the two promises side by side. Ask what each one actually proves. Promise A proves an open loop. He did not call, and he did not report back. Both checks are Missing. Mrs. Bob chased him twice. Promise B proves a closed loop. He posted on Friday and told the team. Both checks are Met. Nobody chased. Same leader, same week. Only the follow-through differs. This card is the habit. A record proves only what is in it. Marking reads what is there. Feedback names what is absent.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "cards": [{"lab": "Promise A \u00b7 to Mrs. Bob", "big": "He did not call. He did not report back.", "sub": "Check 1 Missing. Check 2 Missing. She chased him twice."}, {"lab": "Promise B \u00b7 to his team", "big": "He posted on Friday. He told the team.", "sub": "Check 1 Met. Check 2 Met. Nobody chased."}], "glosses": [{"k": "What a record can prove", "t": "A record proves only what is in it. Marking reads what is there. Feedback names the absent thing. Same leader, same week, only the follow-through differs."}], "intent": "Read both cards, then tap Continue.", "plateImg": "content/plates/CINE_S02a_case.png", "plateCap": "Mr. Tamuno's office carries every lesson in this unit."}, "assets": {"plate": "content/plates/CINE_S02a_case.png", "narration": "content/audio-mp3/S13-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S14", "n": 21, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "Feedback that asks for the missing evidence", "lead": "Phase C \u00b7 You try", "copy": "", "narration": "Both checks on Promise A are Missing. Now you coach Tamuno. Feedback has one job. Tell him where to look without doing the thinking for him. Praise alone leaves him guessing. Telling him the answer teaches nothing. The useful sentence names the missing move and the exact product to add. He must report back to Mrs. Bob. He must say where the parcel is. Pick the feedback that names the gap and the product. Read each one slowly. The right sentence tells him what to do next, not just that he failed.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "pupil": "Promise A \u00b7 the record", "script": "He did not call. Mrs. Bob called him twice. He said, 'I have been busy.'", "stem": "Both checks are Missing. What do you say back to Tamuno?", "choices": [{"v": "Call Mrs. Bob now. Tell her where the parcel is and when it will arrive.", "cap": "names the missing report back and the product", "ok": true}, {"v": "Good effort. Next time try harder.", "cap": "kind, but tells him nothing to act on", "ok": false}, {"v": "You failed. Do better.", "cap": "a verdict, not a pointer", "ok": false}], "fbOk": "Yes. It names the missing report back and the exact product to add. He can act on it without guessing.", "fbNo": "Useful feedback names the absent move and the product to add. Praise alone gives him nothing to act on. A bare verdict teaches nothing. Choose the sentence that tells him where to look.", "glChoices": "Feedback is a pointer, not a verdict. Name the missing move. Name the product that would close the loop.", "coach": "Point at the gap and name the product that fills it. That is how coaching builds the habit.", "intent": "Pick the feedback that names the gap and the product.", "plateImg": "content/plates/CINE_S14_feedback.png", "plateCap": "A manager points at the line that needs feedback."}, "assets": {"plate": "content/plates/CINE_S14_feedback.png", "narration": "content/audio-mp3/S14-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S15", "n": 22, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "Kept but not reported", "lead": "Phase C \u00b7 Mark together", "copy": "", "narration": "Here is a boundary case, because fair marking separates the two checks. Tamuno told a customer, 'I will email your receipt by noon.' He emailed it at noon. He did not tell her it was sent. She called to ask. Check 1 is the say-do match. He did it by the time he named, so Check 1 is Met. But Check 2 is the loop closed. Was the outcome told back without chasing? She had to call. So Check 2 is Missing. Doing the work is not closing the loop. Judge Check 2 only. One decision.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "Promise D \u00b7 the record", "script": "He said: 'I will email your receipt by noon.' He emailed it at noon. He did not tell her. She called to ask.", "learner": {"crit": "C2", "text": "Loop closed: the outcome was told back without her chasing.", "answer": "Missing"}, "glC2": "Check 2 is the loop closed. It asks one question. Was the outcome told back without chasing? Doing the work meets Check 1. It does not close the loop.", "hint": "Met means the record shows it. Missing means it is not there. She called to ask, so the loop stayed open.", "fbOk": "Check 2 is MISSING. It is not there. He emailed the receipt but told nobody. She had to call. The work was done, yet the loop stayed open.", "fbNo": "Read the record again. He emailed it at noon, so Check 1 is Met. But she called to ask. The outcome was not reported back. Check 2 is Missing. Retry. Your correct rows are kept.", "coach": "Keep the two checks separate. A kept promise can still leave an open loop. That is the nuance fair marking protects.", "intent": "One decision. Is Check 2 Met or Missing here?", "artefact": {"img": "content/artefacts/ART_docket.jpg", "what": "The delivery docket", "record": ["He said, 'I will email your receipt by noon.'", "He emailed it at noon.", "He did not tell her it was sent.", "She called to ask."]}}, "assets": {"plate": "content/plates/CINE_S14_feedback.png", "narration": "content/audio-mp3/S15-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S16", "n": 23, "secN": 3, "type": "widget", "engine": "teach-proof", "title": "A fresh promise: run the check", "lead": "Phase C \u00b7 Mark together", "copy": "", "narration": "One more record, and a clean match to find. Tamuno told a customer, 'I will deliver your parcel by Saturday.' He delivered it on Saturday. He left it with her neighbour and sent her a message. Read the record slowly. Check 1 is the say-do match. It asks one question. Did the action match the promise, the what and the when? He named Saturday. He delivered on Saturday. Point to the words that show the match. Met means the record shows it. Missing means it is not there. One decision, then we move to writing.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "Promise E \u00b7 the record", "script": "He said: 'I will deliver your parcel by Saturday.' He delivered it on Saturday. He sent her a message.", "learner": {"crit": "C1", "text": "Say-do match: he delivered the parcel by the day he named.", "answer": "Met"}, "glC2": "Check 1 is the say-do match. It asks one question. Did he do what he said, by when he said it? The record answers it.", "hint": "Met means the record shows it. Missing means it is not there. He named Saturday and delivered on Saturday.", "fbOk": "Check 1 is MET. The record shows it. He named Saturday and delivered on Saturday. The action matched the promise, the what and the when.", "fbNo": "Read the record again. He said by Saturday. He delivered on Saturday. The action matched the promise. Check 1 is Met. Retry. Your correct rows are kept.", "coach": "Point to the day he named and the day he delivered. The match is in the record.", "intent": "One decision. Is Check 1 Met or Missing here?", "artefact": {"img": "content/artefacts/ART_logbook.jpg", "what": "The dispatch logbook", "record": ["He said, 'I will deliver your parcel by Saturday.'", "He delivered it on Saturday.", "He left it with her neighbour and sent her a message."]}}, "assets": {"plate": "content/plates/CINE_S14_feedback.png", "narration": "content/audio-mp3/S16-narration.mp3"}, "phase": "C", "pc": ["PC02"], "sec": "Phase C \u00b7 Mark together"}, {"id": "S17", "n": 24, "secN": 4, "type": "widget", "engine": "teach-proof", "title": "Clear commitments: I write one, you write the next", "lead": "Phase D \u00b7 Write", "copy": "", "narration": "Now we write the commitment before we keep it. I write the first one aloud. I will send the weekly summary by Friday 4 p.m. One promise, one line, checkable by pointing at the record. Now you write the next. Name what you will do and by when. Type it in your own words. When you save it, my version appears beside yours. Different words are fine. What must match is this. One promise, a named what, a named when. Both sides must be able to check it. Write it and save.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "I write one commitment. You write the next. Name what you will do and by when.", "saveKey": "commit1", "model": "I will send the weekly summary by Friday 4 p.m. I will post it in the team group.", "glWrite": "A commitment is a promise someone can check. It names what you will do and by when. One promise per line.", "glModel": "Compare yours with mine. Different words are fine. Both must name the what and the when.", "intent": "Write one checkable commitment, then save it.", "plateImg": "content/plates/CINE_S17_write.png", "plateCap": "Hands write a promise that someone can check."}, "assets": {"plate": "content/plates/CINE_S17_write.png", "narration": "content/audio-mp3/S17-narration.mp3"}, "phase": "D", "pc": ["PC03"], "sec": "Phase D \u00b7 Write clear commitments"}, {"id": "S18", "n": 25, "secN": 4, "type": "widget", "engine": "teach-proof", "title": "Revise the vague promise", "lead": "Phase D \u00b7 You try", "copy": "", "narration": "Here is a draft that still carries the giveaway. 'I will sort it out soon.' Soon lets every day pass without a check. Three revisions are on the screen. Test each one the way we always test. What is the shortest answer that obeys it? The second still obeys with no deadline. The third names no product at all. Only one revision names the what and the when. Pick it. Read each one slowly. The right revision makes the promise checkable by both sides. A named deadline is the test.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "stem": "Draft: 'I will sort it out soon.' Which revision makes it checkable?", "choices": [{"v": "I will send the revised quote by Tuesday 5 p.m.", "cap": "names the what and the when", "ok": true}, {"v": "I will sort it out as soon as I can.", "cap": "still no deadline you can check", "ok": false}, {"v": "I will do everything about it.", "cap": "no product at all", "ok": false}], "fbOk": "Yes. It names the quote and the deadline. Both sides can check it. The shortest answer that obeys it is the commitment itself.", "fbNo": "Test each draft. As soon as I can still names no deadline. Everything names no product. Only the quote by Tuesday 5 p.m. is checkable.", "glChoices": "Run the check on every draft. A commitment names the what and the when. If either is missing, revise again.", "coach": "Read each draft aloud. Your ear catches the missing when faster than your eye does.", "intent": "Pick the revision that makes the promise checkable.", "plateImg": "content/plates/CINE_S17_write.png", "plateCap": "Hands write a promise that someone can check."}, "assets": {"plate": "content/plates/CINE_S17_write.png", "narration": "content/audio-mp3/S18-narration.mp3"}, "phase": "D", "pc": ["PC03"], "sec": "Phase D \u00b7 Write clear commitments"}, {"id": "S19", "n": 26, "secN": 4, "type": "widget", "engine": "teach-proof", "title": "Test your revision on a fresh record", "lead": "Phase D \u00b7 Mark together", "copy": "", "narration": "A revised promise is a commitment. A fresh record is the test. Here is a new promise. A sales rep said, 'I will send the quote by Tuesday 5 p.m.' She sent it on Tuesday at 4 p.m. Check 1 is the say-do match. It asks one question. Did the action match the promise, the what and the when? She named Tuesday 5 p.m. She sent it Tuesday at 4 p.m. That is before the deadline. Point to the words that show the match. Met means the record shows it. One decision.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "A sales rep \u00b7 the record", "script": "She said: 'I will send the quote by Tuesday 5 p.m.' She sent it on Tuesday at 4 p.m.", "learner": {"crit": "C1", "text": "Say-do match: she sent the quote by the time she named.", "answer": "Met"}, "glC2": "Check 1 is the say-do match. It asks one question. Did she do what she said, by when she said it? The record answers it.", "hint": "Met means the record shows it. Missing means it is not there. She sent it before the deadline.", "fbOk": "Check 1 is MET. The record shows it. She named Tuesday 5 p.m. and sent it at 4 p.m. The action matched the promise.", "fbNo": "Read the record again. She said by Tuesday 5 p.m. She sent it Tuesday at 4 p.m. That is before the deadline. Check 1 is Met. Retry.", "coach": "Point to the time she named and the time she sent. The match is in the record.", "intent": "One decision. Is Check 1 Met or Missing here?", "plateImg": "content/plates/CINE_S17_write.png", "plateCap": "Hands write a promise that someone can check."}, "assets": {"plate": "content/plates/CINE_S17_write.png", "narration": "content/audio-mp3/S19-narration.mp3"}, "phase": "D", "pc": ["PC02", "PC03"], "sec": "Phase D \u00b7 Write clear commitments"}, {"id": "S20", "n": 27, "secN": 4, "type": "widget", "engine": "teach-proof", "title": "The busy-week trap", "lead": "Phase D \u00b7 You try", "copy": "", "narration": "Here is the trap that catches every busy leader. Tamuno had a heavy week. He promised a call, then went quiet. It is easy to judge the outcome alone. He was busy, so we excuse him. But the loop is the skill, not the outcome. A busy week is exactly when the early flag matters most. He could not call. He should have flagged before the deadline. He did not. Pick the reason the loop broke. Judge the loop, not the busy week. The answer changes how you coach under pressure.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "pupil": "Promise A \u00b7 the record", "script": "He promised a call by 3 p.m. He went quiet. He said, 'I have been busy.'", "stem": "He was busy and went quiet. Why did the loop break?", "choices": [{"v": "He did not flag early before the deadline", "cap": "a busy week is when the early flag matters most", "ok": true}, {"v": "He was too busy to keep any promise", "cap": "blames the week, not the open loop", "ok": false}, {"v": "The customer should have waited", "cap": "makes the other person carry the gap", "ok": false}], "fbOk": "Exactly. A busy week is when the early flag matters most. He could not call, so he should have flagged before three. He did not.", "fbNo": "Judge the loop, not the busy week. He could not deliver. The move he missed is the early flag before the deadline. Busy is not an excuse for silence.", "glChoices": "Move three is do it, or flag early. If you cannot deliver, tell the person before the deadline. A late silence spends trust.", "coach": "Teach this trap before people meet it. The early flag is the move that protects trust under pressure.", "intent": "Pick the reason the loop broke.", "plateImg": "content/plates/CINE_S17_write.png", "plateCap": "Hands write a promise that someone can check."}, "assets": {"plate": "content/plates/CINE_S17_write.png", "narration": "content/audio-mp3/S20-narration.mp3"}, "phase": "D", "pc": ["PC02"], "sec": "Phase D \u00b7 Write clear commitments"}, {"id": "S21", "n": 28, "secN": 4, "type": "widget", "engine": "teach-proof", "title": "Explain the change to a colleague", "lead": "Phase D \u00b7 Write", "copy": "", "narration": "One last move in this phase, and it is spoken. Imagine a colleague asks at break. What did you actually change in that promise? Answer in two sentences, as you would speak them. I changed what. Because, why it matters. When you save, hear my version beside yours. I changed a vague intention into a checkable commitment. Now both sides can see the what and the when. If you can say it aloud, you own it. If you cannot, the method is still mine, not yours. Write it and save.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Tell a colleague what changed. Say it in two sentences.", "saveKey": "explainD", "model": "I changed a vague promise into a checkable one. Now both sides can see what I will do and by when.", "glWrite": "If you can say the change aloud in two sentences, you own it. If you cannot, the method is still mine.", "glModel": "Hear the shape. What changed, then why it matters. Your words may differ. The shape must not.", "intent": "Write two spoken sentences: what changed, and why it matters.", "plateImg": "content/plates/CINE_S17_write.png", "plateCap": "Hands write a promise that someone can check."}, "assets": {"plate": "content/plates/CINE_S17_write.png", "narration": "content/audio-mp3/S21-narration.mp3"}, "phase": "D", "pc": ["PC01", "PC03"], "sec": "Phase D \u00b7 Write clear commitments"}, {"id": "S22", "n": 29, "secN": 5, "type": "widget", "engine": "teach-proof", "title": "Same method, your role", "lead": "Phase E \u00b7 Transfer", "copy": "", "narration": "Everything we have done so far, we did on one case. Two promises from Tamuno's week. Now watch the method leave its home role. The four moves travel with us. Promise clearly. Write it down. Do it or flag early. Report back. The two checks travel too. Check 1 is the say-do match. Check 2 is the loop closed. In the next screens each role lends us one coached judgement. A recruiter, a sales rep, a coordinator. One screen each, then we hand the method back to you. The role changes. The loop does not.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "cards": [{"lab": "The four moves that travel", "big": "Promise clearly. Write it down. Do it or flag early. Report back.", "sub": "They worked on a courier promise. They work on a recruiter, a sales rep, a coordinator."}], "glosses": [{"k": "Why one screen per role", "t": "The method is the lesson, not the role. One coached judgement per role proves it travels. A full arc per role would only repeat it."}], "intent": "Read the bridge card, then tap Continue.", "plateImg": "content/plates/CINE_S22_roles.png", "plateCap": "Four roles carry the same folder and the same method."}, "assets": {"plate": "content/plates/CINE_S22_roles.png", "narration": "content/audio-mp3/S22-narration.mp3"}, "phase": "E", "pc": ["PC01"], "sec": "Phase E \u00b7 The method travels"}, {"id": "S23", "n": 30, "secN": 5, "type": "widget", "engine": "teach-proof", "title": "HR recruiter: kept or chased?", "lead": "Phase E \u00b7 Transfer", "copy": "", "narration": "The method visits a recruiter. She told a candidate, 'I will give you feedback by Thursday.' She sent the feedback on Thursday. She did not tell the candidate it was sent. The candidate emailed twice to ask. Check 2 is the loop closed. It asks one question. Was the outcome told back without chasing? The candidate had to email twice. So the loop stayed open. Read the record slowly. Point to the words that show the chasing. Met means the record shows it. Missing means it is not there. One decision.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "A recruiter \u00b7 the record", "script": "She said: 'I will give you feedback by Thursday.' She sent it Thursday. She did not tell the candidate. The candidate emailed twice.", "learner": {"crit": "C2", "text": "Loop closed: the candidate heard the outcome without chasing.", "answer": "Missing"}, "glC2": "Check 2 is the loop closed. It asks one question. Was the outcome told back without chasing? The candidate emailed twice, so the loop stayed open.", "hint": "Met means the record shows it. Missing means it is not there. The candidate emailed twice to ask.", "fbOk": "Check 2 is MISSING. It is not there. She sent the feedback but told nobody. The candidate emailed twice. The loop stayed open.", "fbNo": "Read the record again. The candidate emailed twice to ask. The outcome was not reported back. Check 2 is Missing. Retry. Your correct rows are kept.", "coach": "The two emails are the chasing. Point to them before you judge. The role changed. The check did not.", "intent": "One decision. Is Check 2 Met or Missing here?", "artefact": {"img": "content/artefacts/ART_email_chase.jpg", "what": "The chase emails", "record": ["She said, 'I will give you feedback by Thursday.'", "She sent the feedback on Thursday.", "She did not tell the candidate it was sent.", "The candidate emailed twice to ask."]}}, "assets": {"plate": "content/plates/CINE_S22_roles.png", "narration": "content/audio-mp3/S23-narration.mp3"}, "phase": "E", "pc": ["PC02"], "sec": "Phase E \u00b7 The method travels"}, {"id": "S24", "n": 31, "secN": 5, "type": "widget", "engine": "teach-proof", "title": "Sales quote: which words make the link?", "lead": "Phase E \u00b7 Transfer", "copy": "", "narration": "Now the feedback half of the same judgement. A sales rep sent a quote and told the customer. When you mark her check Met, quote the words that earn it. Otherwise the check stays invisible to her. Three phrases are on the screen. One sets the scene. One is merely a noun. Only one phrase carries the report back. She wrote, 'The quote is in your inbox. Tell me if anything changes.' Quote those words back to her. She learns what evidence looks like in her own role. Pick them.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "passage": "She sent the quote on Tuesday. She wrote: 'The quote is in your inbox. Tell me if anything changes.'", "stem": "Feedback must quote the words that earn her check. Which phrase carries the report back?", "choices": [{"v": "'The quote is in your inbox. Tell me if anything changes.'", "cap": "the outcome told back to the customer", "ok": true}, {"v": "'She sent the quote on Tuesday.'", "cap": "sets the scene, carries no report back", "ok": false}, {"v": "'the quote'", "cap": "a noun, not evidence of a closed loop", "ok": false}], "fbOk": "Yes. Quote those words back to her and the check becomes visible. The outcome was told back. The loop is closed.", "fbNo": "Feedback must quote the words that earn the check. Sending on Tuesday sets a scene. The quote is a noun. The report back is the message telling the customer it is there.", "glChoices": "In any role, evidence is the quoted words. The report back is the message that tells the person the outcome.", "coach": "Quote the words, not your memory of them. That is how feedback teaches the habit.", "intent": "Pick the phrase that carries the report back.", "artefact": {"img": "content/artefacts/ART_report_back.jpg", "what": "The report-back message", "record": ["She sent the quote on Tuesday.", "She wrote, 'The quote is in your inbox.'", "She added, 'Tell me if anything changes.'", "Her message told the customer the outcome."]}}, "assets": {"plate": "content/plates/CINE_S22_roles.png", "narration": "content/audio-mp3/S24-narration.mp3"}, "phase": "E", "pc": ["PC02"], "sec": "Phase E \u00b7 The method travels"}, {"id": "S25", "n": 32, "secN": 5, "type": "widget", "engine": "teach-proof", "title": "Project coordinator: minutes and reason", "lead": "Phase E \u00b7 Transfer", "copy": "", "narration": "The method visits a project coordinator. She promised the minutes by Monday. She sent them on Monday. She added a note: 'The minutes are up. The venue changed to Hall B.' Our check has two halves joined by and. The right product, and a relevant reason. Both halves must show in the record. The minutes are the product. The venue change is the reason that matters. A reason about the work counts. A reason about liking does not. Read her note. Decide Check 1. Met or Missing, one judgement.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "A coordinator \u00b7 the record", "script": "She said: 'I will send the minutes by Monday.' She sent them Monday. She wrote: 'The minutes are up. The venue changed to Hall B.'", "learner": {"crit": "C1", "text": "Say-do match: she sent the minutes by Monday, with the reason that matters.", "answer": "Met"}, "glC2": "Check 1 here has two halves joined by and. The right product, and a relevant reason. Both halves must show, or the check is Missing.", "hint": "Met means both halves show. Missing means one half is absent. A reason must be about the work.", "fbOk": "Check 1 is MET. The record shows it. She sent the minutes by Monday and named the venue change. Both halves show.", "fbNo": "The check has two halves. The minutes are the product. The venue change is a reason about the work. She sent them by Monday. Both halves show, so Check 1 is Met. Retry.", "coach": "Point to the product and the reason. Both must be in the record, not in your memory.", "intent": "One decision. Is Check 1 Met or Missing here?", "artefact": {"img": "content/artefacts/ART_calendar.jpg", "what": "The desk calendar", "record": ["She said, 'I will send the minutes by Monday.'", "She sent them on Monday.", "She wrote, 'The minutes are up.'", "She wrote, 'The venue changed to Hall B.'"]}}, "assets": {"plate": "content/plates/CINE_S22_roles.png", "narration": "content/audio-mp3/S25-narration.mp3"}, "phase": "E", "pc": ["PC02"], "sec": "Phase E \u00b7 The method travels"}, {"id": "S26", "n": 33, "secN": 5, "type": "widget", "engine": "teach-proof", "title": "An inbox of sixty: the clue that gives it away", "lead": "Phase E \u00b7 Transfer", "copy": "", "narration": "The method visits your hardest day. An inbox of sixty messages. The promise is sound. Reply to each customer by Friday. But one clue on the desk ends the loop quietly. Test each clue with the check. A shared log still demands a reply. A template is a tool, not an answer. But a printed reply-all script lets you copy one answer to sixty people. Nobody reads the actual question. In an inbox of sixty, that becomes sixty closed-looking loops that never closed. Pick the giveaway.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "pick", "stem": "Promise: reply to each customer by Friday. Which clue gives the answer away?", "choices": [{"v": "A printed reply-all script copied to everyone", "cap": "sixty copied answers, no real reply", "ok": true}, {"v": "A shared log of the promises", "cap": "a record, not a shortcut", "ok": false}, {"v": "A reply template you still fill in", "cap": "a tool that still demands the answer", "ok": false}], "fbOk": "Yes. With the script copied to all, the shortest answer is a copy. The real reply never happens. Sixty loops look closed but stay open.", "fbNo": "Run the check on each clue. A log and a template still demand a real reply. A copied reply-all script makes copying the shortest answer. The skill never runs.", "glChoices": "The check asks what the least work produces. A copied script produces copies, not replies. Audit your tools with the check.", "coach": "In an inbox of sixty, one giveaway becomes sixty open loops before you notice. Audit your materials.", "intent": "Pick the clue that lets people answer without the skill.", "plateImg": "content/plates/CINE_S22_roles.png", "plateCap": "Four roles carry the same folder and the same method."}, "assets": {"plate": "content/plates/CINE_S22_roles.png", "narration": "content/audio-mp3/S26-narration.mp3"}, "phase": "E", "pc": ["PC02"], "sec": "Phase E \u00b7 The method travels"}, {"id": "S27", "n": 34, "secN": 5, "type": "widget", "engine": "teach-proof", "title": "What stayed the same in every role", "lead": "Phase E \u00b7 Recap", "copy": "", "narration": "Three roles, three desks, one method. For the recruiter, the gap was an unreported feedback. For the sales rep, the evidence was the message that told the customer. For the coordinator, the check needed the product and the reason. What stayed the same in every role? The four moves and the two checks. Promise clearly, write it down, do it or flag early, report back. Check 1 is the say-do match. Check 2 is the loop closed. The role changed the evidence. It never changed the method. Now you run it alone.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "cards": [{"lab": "Recruiter, sales rep, coordinator", "big": "Same four moves. Same two checks. Check 1 say-do match. Check 2 loop closed.", "sub": "The role changed the evidence, never the method."}], "glosses": [{"k": "Transfer, in plain words", "t": "You can recognise the loop in a new role now. Phase F asks you to run it alone, on a case you have not met."}], "intent": "Read the transfer card, then tap Continue.", "plateImg": "content/plates/CINE_S22_roles.png", "plateCap": "Four roles carry the same folder and the same method."}, "assets": {"plate": "content/plates/CINE_S22_roles.png", "narration": "content/audio-mp3/S27-narration.mp3"}, "phase": "E", "pc": ["PC01", "PC02", "PC03"], "sec": "Phase E \u00b7 The method travels"}, {"id": "S28", "n": 35, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "The fresh case: Mrs. Kemi Adeyemi", "lead": "Phase F \u00b7 Scored", "copy": "", "narration": "Welcome to the scored section. Notice what changed. No coach card sits beside you now. The case is new. Mrs. Kemi Adeyemi is a project coordinator at an Abuja NGO. She made two promises in one week. She said she would send the donor report by Friday 5 p.m. She sent it on Monday and told nobody. She said she would confirm the venue by Wednesday. She confirmed it Wednesday and emailed the team. Two staff responses are on the screen. Keep them with you. The next three checks all return to this case. From here, the method is yours alone.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "table": {"kind": "table", "header": ["Promise", "Due", "Result"], "rows": [["Donor report", "Fri 5 p.m.", "Mon, silent"], ["Venue", "Wed", "Wed, told team"]]}, "cards": [{"lab": "What Kemi said", "big": "Donor report by Friday 5 p.m. Venue confirmed by Wednesday.", "sub": "Two promises from the same week."}, {"lab": "Two staff responses", "big": "Response 1: The report went out late. Response 2: She promised Friday 5 p.m. She sent it Monday and told nobody.", "sub": "Keep both responses for the three checks."}], "glosses": [{"k": "Why this case is new", "t": "This is the scored section. A fresh case proves you can run the loop alone. No coaching cards from here to the score."}], "intent": "Read the table and the two responses, then tap Continue.", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/S28-narration.mp3"}, "phase": "F", "pc": ["PC01", "PC02", "PC03"], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "S29", "n": 36, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "Check 1 of 3: find the say-do gap", "lead": "Phase F \u00b7 Scored", "copy": "", "narration": "Check one of three, scored. Kemi said she would send the donor report by Friday 5 p.m. She sent it on Monday. She told nobody. Find the say-do gap using the check you now own. Check 1 asks one question. Did the action match the promise, the what and the when? She named Friday 5 p.m. She sent it Monday. That is three days late. The gap is not in the report itself. The gap is between the time she named and the time she acted. Choose. Your first answer counts.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "quiz", "check": 1, "q": "Kemi promised the donor report by Friday 5 p.m. She sent it Monday. Where is the say-do gap?", "choices": [{"v": "She sent it three days after the time she named", "ok": true}, {"v": "The report was too short", "ok": false}, {"v": "The donor did not reply", "ok": false}], "fbOk": "Correct. She named Friday 5 p.m. and sent it Monday. The action did not match the when. Check 1 is Missing.", "fbNo": "Check 1 asks if the action matched the when. She named Friday and sent it Monday. The gap is the three late days, not the report length.", "glChoices": "Check 1 is the say-do match. Did she do what she said, by when she said it? The record answers it.", "intent": "Pick the say-do gap. Your first answer counts.", "mode": "scored", "checkId": 1, "answer": "She sent it three days after the time she named", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/S29-narration.mp3"}, "phase": "F", "pc": ["PC01"], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "S30", "n": 37, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "Check 2 of 3: commitment and revision", "lead": "Phase F \u00b7 Scored", "copy": "", "narration": "Check two of three, scored. Three revisions of Kemi's promise are offered. Pick the one that makes it checkable and closes the loop. Test them as always. A commitment names the what and the when. The report back closes the loop. 'I will send it soon' names no time. 'I will try to finish it' names no product. Only one revision names the deadline and the report back. Now both sides can check it, and nobody has to chase. Choose. Your first answer counts. The three checks together make your scored mark.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "quiz", "check": 2, "q": "Which revision makes Kemi's promise checkable and closes the loop?", "choices": [{"v": "I will send the donor report by Friday 5 p.m. and confirm it in the group.", "ok": true}, {"v": "I will send the report soon.", "ok": false}, {"v": "I will try to finish the report.", "ok": false}], "fbOk": "Correct. It names the what, the when, and the report back. Both sides can check it. The loop closes.", "fbNo": "A commitment names the what and the when. Soon names no time. Try names no product. Only the Friday 5 p.m. promise with a confirm closes the loop.", "glChoices": "A commitment is a promise someone can check. The report back closes the loop. Both must be present.", "intent": "Pick the revision that closes the gap. Your first answer counts.", "mode": "scored", "checkId": 2, "answer": "I will send the donor report by Friday 5 p.m. and confirm it in the group.", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/S30-narration.mp3"}, "phase": "F", "pc": ["PC02"], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "S31", "n": 38, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "Check 3 of 3: judge the two responses", "lead": "Phase F \u00b7 Scored", "copy": "", "narration": "Check three of three, scored, and it is the judgement itself. The criterion has two halves. The response names the gap, and supports it with evidence. Response one says the report went out late. It names a gap with nothing to stand on. Response two says she promised Friday 5 p.m., sent it Monday, and told nobody. It names the gap and quotes the evidence. Short is not better. Same case is not evidence. Pick the response that meets both halves. Your first answer counts. Then your score appears.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "quiz", "check": 3, "q": "Criterion: the response names the gap AND quotes the evidence. Which response meets it?", "choices": [{"v": "Response 2 - it names the late report and quotes Friday 5 p.m. against Monday", "ok": true}, {"v": "Response 1 - it is shorter and clearer", "ok": false}, {"v": "Both - they describe the same report", "ok": false}], "fbOk": "Correct. Response 2 names the gap and quotes the times that carry it. Response 1 names a gap with nothing to stand on.", "fbNo": "The criterion has two halves. Name the gap, and quote the evidence. Response 1 names a gap with no evidence. Length is not evidence. Response 2 carries both halves.", "glChoices": "A judgement has three parts. Their record, the check, the verdict. Evidence is the quoted words, not the length.", "intent": "Pick the response that meets both halves. Your first answer counts.", "mode": "scored", "checkId": 3, "answer": "Response 2 - it names the late report and quotes Friday 5 p.m. against Monday", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/S31-narration.mp3"}, "phase": "F", "pc": ["PC02"], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "S32", "n": 39, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "Interpret your result", "lead": "Phase F \u00b7 Your result", "copy": "", "narration": "Here is your score card for the three checks. Both attempts are shown on purpose, the first and the latest. A retry that improves is the point of practice, not a shame to hide. Read what the checks measured. Check 1 found the say-do gap. Check 2 closed it with a checkable revision. Check 3 judged the responses with evidence. If you missed one, it is not a verdict on you. It is a name for the move to rehearse. Phase G gives you the best rehearsal there is. Your own promise.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "gauge": true, "cards": [{"lab": "What the three checks measured", "big": "Check 1 found the gap. Check 2 closed it. Check 3 judged with evidence.", "sub": "First and latest attempts both shown. A retry that improves is the point."}], "glosses": [{"k": "If you missed a check", "t": "A missed check names the move to rehearse. The gap, the revision, or the judgement. Phase G lets you run all three on your own promise."}], "intent": "Read your score card, then tap Continue.", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/S32-narration.mp3"}, "phase": "F", "pc": ["PC01", "PC02", "PC03"], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "Q01", "n": 40, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "The unit quiz", "lead": "Phase F \u00b7 The unit quiz", "copy": "", "narration": "Now the unit quiz. Ten questions on everything we did together. Take your time. Your first answer to each question is the one that counts. After each answer I will tell you plainly why it is right or wrong. The pass mark is eight of ten. If you fall below it, read the notes and try again. Your three checks are safe. When you finish, submit the quiz and your result will appear. Your checks and your quiz together make your unit score out of thirteen.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "modulequiz", "pass": 8, "items": [{"type": "single", "q": "Tamuno promised to call Mrs. Bob by 3 p.m. He did not call. What is the say-do gap?", "options": ["The distance between his words and his actions", "The length of his phone call", "The number of customers he has", "The size of his team"], "answer": 0, "why": "The say-do gap is the distance between what a leader says and what he does. He did not call."}, {"type": "tf", "q": "A commitment names what you will do and by when.", "options": ["True", "False"], "answer": 0, "why": "A commitment is a promise someone can check. It names the what and the when."}, {"type": "single", "q": "Which promise is checkable?", "options": ["I will post the roster by Friday.", "I will sort it out soon.", "I will try my best.", "I will do it sometime."], "answer": 0, "why": "It names what he will do and by when. The others name no time you can check."}, {"type": "multi", "q": "Which moves belong to the follow-through loop? Tap all that apply.", "options": ["Promise clearly", "Write it down", "Do it or flag early", "Report back", "Wait to be chased"], "answer": [0, 1, 2, 3], "why": "The loop has four moves. Waiting to be chased is the opposite of report back."}, {"type": "single", "q": "Tamuno posted the roster on Friday and told the team. Which check is Met?", "options": ["Check 2, the loop closed", "Neither check", "Only the outcome", "Check 1 only"], "answer": 0, "why": "He told the team the outcome. Nobody chased. Check 2 is Met because the record shows it."}, {"type": "tf", "q": "Met means the record shows it. Missing means it is not there.", "options": ["True", "False"], "answer": 0, "why": "These are the two verdicts. You judge from the record, not from feelings."}, {"type": "single", "q": "Ebi fixed the problem but told nobody. Ebi said, 'I assumed you knew.' Which check is Missing?", "options": ["Check 2, the loop closed", "Check 1, the say-do match", "Both checks", "No check"], "answer": 0, "why": "Ebi did the work but did not report back. The loop stayed open. Check 2 is Missing."}, {"type": "multi", "q": "What makes a judgement fair? Tap all that apply.", "options": ["Quote their own words", "Name the check", "Give Met or Missing", "Give one overall tick"], "answer": [0, 1, 2], "why": "A judgement has three parts. One overall tick hides which check passed or failed."}, {"type": "single", "q": "Kemi promised the report by Friday 5 p.m. She sent it Monday. What is the verdict for Check 1?", "options": ["Missing, it is not there", "Met, the record shows it", "Cannot tell", "Met, she sent it eventually"], "answer": 0, "why": "She did not send it by the time she named. Check 1 is Missing."}, {"type": "single", "q": "What does your follow-through commitment pack hold?", "options": ["Your own promise, written and closed", "A certificate of attendance", "The mentor's promises", "Your ten quiz answers"], "answer": 0, "why": "The pack is your own checkable commitment. You write it, judge it, and close the loop."}], "intent": "Answer each question, then tap Next. Submit after question ten. The pass mark is eight of ten.", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/Q01-narration.mp3"}, "phase": "F", "pc": ["PC01", "PC02", "PC03"], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "Q02", "n": 41, "secN": 6, "type": "widget", "engine": "teach-proof", "title": "Your quiz result", "lead": "Phase F \u00b7 Your result", "copy": "", "narration": "Here is your quiz result. Eight or more out of ten is a pass. It shows the habit is yours. Below eight, read the note on each question you missed. Then try again. Your three checks are safe and your first quiz score is kept. Your checks and your quiz together make your unit score out of thirteen. The score goes to your LMS. When you are ready, continue to the last phase. There you will run the loop on a promise of your own.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "quizresult", "pass": 8, "items": [{"type": "single", "q": "Tamuno promised to call Mrs. Bob by 3 p.m. He did not call. What is the say-do gap?", "options": ["The distance between his words and his actions", "The length of his phone call", "The number of customers he has", "The size of his team"], "answer": 0, "why": "The say-do gap is the distance between what a leader says and what he does. He did not call."}, {"type": "tf", "q": "A commitment names what you will do and by when.", "options": ["True", "False"], "answer": 0, "why": "A commitment is a promise someone can check. It names the what and the when."}, {"type": "single", "q": "Which promise is checkable?", "options": ["I will post the roster by Friday.", "I will sort it out soon.", "I will try my best.", "I will do it sometime."], "answer": 0, "why": "It names what he will do and by when. The others name no time you can check."}, {"type": "multi", "q": "Which moves belong to the follow-through loop? Tap all that apply.", "options": ["Promise clearly", "Write it down", "Do it or flag early", "Report back", "Wait to be chased"], "answer": [0, 1, 2, 3], "why": "The loop has four moves. Waiting to be chased is the opposite of report back."}, {"type": "single", "q": "Tamuno posted the roster on Friday and told the team. Which check is Met?", "options": ["Check 2, the loop closed", "Neither check", "Only the outcome", "Check 1 only"], "answer": 0, "why": "He told the team the outcome. Nobody chased. Check 2 is Met because the record shows it."}, {"type": "tf", "q": "Met means the record shows it. Missing means it is not there.", "options": ["True", "False"], "answer": 0, "why": "These are the two verdicts. You judge from the record, not from feelings."}, {"type": "single", "q": "Ebi fixed the problem but told nobody. Ebi said, 'I assumed you knew.' Which check is Missing?", "options": ["Check 2, the loop closed", "Check 1, the say-do match", "Both checks", "No check"], "answer": 0, "why": "Ebi did the work but did not report back. The loop stayed open. Check 2 is Missing."}, {"type": "multi", "q": "What makes a judgement fair? Tap all that apply.", "options": ["Quote their own words", "Name the check", "Give Met or Missing", "Give one overall tick"], "answer": [0, 1, 2], "why": "A judgement has three parts. One overall tick hides which check passed or failed."}, {"type": "single", "q": "Kemi promised the report by Friday 5 p.m. She sent it Monday. What is the verdict for Check 1?", "options": ["Missing, it is not there", "Met, the record shows it", "Cannot tell", "Met, she sent it eventually"], "answer": 0, "why": "She did not send it by the time she named. Check 1 is Missing."}, {"type": "single", "q": "What does your follow-through commitment pack hold?", "options": ["Your own promise, written and closed", "A certificate of attendance", "The mentor's promises", "Your ten quiz answers"], "answer": 0, "why": "The pack is your own checkable commitment. You write it, judge it, and close the loop."}], "intent": "Read your result, then tap Continue.", "plateImg": "content/plates/CINE_S28_kemi.png", "plateCap": "Mrs. Kemi Adeyemi sits with the records of her week."}, "assets": {"plate": "content/plates/CINE_S28_kemi.png", "narration": "content/audio-mp3/Q02-narration.mp3"}, "phase": "F", "pc": [], "sec": "Phase F \u00b7 Independent check (scored)"}, {"id": "S33a", "n": 42, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Bring a real promise you made this week", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Now the unit comes home to your own work. Bring one promise you truly made this week. Not an invented one. Everything from here is built on it. An invented promise makes the rest theatre. First piece of your pack. Write the promise exactly as you said it. Do not improve it yet. We need the truth of what it currently promises. The whole method begins by reading the promise aloud and taking it seriously. Type it, save it, and we make it checkable next.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Bring a real promise you made this week. Write it as you said it.", "saveKey": "my_promise", "model": null, "glWrite": "Use a promise you truly made. Real work makes every later screen honest. An invented promise makes them theatre.", "intent": "Write the promise exactly as you said it, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S33a-narration.mp3"}, "phase": "G", "pc": ["PC03"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S33b", "n": 43, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Write it as a checkable commitment", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Second piece. Turn your promise into a commitment someone can check. Not what you meant. What both sides can see. A commitment names exactly what you will do. It names by when you will do it. This distinction matters more than it sounds. The check is measured between the promise as written and the time as named. Type it even if you already feel the gap opening. That feeling is the method working. Save it. The next screen defines what counts as done.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Write it as a checkable commitment. Name what you will do and by when.", "saveKey": "my_commit", "model": null, "glWrite": "A commitment names the what and the when. Both sides must be able to check it. Memory is not a record.", "intent": "Write your checkable commitment, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S33b-narration.mp3"}, "phase": "G", "pc": ["PC03"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S34a", "n": 44, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Define what counts as done", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Third piece, and the heart of your pack. Define what counts as done before you judge. Write one clear line for your own promise. One promise per line. If your sentence carries an and joining two promises, split it. A line that tests two things judges neither honestly. When you save, an example shape appears beside yours. One promise, visible in the record, testable by pointing. Match the shape in your own words. This is the check you will use on your own work.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Write what counts as done for your promise. One clear line.", "saveKey": "my_crit", "model": "The person receives the report by Friday 5 p.m. They can point to it in the shared log.", "glWrite": "One promise per line. If your line joins two promises with and, split it into two checks.", "glModel": "Compare shapes, not words. One promise, visible in the record, testable by pointing.", "intent": "Write one clear line defining what counts as done, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S34a-narration.mp3"}, "phase": "G", "pc": ["PC02"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S34b", "n": 45, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Revise to demand it", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Fourth piece. Revise your commitment so it demands what counts as done. One or two sentences, in your own words. Then run the check on it yourself, silently. What is the shortest answer that obeys my revised commitment? If that shortest answer already shows your check, the gap is closed. If it does not, tighten the wording until it does. This is the move Tamuno's promise learned in Phase B. Now you perform it on work that carries your name. Write it and save.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Revise your commitment so it demands what counts as done.", "saveKey": "my_commit2", "model": null, "glWrite": "Keep your own words. The check is the same. The shortest answer that obeys it must show your check.", "intent": "Write your revised commitment, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S34b-narration.mp3"}, "phase": "G", "pc": ["PC03"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S35a", "n": 46, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Try it twice: situation one", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Fifth piece, and the strangest. Become your own cautious colleague. Answer your revised commitment doing the least it asks. Write it poorly on purpose if you must. This is not showing off. It is a stress test. The least obedient work is what a tired person produces on a Friday. It is precisely what your check must survive. If situation one already shows your check, your commitment holds under minimum effort. Type it, save it, and we let a fuller answer next.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Situation one. Answer your commitment as a cautious person would. Do the least it asks.", "saveKey": "my_resp1", "model": null, "glWrite": "Write the least work that obeys it. That is what a cautious person produces. It is what your check must survive.", "intent": "Write the least work that obeys your commitment, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S35a-narration.mp3"}, "phase": "G", "pc": ["PC03"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S35b", "n": 47, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Try it twice: situation two", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Sixth piece. The same commitment, answered again by a confident person. The fuller response, with the extra reason and the neater sentence. Two contrasting responses give your check something honest to judge. A check that only ever meets one shape of answer has never been tested. You now hold a minimum and a fuller response to your own commitment. Tamuno held Promise A and Promise B the same way. The next screen marks them with your own words. Write it and save.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Situation two. Answer again as a fuller, stronger response.", "saveKey": "my_resp2", "model": null, "glWrite": "Two contrasting responses give your check something real to judge. The minimum and the fuller. One response proves nothing.", "intent": "Write a fuller response to your commitment, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S35b-narration.mp3"}, "phase": "G", "pc": ["PC03"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S36", "n": 48, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Judge each check with evidence", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Now mark your own work with your own check. This is the moment the whole unit has walked toward. Your check, written two screens ago, meets your situation one, written one screen ago. Decide Met or Missing. There is no wrong answer here and no score. Either verdict teaches you something true. If Met, point to the exact words that earn it. That pointing is the loop, felt from the marking side. If Missing, your commitment still leaks. Revising it once more is the honest entry in your pack. Decide.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "judge", "pupil": "Your situation one", "scriptFrom": "S35a", "critFrom": "S34a", "learner": {"crit": "C1", "reflect": true}, "glC2": "Your Check 1 is the line you wrote two screens ago. Met means your situation one shows it. Missing means it does not. Either answer teaches you something true.", "hint": "Met means the record shows it. Missing means it is not there. Point to your own words first, then tap.", "fbOk": "Now point to the exact words in your response that earn your verdict. If you can point, your check is testable. That is what the loop feels like from the marking side. If you cannot, revise once more. The pack records the revision honestly.", "intent": "One decision. Is your Check 1 Met or Missing in your situation one?", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S36-narration.mp3"}, "phase": "G", "pc": ["PC02"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S37", "n": 49, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Moderate with a colleague", "lead": "Phase G \u00b7 Your promise", "copy": "", "narration": "Seventh piece. Moderation is the habit that keeps marking honest across a whole team. Imagine the colleague beside you reads your check, your situation one, and your verdict. Write the one sentence they would say. Agree or challenge, with a reason. A review that only agrees adds nothing. The useful sentence names what they saw, or could not find. If no colleague is near today, write the sentence you would want. Use the best marker you know. Save it. One piece of your pack remains.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "write", "stem": "Write the sentence a colleague would say. Agree or challenge, with a reason.", "saveKey": "my_mod", "model": "I agree Check 1 is Met. Your log shows the report sent by Friday 5 p.m.", "glWrite": "Moderation is not politeness. A review that only agrees adds nothing. The useful sentence names what they saw or could not find.", "glModel": "Hear the shape. The verdict, then the thing seen or not found. Bring that shape to your real team.", "intent": "Write the colleague's reviewing sentence, then save it.", "plateImg": "content/plates/CINE_S33_own.png", "plateCap": "A worker brings his own promise to the window."}, "assets": {"plate": "content/plates/CINE_S33_own.png", "narration": "content/audio-mp3/S37-narration.mp3"}, "phase": "G", "pc": ["PC02"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S38", "n": 50, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Close your pack: my follow-through commitment", "lead": "Phase G \u00b7 Your pack", "copy": "", "narration": "Look at what you have built, piece by piece, without ever facing a blank page. Your promise as said. Your checkable commitment. What counts as done. Your revision. Two situations. Your verdict with the evidence pointed to. A colleague's reviewing sentence. That is your follow-through commitment, one page, your own promise. Every move of the loop is visible in order. Download it now. It saves as a plain text page you can print, share, or carry to your manager. The shape is yours for every promise after this.", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "recap", "download": true, "cards": [{"lab": "What your pack holds", "big": "Your promise, your commitment, your check, your revision, two situations, your verdict, a colleague's review.", "sub": "One page, your own promise, every move of the loop visible in order."}], "glosses": [{"k": "What to do with it", "t": "Take your follow-through commitment to your manager as proof of the work. Keep the shape for every promise you make next week."}], "intent": "Read your pack, then tap Download my follow-through commitment.", "plateImg": "content/plates/CINE_S38_pack.png", "plateCap": "The final pack shows a ticked checklist and a green tick on the phone."}, "assets": {"plate": "content/plates/CINE_S38_pack.png", "narration": "content/audio-mp3/S38-narration.mp3"}, "phase": "G", "pc": ["PC01", "PC02", "PC03"], "sec": "Phase G \u00b7 Apply it to your own promise"}, {"id": "S39", "n": 51, "secN": 7, "type": "widget", "engine": "teach-proof", "title": "Where this goes next", "lead": "Phase G \u00b7 Close", "copy": "", "widget": "content/widgets/widget-teach-proof.js", "data": {"kind": "film", "video": "content/video/mentor_S39.mp4", "poster": "content/video/mentor_S39_poster.jpg", "captions": "content/video/mentor_S39.vtt", "transcript": "Well done. You have come all the way through. Look back at where we started. A leader everyone stopped believing, because his words and actions did not match. You have now run the loop on his promises and on your own. You hold a checkable commitment, two checks, your evidence, and a colleague's review on one page. Remember, a score never decides trust on its own. The evidence does the talking. When you keep your next promise, watch for the moment nobody has to chase you. That is the loop at work. Next, unit three covers expectations and accountability. Until then, lead well.", "glConcept": "The unit ends where leadership begins. Write your next promise as a commitment before you make it. Close it with a report back.", "intent": "Press play once for the close. Then tap Continue to finish."}, "assets": {"plate": "content/plates/CINE_S38_pack.png"}, "phase": "G", "pc": [], "sec": "Phase G \u00b7 Apply it to your own promise"}];
+
+const SECTIONS=[{"n": 1, "name": "Phase A \u00b7 Welcome and the case"}, {"n": 2, "name": "Phase B \u00b7 You try: run the loop"}, {"n": 3, "name": "Phase C \u00b7 Mark together"}, {"n": 4, "name": "Phase D \u00b7 Write clear commitments"}, {"n": 5, "name": "Phase E \u00b7 The method travels"}, {"n": 6, "name": "Phase F \u00b7 Independent check (scored)"}, {"n": 7, "name": "Phase G \u00b7 Apply it to your own promise"}];
+
+/* ── SCORM 1.2 Bridge ── */
+/* Unit flag + compact suspend data + lesson_location bookmark.
+   Suspend payload: {"u":"LD01-U02","s":screen,"f":firstAnswers,"c":currentResponses,
+   "fs":firstCompleteScore,"ls":latestCompleteScore,"a":attempt,"d":unitDone}
+   Open-response prose and learner records are NEVER written here (flags only).
+   Course-level aggregation hook: on unit completion a "sagacia:unit-complete"
+   CustomEvent carries {unit, score}; a course shell sharing one SCO listens and
+   aggregates per-unit flags. Professional acceptance stays separate (never
+   derived from lesson_status). */
+var UNIT_FLAG="LD01-U02";
+var MEDIA_GROUPS={audio:true,plates:true,dem:true,mentor:true}; /* Stage C: all media live */
+window.SAGACIA_MEDIA_AVAILABLE=MEDIA_GROUPS;
+function findRealAPI(){
+  try{
+    var w=window,d=0;
+    while(w.parent&&w.parent!==w&&d<10){
+      if(w.parent.API&&typeof w.parent.API.LMSInitialize==="function")return w.parent.API;
+      w=w.parent;d++;
+    }
+    if(window.opener&&window.opener.API&&typeof window.opener.API.LMSInitialize==="function")return window.opener.API;
+  }catch(e){}
+  return null;
+}
+var localStore={};
+try{localStore=JSON.parse(window.localStorage.getItem("sagacia_ld01u02_scorm")||"{}")||{};}catch(e){localStore={};}
+function persistLocal(){try{window.localStorage.setItem("sagacia_ld01u02_scorm",JSON.stringify(localStore));}catch(e){}}
+var REAL_API=findRealAPI();
+/* LMS CONTRACT: the course NEVER publishes window.API or API_1484_11 itself. The LMS
+   connection is DISCOVERED up the parent/opener chain (findRealAPI); the discovered API
+   object - or, for offline file:// use, a private localStorage-backed stub - is held in
+   the closure variable API and never attached to this window. */
+var API=REAL_API||{
+  __stub:true,
+  LMSInitialize:function(){return"true"},
+  LMSFinish:function(){persistLocal();return"true"},
+  LMSGetValue:function(k){
+    if(localStore[k]!==undefined)return String(localStore[k]);
+    if(k==="cmi.core.lesson_location")return"0";
+    if(k==="cmi.core.lesson_status")return"incomplete";
+    return"";
+  },
+  LMSSetValue:function(k,v){localStore[k]=String(v);persistLocal();return"true"},
+  LMSCommit:function(){persistLocal();return"true"},
+  LMSGetLastError:function(){return"0"},
+  LMSGetErrorString:function(){return""},
+  LMSGetDiagnostic:function(){return""}
+};
+window.SAGACIA_SCORM={isStub:!REAL_API,unitFlag:UNIT_FLAG,mediaGroups:MEDIA_GROUPS};
+/* SCORM 1.2 handshake: Initialize FIRST, then READ the resume state
+   (lesson_location bookmark + suspend_data) BEFORE any write. */
+API.LMSInitialize("");
+var BOOT_LOC=API.LMSGetValue("cmi.core.lesson_location");
+var BOOT_SD=API.LMSGetValue("cmi.core.suspend_data");
+var BOOT_STATUS=API.LMSGetValue("cmi.core.lesson_status");
+if(!BOOT_STATUS||BOOT_STATUS==="not attempted"){
+  API.LMSSetValue("cmi.core.lesson_status","incomplete");
+  API.LMSCommit("");
+}
+
+/* ── Player state bridge (widgets consume window.SAGACIA_STATE) ── */
+var CORE=window.SAGACIA_CORE;
+var P=CORE.score.unpack(BOOT_SD);
+P.u=UNIT_FLAG;
+P.answerKey={};
+SCREENS.forEach(function(s){
+  if(s.data&&s.data.mode==="scored"&&s.data.checkId!==undefined){
+    P.answerKey[String(s.data.checkId)]=s.data.answer;
+  }
+});
+P.quizKey=[];
+SCREENS.forEach(function(s){
+  if(s.data&&s.data.kind==="modulequiz"){
+    for(var qi=0;qi<s.data.items.length;qi++)P.quizKey.push(s.data.items[qi].answer);
+  }
+});
+window.SAGACIA_STATE={
+  data:P,
+  get:function(k){return P[k];},
+  set:function(k,v){P[k]=v;},
+  save:function(){
+    P.s=cur;
+    API.LMSSetValue("cmi.core.suspend_data",CORE.score.pack(P));
+    API.LMSSetValue("cmi.core.lesson_location",String(cur));
+    API.LMSCommit("");
+  },
+  submitCheck:function(id,ans,key){
+    var ok=CORE.score.submit(P,String(id),ans,key);
+    if(CORE.score.allSubmitted(P)){
+      API.LMSSetValue("cmi.core.score.raw",String(P.ls));
+      API.LMSSetValue("cmi.core.score.min","0");
+      API.LMSSetValue("cmi.core.score.max",String(CORE.CHECK_IDS.length+CORE.QUIZ_TOTAL));
+      API.LMSCommit("");
+    }
+    window.SAGACIA_STATE.save();
+    return ok;
+  },
+  submitQuiz:function(answers){
+    var n=CORE.score.submitQuiz(P,answers,P.quizKey);
+    if(CORE.score.allSubmitted(P)){
+      API.LMSSetValue("cmi.core.score.raw",String(P.ls));
+      API.LMSSetValue("cmi.core.score.min","0");
+      API.LMSSetValue("cmi.core.score.max",String(CORE.CHECK_IDS.length+CORE.QUIZ_TOTAL));
+      API.LMSCommit("");
+    }
+    window.SAGACIA_STATE.save();
+    return n;
+  },
+  retryQuiz:function(){CORE.score.retryQuiz(P);window.SAGACIA_STATE.save();},
+  retryAll:function(){CORE.score.retryAll(P);window.SAGACIA_STATE.save();},
+  scores:function(){
+    return{first:P.fs===null?CORE.score.firstTotal(P):P.fs,
+           latest:P.ls===null?CORE.score.total(P):P.ls,
+           firstRaw:P.fs,latestRaw:P.ls,max:CORE.CHECK_IDS.length+CORE.QUIZ_TOTAL};
+  },
+  allSubmitted:function(){return CORE.score.allSubmitted(P);},
+  completeUnit:function(){
+    P.done=true;
+    API.LMSSetValue("cmi.core.lesson_status","completed");
+    window.SAGACIA_STATE.save();
+    try{window.dispatchEvent(new CustomEvent("sagacia:unit-complete",
+      {detail:{unit:UNIT_FLAG,score:window.SAGACIA_STATE.scores()}}));}catch(e){}
+  },
+  isDone:function(){return !!P.done;},
+  resp:function(k,v){
+    if(v===undefined)return P.cur["r_"+k];
+    if(v===null)delete P.cur["r_"+k];else P.cur["r_"+k]=v;
+  }
+};
+
+/* ── xAPI Bridge ── */
+window.SAGACIA_XAPI={statements:[]};
+window.SAGACIA_XAPI.send=function(stmt){this.statements.push(stmt);
+  window.dispatchEvent(new CustomEvent("sagacia:xapi",{detail:stmt}));};
+
+/* ── Engine State ── */
+var cur=0; // current screen index
+var visited=new Set();
+var audioEl=null;
+var audioPlaying=false;
+var widgetScript=null;
+var widgetTimeout=null;
+var widgetPollInterval=null;
+var widgetGen=0;
+var quizState=null;
+
+/* ── DOM refs ── */
+var mainArea=document.getElementById("mainArea");
+var btnPrev=document.getElementById("btnPrev");
+var btnNext=document.getElementById("btnNext");
+var btnPlay=document.getElementById("btnPlay");
+var playIcon=document.getElementById("playIcon");
+var btnTranscript=document.getElementById("btnTranscript");
+var narrSheet=document.getElementById("narrSheet");
+var narrSheetBody=document.getElementById("narrSheetBody");
+var narrSheetTitle=document.getElementById("narrSheetTitle");
+var progressFill=document.getElementById("progressFill");
+var progressText=document.getElementById("progressText");
+var menuBtn=document.getElementById("menuBtn");
+var drawerOverlay=document.getElementById("drawerOverlay");
+var drawer=document.getElementById("drawer");
+var drawerClose=document.getElementById("drawerClose");
+var drawerBody=document.getElementById("drawerBody");
+var bottomBar=document.getElementById("bottomBar");
+
+/* ── Responsive Scaling ── */
+function isMobile(){return window.innerWidth<900;}
+function scaleCanvas(){
+  var wrap=document.getElementById("canvas-wrap");
+  if(isMobile()){wrap.style.transform="none";return;}
+  var sw=window.innerWidth/1280;
+  var sh=window.innerHeight/720;
+  var s=Math.min(sw,sh);
+  wrap.style.transform="scale("+s+")";
+  wrap.style.transformOrigin="center center";
+}
+window.addEventListener("resize",function(){
+  document.body.classList.toggle("m",isMobile());
+  scaleCanvas();
+});
+document.body.classList.toggle("m",isMobile());
+scaleCanvas();
+
+/* ── Drawer ── */
+function buildDrawer(){
+  var html='<div class="drawer-section"><div class="drawer-section-title">LD01 / Unit 02 / December 2026</div><div style="font-size:12px;color:var(--gray400);padding:2px 0 10px;line-height:1.5">Building trust through consistency and communication<br>Mentor: Mrs. Adaeze Nwosu \u00b7 51 screens \u00b7 seven phases \u00b7 SCORM 1.2</div></div>';
+  SECTIONS.forEach(function(sec){
+    html+='<div class="drawer-section"><div class="drawer-section-title">'+esc(sec.name)+'</div></div>';
+    SCREENS.forEach(function(s){
+      if(s.secN!==sec.n)return;
+      var isCur=(SCREENS.indexOf(s)===cur);
+      var isVis=visited.has(s.id);
+      var typeCls="t-"+s.type;
+      var typeLabel=s.type.charAt(0).toUpperCase()+s.type.slice(1);
+      html+='<div class="drawer-item'+(isCur?" current":"")+'" data-idx="'+SCREENS.indexOf(s)+'">';
+      html+='<div class="drawer-item-check'+(isVis?" visited":"")+'"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>';
+      html+='<span>'+esc(s.title)+'</span>';
+      html+='<span class="drawer-item-type '+typeCls+'">'+typeLabel+'</span>';
+      html+='</div>';
+    });
+  });
+  drawerBody.innerHTML=html;
+  drawerBody.querySelectorAll(".drawer-item").forEach(function(el){
+    el.addEventListener("click",function(){
+      goTo(parseInt(el.getAttribute("data-idx")));
+      closeDrawer();
+    });
+  });
+}
+function openDrawer(){drawerOverlay.classList.add("open");drawer.classList.add("open");buildDrawer();}
+function closeDrawer(){drawerOverlay.classList.remove("open");drawer.classList.remove("open");}
+menuBtn.addEventListener("click",openDrawer);
+drawerOverlay.addEventListener("click",closeDrawer);
+drawerClose.addEventListener("click",closeDrawer);
+
+/* ── Progress ── */
+function updateProgress(){
+  var pct=Math.round(((cur+1)/SCREENS.length)*100);
+  progressFill.style.width=pct+"%";
+  progressText.textContent=pct+"%";
+  btnPrev.disabled=(cur===0);
+  btnNext.disabled=(cur===SCREENS.length-1);
+}
+
+/* ── Navigation ── */
+/* SCORM lesson_status: the unit is complete when the learner reaches the closing
+   screen AND all three scored checks AND the unit quiz are submitted. Completion is
+   never derived from the score, and the score is never derived from completion (§9m). */
+function checkUnitComplete(){
+  if(cur===SCREENS.length-1&&!window.SAGACIA_STATE.isDone()&&window.SAGACIA_STATE.allSubmitted()){
+    window.SAGACIA_STATE.completeUnit();
+  }
+}
+function goTo(idx){
+  if(idx<0||idx>=SCREENS.length)return;
+  cleanupScreen();
+  stopAudio();
+  cur=idx;
+  visited.add(SCREENS[cur].id);
+  renderScreen();
+  updateProgress();
+  // Narration audio NEVER auto-plays; text-only use is supported throughout.
+  // Narration (btnPlay) loads audio on explicit demand only.
+  window.SAGACIA_STATE.save();
+  checkUnitComplete();
+}
+btnPrev.addEventListener("click",function(){goTo(cur-1)});
+btnNext.addEventListener("click",function(){goTo(cur+1)});
+
+/* ── Audio ── */
+function getAudioPath(s){
+  return (s.assets&&s.assets.narration)?s.assets.narration:("content/audio-mp3/"+s.id+"-narration.mp3");
+}
+function stopAudio(){
+  if(audioEl){audioEl.pause();audioEl.src="";audioEl=null;}
+  audioPlaying=false;
+  updatePlayIcon();
+}
+function toggleAudio(){
+  var s=SCREENS[cur];
+  if(!s.narration)return;
+  if(audioPlaying&&audioEl){
+    audioEl.pause();audioPlaying=false;updatePlayIcon();return;
+  }
+  if(!window.SAGACIA_MEDIA_AVAILABLE.audio){
+    // Stage A: narration audio not yet bundled — transcript carries the same words.
+    openNarrSheet();
+    return;
+  }
+  if(!audioEl){
+    audioEl=new Audio(getAudioPath(s));
+    audioEl.addEventListener("ended",function(){audioPlaying=false;updatePlayIcon();});
+    audioEl.addEventListener("error",function(){
+      audioPlaying=false;audioEl=null;updatePlayIcon();openNarrSheet();
+    });
+  }
+  audioEl.play().catch(function(){});
+  audioPlaying=true;
+  updatePlayIcon();
+}
+function updatePlayIcon(){
+  var lbl=document.getElementById("playLabel");
+  if(audioPlaying){
+    playIcon.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    if(lbl)lbl.textContent="Stop";
+  }else{
+    playIcon.innerHTML='<polygon points="6,3 20,12 6,21"/>';
+    if(lbl)lbl.textContent="Narration";
+  }
+}
+btnPlay.addEventListener("click",toggleAudio);
+
+/* ── Transcript sheet ── */
+function openNarrSheet(){
+  var s=SCREENS[cur];
+  narrSheetBody.innerHTML="<p style='margin:0 0 10px;font-weight:700'>Mentor narration \u2014 Mrs. Adaeze Nwosu</p>";
+  narrSheetBody.appendChild(document.createTextNode(s.narration||""));
+  narrSheetTitle.textContent="Transcript \u2014 "+s.title+" \u00b7 Mentor: Mrs. Adaeze Nwosu";
+  narrSheet.classList.add("open");
+}
+function closeNarrSheet(){narrSheet.classList.remove("open");}
+btnTranscript.addEventListener("click",openNarrSheet);
+document.getElementById("narrSheetClose").addEventListener("click",closeNarrSheet);
+narrSheet.addEventListener("click",function(e){if(e.target===narrSheet)closeNarrSheet();});
+
+/* ── Cleanup ── */
+function cleanupScreen(){
+  stopAudio();
+  closeNarrSheet();
+  if(typeof closeResSheet==="function")closeResSheet();
+  // cleanup widget
+  if(widgetScript&&widgetScript.parentNode){widgetScript.parentNode.removeChild(widgetScript);widgetScript=null;}
+  if(widgetTimeout){clearTimeout(widgetTimeout);widgetTimeout=null;}
+  if(widgetPollInterval){clearInterval(widgetPollInterval);widgetPollInterval=null;}
+  if(window.SAGACIA_WIDGET){delete window.SAGACIA_WIDGET;}
+  // cleanup video
+  var vids=mainArea.querySelectorAll("video");
+  vids.forEach(function(v){v.pause();v.src="";});
+}
+
+/* ── Render Screen ── */
+function renderScreen(){
+  var s=SCREENS[cur];
+  var old=mainArea.querySelectorAll(".screen-container");
+  old.forEach(function(el){el.classList.remove("active");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},400);});
+
+  var container=document.createElement("div");
+  container.className="screen-container";
+  mainArea.appendChild(container);
+
+  var hasNarr=!!s.narration;
+  btnPlay.style.display=hasNarr?"flex":"none";
+  bottomBar.style.display="flex";
+
+  renderWidget(container,s);
+
+  btnTranscript.style.display=(hasNarr&&!container.querySelector("#transcriptToggle"))?"flex":"none";
+
+  requestAnimationFrame(function(){requestAnimationFrame(function(){container.classList.add("active");});});
+  setTimeout(function(){container.classList.add("active");},80);
+
+  window.SAGACIA_XAPI.send({actor:{},verb:{id:"http://adlnet.gov/expapi/verbs/experienced"},
+    object:{id:"urn:sagacia:ld01u02:"+s.id,definition:{name:{"en-US":s.title}}}});
+}
+
+/* ── WIDGET ── */
+function renderWidget(c,s){
+  var html='<div class="widget-screen">';
+  html+='<div class="widget-body" id="widgetContainer">';
+  html+='<div class="widget-fallback" id="widgetLoading" style="display:flex">';
+  html+='<div class="spinner"></div>';
+  html+='<div>Loading workshop activity\u2026</div>';
+  html+='</div></div></div>';
+  c.innerHTML=html;
+
+  // Use scoped queries on the NEW container (c) to avoid grabbing
+  // stale elements from old screens still in the DOM during transition.
+  var container=c.querySelector("#widgetContainer");
+  var loading=c.querySelector("#widgetLoading");
+
+  // Clean previous widget state
+  if(window.SAGACIA_WIDGET){delete window.SAGACIA_WIDGET;}
+  widgetGen++;
+  var thisGen=widgetGen;
+
+  function scaleWidget(){
+    var inner=container.querySelector(".widget-inner");
+    if(!inner)return;
+    if(isMobile()){
+      inner.classList.add("wg-m");
+      inner.style.transform="none";
+      container.style.height="auto";
+      return;
+    }
+    var cw=container.clientWidth||1280;
+    var ch=container.clientHeight||604;
+    var sc=Math.min(cw/1280,ch/720);
+    var dx=Math.max(0,Math.round((cw-1280*sc)/2));
+    inner.style.transform="translateX("+dx+"px) scale("+sc+")";
+    container.style.height=Math.ceil(720*sc)+"px";
+  }
+
+  // Load widget script with polling (more reliable than onload for file:// URLs)
+  widgetScript=document.createElement("script");
+  widgetScript.src=s.widget;
+  var loaded=false;
+
+  widgetScript.onerror=function(){
+    if(widgetGen===thisGen) showWidgetFallback(container);
+  };
+  document.head.appendChild(widgetScript);
+
+  // Poll for widget readiness with generation guard
+  // The generation counter ensures that if the user navigates away before
+  // the widget loads, the stale polling callback won't grab a future widget.
+  widgetPollInterval=setInterval(function(){
+    if(widgetGen!==thisGen){clearInterval(widgetPollInterval);widgetPollInterval=null;return;}
+    if(window.SAGACIA_WIDGET&&typeof window.SAGACIA_WIDGET.init==="function"){
+      clearInterval(widgetPollInterval);
+      widgetPollInterval=null;
+      if(widgetGen!==thisGen)return;
+      loaded=true;
+      try{
+        loading.style.display="none";
+        var inner=document.createElement("div");
+        inner.className="widget-inner";
+        container.appendChild(inner);
+        window.SAGACIA_WIDGET.init(inner,s);
+        if(isMobile())inner.classList.add("wg-m");
+        scaleWidget();requestAnimationFrame(function(){scaleWidget();});
+      }catch(e){
+        showWidgetFallback(container);
+      }
+    }
+  },100);
+
+  // Hard timeout: if widget doesn't load in 5s
+  setTimeout(function(){
+    if(widgetGen!==thisGen)return;
+    clearInterval(widgetPollInterval);
+    widgetPollInterval=null;
+    if(!loaded)showWidgetFallback(container);
+  },5000);
+}
+function showWidgetFallback(container){
+  container.innerHTML='<div class="widget-fallback" style="display:flex">'+
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'+
+    '<div style="font-weight:600;color:var(--gray700)">Workshop Activity</div>'+
+    '<div>This interactive activity requires the widget module to be loaded.</div>'+
+    '<div style="font-size:12px;color:var(--gray400)">Ensure the widget file is available in the content package.</div>'+
+    '</div>';
+}
+
+// Expose goTo globally (widget engines navigate via SC.goToScreen)
+window.goTo=goTo;
+
+// QA hooks (read/drive closure state from CDP verification harnesses)
+window.__QA={
+  screens:function(){return SCREENS;},
+  cur:function(){return cur;},
+  goTo:function(i){return goTo(i);},
+  state:function(){return window.SAGACIA_STATE;},
+  api:function(){return API;},
+  isMobile:function(){return (typeof isMobile==="function")?isMobile():false;}
+};
+
+/* ── RESOURCES (chrome button -> overlay sheet; offline resource card) ── */
+var resSheet=document.getElementById("resSheet");
+var resSheetBody=document.getElementById("resSheetBody");
+var RESOURCE_CARDS=[
+  {name:"My follow-through commitment \u2014 job aid (TXT)",desc:"Printable one-page aid for Phase G: write your promise, run the four-move loop, report back.",file:"resources/LD01-U02_my_follow-through_commitment.txt"}
+];
+function openResSheet(){
+  var s=SCREENS[cur];
+  var html='<p style="margin:0 0 12px;font-size:13px;line-height:1.5">Offline resource card \u2014 everything opens from this device. '+
+    'Screen files (plates, narration audio, mentor videos) arrive with the production bundle; the on-screen text and transcripts are complete without them.</p>';
+  html+='<div style="display:flex;flex-direction:column;gap:10px">';
+  RESOURCE_CARDS.forEach(function(r){
+    html+='<div style="border:1px solid rgba(23,34,46,.12);border-radius:10px;padding:10px 12px;background:#fff">';
+    html+='<div style="font-weight:800;font-size:13.5px">'+esc(r.name)+'</div>';
+    html+='<div style="font-size:12.5px;color:#4B5563;margin-top:3px;line-height:1.45">'+esc(r.desc)+'</div>';
+    html+='<a href="'+r.file+'" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#11406E" download>Open / download</a>';
+    html+='</div>';
+  });
+  html+='</div>';
+  html+='<p style="margin:12px 0 0;font-size:12px;color:#6B7280">Current screen: '+esc(s.id+' \u2014 '+s.title)+'</p>';
+  resSheetBody.innerHTML=html;
+  resSheet.classList.add("open");
+}
+function closeResSheet(){resSheet.classList.remove("open");}
+document.getElementById("btnResources").addEventListener("click",openResSheet);
+document.getElementById("resSheetClose").addEventListener("click",closeResSheet);
+resSheet.addEventListener("click",function(e){if(e.target===resSheet)closeResSheet();});
+
+/* ── Helpers ── */
+function esc(s){
+  if(!s)return"";
+  var d=document.createElement("div");d.textContent=s;return d.innerHTML;
+}
+
+/* ── Asset preflight ── */
+function showAssetNotice(){
+  if(document.getElementById("assetNotice"))return;
+  var d=document.createElement("div");
+  d.id="assetNotice";d.className="asset-notice";
+  d.innerHTML='<div class="asset-notice-card"><div class="asset-notice-icon"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/></svg></div>'+
+   '<div class="asset-notice-title">Course files not found</div>'+
+   '<div class="asset-notice-text">The images, audio and activities live in folders next to this file. Please extract the entire ZIP first, then open index.html from inside the extracted folder.</div></div>';
+  document.getElementById("canvas-wrap").appendChild(d);
+}
+
+/* ── Mobile best-experience notice (pops up once per device) ── */
+function showMobileNotice(){
+  var mobile=/Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent)||
+    (navigator.maxTouchPoints>1 && Math.min(window.screen.width,window.screen.height)<768);
+  if(!mobile) return;
+  var seen=false;
+  try{seen=window.localStorage.getItem("sagaciaMobileNoticeV1")==="1";}catch(e){}
+  if(seen) return;
+  var d=document.createElement("div");
+  d.className="mobile-notice";
+  d.innerHTML='<div class="mobile-notice-card">'+
+    '<div class="mobile-notice-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>'+
+    '<div class="mobile-notice-title">Best experienced on a desktop</div>'+
+    '<div class="mobile-notice-text">For the best experience and interaction, please switch to a desktop or laptop. You can still continue on this device.</div>'+
+    '<button class="mobile-notice-btn" type="button">Continue on this device</button></div>';
+  var vw=window.visualViewport?window.visualViewport.width:window.innerWidth;
+  d.style.fontSize=(Math.max(280,vw)/100)+'px';
+  document.body.appendChild(d);
+  d.querySelector("button").addEventListener("click",function(){
+    try{window.localStorage.setItem("sagaciaMobileNoticeV1","1");}catch(e){}
+    if(d.parentNode){d.parentNode.removeChild(d);}
+  });
+}
+
+function hashIdx(){
+  var hm=/^#([A-Z]\d{1,2}[a-z]?)$/.exec(window.location.hash||"");
+  if(!hm)return -1;
+  for(var i=0;i<SCREENS.length;i++){if(SCREENS[i].id===hm[1])return i;}
+  return -1;
+}
+
+/* ── Init ── */
+/* LMSInitialize + resume READS already happened at the top of the SCORM bridge
+   (Initialize first; lesson_location bookmark + suspend_data read before any write). */
+// Resume: lesson_location bookmark + suspend data (first answers never erased)
+(function(){
+  var loc=parseInt(BOOT_LOC,10);
+  if(!isFinite(loc)||loc<0)loc=0;
+  if(typeof P.s==="number"&&P.s>=0&&P.s<SCREENS.length)loc=P.s;
+  if(loc>=SCREENS.length)loc=SCREENS.length-1;
+  /* #Sxx deep links (preview galleries) win over the resume bookmark */
+  var hi=hashIdx();
+  if(hi>=0)loc=hi;
+  cur=loc;
+  for(var i=0;i<=cur;i++)visited.add(SCREENS[i].id);
+})();
+window.addEventListener("hashchange",function(){
+  var hi=hashIdx();
+  if(hi>=0&&hi!==cur)goTo(hi);
+});
+renderScreen();
+updateProgress();
+showMobileNotice();
+window.SAGACIA_STATE.save();
+checkUnitComplete();
+/* Re-assert earned state on resume: if the connection dropped before the LMS received
+   the score or the completion, the learner's checks are already in suspend_data and the
+   LMS must be told again - a resumed learner must never lose an earned score (§9m). */
+if(window.SAGACIA_STATE.allSubmitted()){
+  var RS=window.SAGACIA_STATE.scores();
+  API.LMSSetValue("cmi.core.score.raw",String(RS.latest));
+  API.LMSSetValue("cmi.core.score.min","0");
+  API.LMSSetValue("cmi.core.score.max",String(CORE.CHECK_IDS.length+CORE.QUIZ_TOTAL));
+  if(window.SAGACIA_STATE.isDone())API.LMSSetValue("cmi.core.lesson_status","completed");
+  API.LMSCommit("");
+}
+
+// Cleanup on unload: suspend data committed, then Finish
+window.addEventListener("beforeunload",function(){
+  cleanupScreen();
+  window.SAGACIA_STATE.save();
+  API.LMSFinish("");
+});
+
+})();
+</script>
+</body>
+</html>
