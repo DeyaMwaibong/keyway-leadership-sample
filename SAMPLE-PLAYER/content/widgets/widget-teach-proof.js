@@ -11,6 +11,7 @@
  *   "model"       S11a — the pupil's script beside the mentor's model judgement of C1.
  *   "judge"       S11b — the learner's ONE judgement on C2; consequence feedback; retry
  *                  keeps correct rows.
+ *   "resources"   S38b — your resource pack: five designed download buttons (<a download>).
  * ES5 vanilla JS; offline file:// safe (no fetch/storage/external imports);
  * tap-only, widget controls >=64px; bold-content rule (body >=20px, headings
  * >=34px on the 1280x720 logical canvas). Engines self-define their tokens.
@@ -250,12 +251,19 @@
     '.tp-fitholder{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;width:100%}',
     '.tp-fitbox{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:9px;transform-origin:top left}',
     '.tp-platecol{flex:0 0 34%;min-width:0;display:flex;flex-direction:column;gap:10px}',
+    /* owner 2026-12-16: a photo must never be reduced to a cropped slice. The tall
+       column is painted by a blurred, darkened echo of the SAME photo; the photo
+       itself sits whole (object-fit:contain, full column width) on top of it with
+       a soft print shadow. */
     '.tp-plateframe{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:16px;background:#0E2A47}',
-    '.tp-plateimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
-    '.tp-platescrim{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;',
-    'background:linear-gradient(180deg,rgba(8,28,49,0) 0%,rgba(8,28,49,.62) 55%,rgba(8,28,49,.88) 100%)}',
-    '.tp-platecap{position:absolute;left:12px;right:12px;bottom:12px;font-size:15px;line-height:1.3;font-weight:800;',
-    'color:#F7F9FC;background:rgba(8,28,49,.55);border-radius:10px;padding:7px 11px;text-shadow:0 1px 6px rgba(0,0,0,.9)}',
+    '.tp-plateecho{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;',
+    'filter:blur(26px) saturate(1.18) brightness(.56);transform:scale(1.28);transform-origin:center}',
+    '.tp-plateimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:1;',
+    'filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}',
+    '.tp-platescrim{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;z-index:2;',
+    'background:linear-gradient(180deg,rgba(8,28,49,0) 0%,rgba(8,28,49,.48) 62%,rgba(8,28,49,.84) 100%)}',
+    '.tp-platecap{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;font-size:15px;line-height:1.3;font-weight:800;',
+    'color:#F7F9FC;background:rgba(8,28,49,.62);border-radius:10px;padding:7px 11px;text-shadow:0 1px 6px rgba(0,0,0,.9)}',
     '.tp-plateband{display:none}',
     /* evidence artefact: the photograph supplies authenticity, the HTML panel
        supplies the readable record (generated glyphs are never the record). */
@@ -264,9 +272,36 @@
     '.tp-artrec ul{margin:6px 0 0;padding:0 0 0 18px}',
     '.tp-artrec li{font-size:16px;line-height:1.38;font-weight:700;color:#17222E;margin-top:4px}',
     '.tp-artrec-m{display:none}',
+    /* S38b — your resource pack (owner 2026-12-16: a Resources Download Screen just before
+       the last screen, each resource a beautifully designed button). Five real <a download>
+       cards, one per file kept beside the player; the rows flex to fill the visible band. */
+    '.tp-reslist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}',
+    '.tp-resbtn{flex:1 1 0;min-height:64px;display:flex;align-items:center;gap:13px;padding:8px 16px 8px 12px;',
+    'background:#FFFFFF;border:1.5px solid rgba(14,42,71,.18);border-left:6px solid #195D9C;border-radius:16px;',
+    'box-shadow:0 8px 22px rgba(8,28,49,.12);text-decoration:none;color:#17222E;cursor:pointer;',
+    'transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}',
+    '.tp-resbtn:hover{transform:translateY(-2px);border-color:#195D9C;box-shadow:0 14px 30px rgba(8,28,49,.20)}',
+    '.tp-resbtn:active{transform:translateY(0) scale(.995)}',
+    '.tp-resbtn:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}',
+    '.tp-resic{flex:0 0 48px;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;',
+    'background:linear-gradient(135deg,#195D9C 0%,#0E2A47 100%);color:#F2B33D;box-shadow:0 4px 10px rgba(14,42,71,.25)}',
+    '.tp-resic svg{width:26px;height:26px;display:block}',
+    '.tp-resmid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}',
+    '.tp-resh{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px}',
+    '.tp-resname{font-size:21px;font-weight:800;letter-spacing:-.2px;line-height:1.18;color:#11406E}',
+    '.tp-reskind{font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#195D9C;',
+    'background:#E8F1F9;border-radius:99px;padding:3px 9px;white-space:nowrap}',
+    '.tp-resdesc{font-size:15.5px;line-height:1.3;font-weight:650;color:#39485A}',
+    '.tp-resdl{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;',
+    'padding:0 18px;border-radius:99px;background:#195D9C;color:#FFFFFF;font-size:16.5px;font-weight:800;',
+    'letter-spacing:.2px;box-shadow:0 6px 14px rgba(25,93,156,.30);transition:background .2s ease}',
+    '.tp-resdl svg{width:19px;height:19px;display:block}',
+    '.tp-resbtn:hover .tp-resdl,.tp-resbtn:focus-visible .tp-resdl{background:#0E2A47}',
+    '@media (prefers-reduced-motion: reduce){.tp-resbtn,.tp-resdl{transition:none}',
+    '.tp-resbtn:hover,.tp-resbtn:active{transform:none}}',
     /* Ken Burns drift lives INSIDE the overflow-hidden frame, so no layout box can
        ever move; prefers-reduced-motion disables it (owner wow package D6). */
-    '@keyframes kw-kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.08) translate(-1.2%,1%)}}',
+    '@keyframes kw-kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.04) translate(-.5%,.4%)}}',
     '.tp-kb{animation:kw-kb 18s ease-in-out infinite alternate;will-change:transform}',
     '@media (prefers-reduced-motion: reduce){.tp-kb{animation:none}}',
     /* certificate (D7): print-styled A4 sheet, isolated by @media print, no LMS writes */
@@ -372,8 +407,10 @@
     '.wg-m .tp-fitholder{position:static;overflow:visible;flex:none;width:auto}',
     '.wg-m .tp-fitbox{position:static;transform:none!important;width:auto!important}',
     '.wg-m .tp-plateband{display:block;position:relative;overflow:hidden;border-radius:14px;',
-    'aspect-ratio:16/7;max-height:150px;background:#0E2A47;margin-bottom:10px}',
-    '.wg-m .tp-plateband .tp-plateimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+    'background:#0E2A47;margin-bottom:10px}',
+    '.wg-m .tp-plateband .tp-plateecho{display:none}',
+    '.wg-m .tp-plateband .tp-plateimg{position:static;width:100%;height:auto;display:block;filter:none}',
+    '.wg-m .tp-plateband .tp-kb{animation:none}',
     '.wg-m .tp-plateband .tp-platecap{font-size:13px;padding:5px 9px;left:8px;right:8px;bottom:8px}',
     '.wg-m .tp-artrec-m{display:block;margin:0 0 10px}',
     '.wg-m .tp-artrec-m ul{margin:6px 0 0;padding:0 0 0 18px}',
@@ -398,7 +435,15 @@
     '.wg-m .tp-qopt{min-height:56px;font-size:17px}',
     '.wg-m .tp-scorebig{font-size:32px}',
     '.wg-m .tp-pchead{font-size:18px}',
-    '.wg-m .tp-pctext{font-size:15px}'
+    '.wg-m .tp-pctext{font-size:15px}',
+    '.wg-m .tp-reslist{flex:0 0 auto;gap:10px}',
+    '.wg-m .tp-resbtn{flex:0 0 auto;flex-wrap:wrap;padding:11px 12px;gap:8px 10px;border-left-width:5px}',
+    '.wg-m .tp-resic{flex:0 0 42px;width:42px;height:42px;border-radius:11px}',
+    '.wg-m .tp-resic svg{width:22px;height:22px}',
+    '.wg-m .tp-resmid{flex:1 1 calc(100% - 54px)}',
+    '.wg-m .tp-resname{font-size:18px}',
+    '.wg-m .tp-resdesc{font-size:14.5px}',
+    '.wg-m .tp-resdl{flex:1 1 100%;min-height:48px;font-size:16px}'
   ].join('\n');
 
   function inject() {
@@ -440,11 +485,20 @@
   }
 
   /* photographic plate affordance (D3): desktop a ~34% photo column beside the
-     content, below desktop width a top band (aspect 16/7, max 150px). The caption
-     chip carries plain words over a scrim; the Ken Burns drift lives inside the
+     content, below desktop width a top band (full width, natural aspect ratio).
+     Owner 2026-12-16: the WHOLE photo is shown — the frame carries a blurred
+     echo of the same photo behind it, the photo itself is object-fit:contain
+     (desktop) or full-width natural aspect (phone). The caption chip carries
+     plain words over a scrim; the Ken Burns drift lives inside the
      overflow-hidden frame so no layout box can move. */
   function plateFrame(imgSrc, cap, cls) {
     var f = SC.div(cls);
+    var echo = document.createElement('img');
+    echo.className = 'tp-plateecho';
+    echo.setAttribute('aria-hidden', 'true');
+    echo.alt = '';
+    echo.src = imgSrc;
+    f.appendChild(echo);
     var im = document.createElement('img');
     im.className = 'tp-plateimg tp-kb';
     im.src = imgSrc;
@@ -1131,6 +1185,50 @@
     inner.appendChild(root);
   }
 
+  /* ---------------- S38b — your resource pack: five designed download buttons ----------------
+     Owner 2026-12-16: a Resources Download Screen just before the last screen. Each of the
+     five resources is a designed button (icon tile, name, format chip, one plain line,
+     Download pill) and a real <a download> to the file kept beside the player — the same
+     five files as the Resources drawer, so it works offline and from the published site. */
+  var RES_IC = {
+    manual: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    workbook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    guide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    jobaid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    commit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>'
+  };
+  var RES_DL_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+  function buildResources(inner, s) {
+    var d = s.data || {};
+    var root = SC.div('tp-root');
+    root.appendChild(head(s));
+    root.appendChild(intentBar(d.intent || 'Download any file you want to keep. Then tap Continue.'));
+    var list = SC.div('tp-reslist');
+    (d.cards || []).forEach(function (c) {
+      var a = document.createElement('a');
+      a.className = 'tp-resbtn';
+      a.setAttribute('href', c.file);
+      a.setAttribute('download', '');
+      a.setAttribute('aria-label', 'Download ' + c.name + '. ' + c.meta + '.');
+      a.innerHTML =
+        '<span class="tp-resic" aria-hidden="true">' + (RES_IC[c.ic] || RES_IC.manual) + '</span>' +
+        '<span class="tp-resmid">' +
+          '<span class="tp-resh"><span class="tp-resname">' + SC.esc(c.name) + '</span>' +
+          '<span class="tp-reskind">' + SC.esc(c.meta) + '</span></span>' +
+          '<span class="tp-resdesc">' + SC.esc(c.desc) + '</span>' +
+        '</span>' +
+        '<span class="tp-resdl" aria-hidden="true">' + RES_DL_IC + '<span>Download</span></span>';
+      list.appendChild(a);
+    });
+    root.appendChild(list);
+    if (d.glPack) root.appendChild(gloss('What these files are', d.glPack));
+    var row = SC.div('tp-row');
+    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
+    root.appendChild(row);
+    inner.appendChild(root);
+  }
+
   /* ---------------- T01 — title screen: authoring-tool cover, one Begin ---------------- */
   function buildTitle(inner, s) {
     var d = s.data || {};
@@ -1688,6 +1786,7 @@
     else if (kind === 'quiz') buildPick(inner, s, true);
     else if (kind === 'write') buildWrite(inner, s);
     else if (kind === 'recap') buildRecap(inner, s);
+    else if (kind === 'resources') buildResources(inner, s);
     else buildCaseStory(inner, s);
     mountVisuals(inner, s);
   }
