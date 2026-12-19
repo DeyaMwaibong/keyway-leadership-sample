@@ -628,7 +628,7 @@
     var d = s.data || {};
     var root = SC.div('tp-root');
     root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Look at both labels, then tap Continue.'));
+    root.appendChild(intentBar(d.intent || 'Look at both labels, then select Continue.'));
     var items = priceItems(d);
     if (items.length) root.appendChild(pricesRow(items));
     if (d.glPrices) root.appendChild(gloss('What this pair is for', d.glPrices));
@@ -719,7 +719,7 @@
     var steps = d.steps || [];
     var root = SC.div('tp-root');
     root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Tap Next move.'));
+    root.appendChild(intentBar(d.intent || 'Select Next move.'));
     if (d.glHow) root.appendChild(gloss('How to follow', d.glHow));
 
     var prev = st.resp ? st.resp(s.id) : undefined;
@@ -794,7 +794,7 @@
       '<div class="tp-big">' + SC.esc(mo.text || '') + '</div>' +
       '<div style="margin-top:8px"><span class="tp-verdict' + (mo.verdict === 'Missing' ? ' miss' : '') + '">' + SC.esc(mo.verdict || 'Met') +
       '</span><span class="tp-vmean">= ' + SC.esc(MEAN[mo.verdict || 'Met'] || '') + '</span></div>' +
-      '<div class="tp-ev">' + SC.esc(d.evLab || 'Evidence, from the record') + ': &ldquo;' + SC.esc(mo.evidence) + '&rdquo;</div>');
+      '<div class="tp-ev">' + SC.esc(d.evLab || 'Proof, from the record') + ': &ldquo;' + SC.esc(mo.evidence) + '&rdquo;</div>');
     if (d.glC1) mc.appendChild(gloss('Check 1 in plain words', d.glC1));
     right.appendChild(mc);
 
@@ -906,7 +906,7 @@
       if (!submitted) {
         /* greyed until a verdict is picked, so the next action is never a guess. */
         var chk = btn('Check my marking', '', function () {
-          if (!choice) { msg.textContent = 'Tap Met or Missing first \u2014 one judgement for ' + (lr.crit || 'C2') + '.'; return; }
+          if (!choice) { msg.textContent = 'Select Met or Missing first \u2014 this is your one judgement for ' + checkName(lr.crit || 'C2') + '.'; return; }
           msg.textContent = '';
           submitted = true;
           ok = lr.reflect ? true : (choice === lr.answer);
@@ -921,7 +921,7 @@
         btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
       } else {
         fbWrap.appendChild(SC.div('tp-fb no', SC.esc(d.fbNo)));
-        btnRow.appendChild(btn('Retry the missed cell', 'sec', function () {
+        btnRow.appendChild(btn('Try again', 'sec', function () {
           /* retry keeps correct rows: only the missed choice is cleared. */
           choice = null;
           submitted = false;
@@ -1009,7 +1009,7 @@
       if (coach && submitted && !ok) right.appendChild(coach);
       if (!submitted) {
         var chk = btn(scored ? 'Submit my answer' : 'Check my choice', '', function () {
-          if (pick === null) { msg.textContent = 'Tap one choice first.'; return; }
+          if (pick === null) { msg.textContent = 'Select one choice first.'; return; }
           msg.textContent = '';
           submitted = true;
           ok = !!d.choices[pick].ok;
@@ -1094,7 +1094,7 @@
     var st = SC.state();
     var root = SC.div('tp-root');
     root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read, then tap Continue.'));
+    root.appendChild(intentBar(d.intent || 'Read, then select Continue.'));
     /* A table stacked above its cards overflowed the stage by 147 px, and side-by-side
        cards alone still left 58 px over (S28, measured 2026-11-24): when a table exists
        the table takes the narrow left column and the cards + glosses the right one, so
@@ -1134,7 +1134,7 @@
           ? (sc.latest + ' of 3 correct on your latest attempt')
           : 'Not all three checks are submitted yet') + '</div>' +
         '<div class="tp-ev">' + (allIn
-          ? ('First attempt: ' + sc.first + ' of 3. A retry that improves is the point of practice, not a shame to hide.')
+          ? ('First attempt: ' + sc.first + ' of 3. A retry that improves is the whole point of practice.')
           : 'Answer Check 1, Check 2 and Check 3, then come back. Your score appears here and is sent to your LMS.') + '</div>');
       left.appendChild(g);
     }
@@ -1156,17 +1156,17 @@
     }
     var row = SC.div('tp-row');
     if (d.download) {
-      row.appendChild(btn('Download my follow-through commitment', 'gold', function () {
+      row.appendChild(btn('Download my promise page', 'gold', function () {
         var L = [];
-        L.push('LD01-U02 - my follow-through commitment');
+        L.push('LD01-U02 - my promise page');
         L.push('The promise I made: ' + ((st.resp('S33a') || {}).text || ''));
-        L.push('My checkable commitment: ' + ((st.resp('S33b') || {}).text || ''));
+        L.push('My clear promise: ' + ((st.resp('S33b') || {}).text || ''));
         L.push('What counts as done: ' + ((st.resp('S34a') || {}).text || ''));
-        L.push('My revised commitment: ' + ((st.resp('S34b') || {}).text || ''));
+        L.push('My revised promise: ' + ((st.resp('S34b') || {}).text || ''));
         L.push('Situation one: ' + ((st.resp('S35a') || {}).text || ''));
         L.push('Situation two: ' + ((st.resp('S35b') || {}).text || ''));
         var j36 = st.resp('S36') || {};
-        L.push('My judgement with evidence: ' + (j36.c2
+        L.push('My answer, with proof: ' + (j36.c2
           ? (j36.c2 === 'Met' ? 'Met - the record shows it'
             : 'Missing - it is not there')
           : 'not recorded yet'));
@@ -1174,7 +1174,7 @@
         var blob = new Blob([L.join('\n')], { type: 'text/plain' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'LD01-U02_my_follow-through_commitment.txt';
+        a.download = 'LD01-U02_my_promise_page.txt';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1203,7 +1203,7 @@
     var d = s.data || {};
     var root = SC.div('tp-root');
     root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Download any file you want to keep. Then tap Continue.'));
+    root.appendChild(intentBar(d.intent || 'Download any file you want to keep. Then select Continue.'));
     var list = SC.div('tp-reslist');
     (d.cards || []).forEach(function (c) {
       var a = document.createElement('a');
@@ -1264,7 +1264,7 @@
       ' \u00b7 ' + SC.esc(d.producer);
     ui.appendChild(meta);
     var foot = SC.div('tp-titlefoot');
-    foot.appendChild(intentBar(d.intent || 'Tap Begin.'));
+    foot.appendChild(intentBar(d.intent || 'Select Begin.'));
     foot.appendChild(btn('Begin', 'gold', function () { SC.goToScreen(s.n + 1); }));
     ui.appendChild(foot);
     root.appendChild(ui);
@@ -1276,7 +1276,7 @@
     var d = s.data || {};
     var root = SC.div('tp-root tp-compact');
     root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read, then tap Continue.'));
+    root.appendChild(intentBar(d.intent || 'Read, then select Continue.'));
     var lo = d.lo || {};
     var loCard = SC.div('tp-card',
       '<div class="tp-lab">The unit outcome \u00b7 ' + SC.esc(lo.code || '') + '</div>' +
@@ -1286,7 +1286,7 @@
     var grid = SC.div('tp-casegrid');
     (d.pcs || []).forEach(function (p, i) {
       var c = SC.div('tp-card',
-        '<div class="tp-lab">Move ' + (i + 1) + ' \u00b7 ' + SC.esc(p.code) + '</div>' +
+        '<div class="tp-lab">Goal ' + (i + 1) + ' \u00b7 ' + SC.esc(p.code) + '</div>' +
         '<div class="tp-pchead">' + SC.esc(p.head) + '</div>' +
         '<div class="tp-pctext">' + SC.esc(p.text) + '</div>');
       if (p.plain) c.appendChild(gloss('In plain words', p.plain));
@@ -1307,7 +1307,7 @@
     var d = s.data || {};
     var root = SC.div('tp-root tp-compact');
     root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read why this matters, then tap Continue.'));
+    root.appendChild(intentBar(d.intent || 'Read why this matters, then select Continue.'));
     var grid = SC.div('tp-whyrows');
     (d.beats || []).forEach(function (b, i) {
       var c = SC.div('tp-card',
@@ -1478,8 +1478,8 @@
         ' · pass mark ' + (d.pass || 8) + ' ' + dots;
       root.appendChild(prog);
       var ib = intentBar(item.type === 'multi'
-        ? 'Tap every option that applies, then tap Check answer.'
-        : 'Tap your answer. Your first tap is the one that counts.');
+        ? 'Select every option that applies, then select Check answer.'
+        : 'Select your answer. Your first choice is the one that counts.');
       root.appendChild(ib);
       var qc = SC.div('tp-card', '<div class="tp-big">' + SC.esc(item.q) + '</div>');
       if (item.gloss) qc.appendChild(gloss('In plain words', item.gloss));
@@ -1521,7 +1521,7 @@
           var sel = [];
           for (var k in multiSel) if (Object.prototype.hasOwnProperty.call(multiSel, k)) sel.push(parseInt(k, 10));
           sel.sort(function (a, b) { return a - b; });
-          if (!sel.length) { feed.className = 'tp-fb no'; feed.style.display = 'block'; feed.textContent = 'Tap at least one option first.'; return; }
+          if (!sel.length) { feed.className = 'tp-fb no'; feed.style.display = 'block'; feed.textContent = 'Select at least one option first.'; return; }
           locked = true;
           answers[String(qi)] = sel;
           var ok = SC.score.ansEq(sel, item.answer);
@@ -1613,7 +1613,7 @@
       root.appendChild(r);
       return;
     }
-    root.appendChild(intentBar(d.intent || 'Read your result, then tap Continue.'));
+    root.appendChild(intentBar(d.intent || 'Read your result, then select Continue.'));
     var score = dd.qc || 0;
     var ok = score >= pass;
     var sc = SC.div('tp-card',
@@ -1655,7 +1655,7 @@
           ' \u00b7 Question ' + (idx + 1) + '</div>' +
           '<div class="tp-revq">' + SC.esc(it.q) + '</div>' +
           '<div class="tp-reva"><b>Your answer:</b> ' + SC.esc(optText(it, dd.q[String(idx)])) + '</div>' +
-          '<div class="tp-reva"><b>The aligned answer:</b> ' + SC.esc(optText(it, it.answer)) + '</div>';
+          '<div class="tp-reva"><b>The correct answer:</b> ' + SC.esc(optText(it, it.answer)) + '</div>';
         rev.appendChild(gloss('Why', it.why));
         prev.disabled = ri === 0;
         next.disabled = ri === missed.length - 1;
