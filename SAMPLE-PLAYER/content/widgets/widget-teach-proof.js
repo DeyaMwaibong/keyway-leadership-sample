@@ -322,7 +322,7 @@
     '.kw-cert-note{margin-top:10px;font-size:15px;font-weight:700;color:#4A5A6A;text-align:center;line-height:1.45}',
     '.kw-cert-actions{display:flex;gap:10px;justify-content:center;margin-top:24px}',
     '@media print{',
-    'body>*:not(#kw-cert-sheet){display:none!important}',
+    'body>*:not(#kw-cert-sheet):not(#kw-promise-sheet){display:none!important}',
     '.kw-cert-veil{position:static;background:none;padding:0;overflow:visible}',
     '.kw-cert-a4{width:auto;margin:0;border-width:8px;box-shadow:none}',
     '.kw-cert-actions{display:none!important}',
@@ -443,7 +443,102 @@
     '.wg-m .tp-resmid{flex:1 1 calc(100% - 54px)}',
     '.wg-m .tp-resname{font-size:18px}',
     '.wg-m .tp-resdesc{font-size:14.5px}',
-    '.wg-m .tp-resdl{flex:1 1 100%;min-height:48px;font-size:16px}'
+    '.wg-m .tp-resdl{flex:1 1 100%;min-height:48px;font-size:16px}',
+    /* Signature layer (owner 2026-12-19): the Promise Clock (S04c) and the branch scene (S20b). */
+    '.tp-ck{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}',
+    '.tp-ck-promise{background:#0E2A47;color:#F7F9FC;border-radius:12px;padding:7px 14px 8px}',
+    '.tp-ck-ptop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}',
+    '.tp-ck-plab{font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#F2B33D}',
+    '.tp-ck-from{font-size:13px;font-weight:700;color:#BFD4E8}',
+    '.tp-ck-ptext{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;line-height:1.25;margin-top:2px}',
+    '.tp-ck-days{display:flex;align-items:center;gap:6px}',
+    '.tp-ck-dlab{flex:0 0 auto;font-size:12px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#195D9C;margin-right:4px}',
+    '.tp-clock-day{flex:1 1 0;min-height:42px;border:none;border-radius:99px;background:#fff;color:#11406E;cursor:pointer;',
+    'font-family:inherit;font-size:16px;font-weight:800;box-shadow:inset 0 0 0 2px rgba(14,42,71,.35)}',
+    '.tp-clock-day.sel{background:#195D9C;color:#fff;box-shadow:none}',
+    '.tp-ck-body{display:flex;gap:12px;align-items:stretch}',
+    '.tp-ck-left{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px}',
+    '.tp-ck-right{flex:0 0 232px;display:flex;flex-direction:column;gap:6px}',
+    '.tp-ck-rlab{font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#195D9C}',
+    '.tp-ck-meter{background:#fff;border:1px solid rgba(14,42,71,.22);border-radius:14px;padding:8px 13px 10px;box-shadow:0 8px 22px rgba(8,28,49,.10)}',
+    '.tp-ck-mrow{display:flex;align-items:center;gap:8px}',
+    '.tp-ck-mlab{font-size:12px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;color:#195D9C}',
+    '.tp-clock-trustnum{font-size:30px;font-weight:900;color:#0E2A47;line-height:1}',
+    '.tp-ck-of{font-size:13px;font-weight:800;color:#5A6472}',
+    '.tp-clock-status{margin-left:auto;font-size:13px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;border-radius:99px;padding:4px 11px}',
+    '.tp-clock-status.st-ok{background:#E6F2E7;color:#1E7A46}',
+    '.tp-clock-status.st-warn{background:#FDF3DC;color:#8A5A00}',
+    '.tp-clock-status.st-bad{background:#FBEAEA;color:#9B2C2C}',
+    '.tp-ck-bar{height:11px;border-radius:99px;background:#E3EAF2;margin-top:7px;overflow:hidden}',
+    '.tp-ck-barfill{height:100%;border-radius:99px;background:#D98E04;width:55%}',
+    '.tp-ck-bubblecard{background:#fff;border:1px solid rgba(14,42,71,.22);border-radius:14px;padding:8px 13px 9px;box-shadow:0 8px 22px rgba(8,28,49,.10)}',
+    '.tp-ck-bwho{font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#195D9C}',
+    '.tp-bubble{background:#E8F1F9;border-radius:14px;border-bottom-left-radius:4px;padding:8px 12px;margin-top:5px;',
+    'font-size:18px;font-weight:750;line-height:1.3;color:#17222E}',
+    '.tp-ck-note{font-size:14px;font-weight:700;line-height:1.3;color:#17222E;margin-top:6px}',
+    '.tp-switch{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 9px 0 8px;border-radius:12px;border:2px solid rgba(14,42,71,.28);',
+    'background:#fff;color:#17222E;font-family:inherit;font-size:15.5px;font-weight:800;text-align:left;cursor:pointer;line-height:1.15}',
+    '.tp-switch::before{content:attr(data-n);flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#0E2A47;color:#F7F9FC;',
+    'font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}',
+    '.tp-switch::after{content:"OFF";flex:0 0 auto;margin-left:auto;font-size:11px;font-weight:900;letter-spacing:.8px;color:#5A6472;',
+    'background:#E3EAF2;border-radius:99px;padding:3px 8px}',
+    '.tp-switch.on{border-color:#195D9C;background:#E8F1F9}',
+    '.tp-switch.on::after{content:"ON";background:#1E7A46;color:#fff}',
+    '.tp-ck-foot{display:flex;gap:10px;align-items:stretch}',
+    '.tp-ck-foot .tp-gloss{flex:1 1 0;margin-top:0;font-size:16px;line-height:1.3}',
+    '.tp-ck-foot .tp-coach{flex:1.25 1 0}',
+    '.tp-ck-foot .tp-coach-text{font-size:17px;line-height:1.3}',
+    /* branch scene (S20b): her email, your reply, her answer */
+    '.tp-inbox{padding:10px 14px}',
+    '.tp-inbox-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}',
+    '.tp-inbox-from{font-size:17px;font-weight:900;color:#11406E}',
+    '.tp-inbox-when{font-size:13px;font-weight:800;color:#5A6472}',
+    '.tp-inbox-subj{font-size:18px;font-weight:850;line-height:1.25;color:#17222E;margin-top:3px}',
+    '.tp-inbox-body{font-size:17px;font-weight:600;line-height:1.38;color:#17222E;margin-top:5px}',
+    '.tp-branchcells{flex-direction:column}',
+    '.tp-branchcells .tp-cell{flex:0 0 auto}',
+    '.tp-cell .tp-branchbtn{font-size:18px;font-weight:750;text-align:left;padding:10px 14px;line-height:1.3;min-height:56px}',
+    '.tp-reply{display:flex;flex-direction:column;align-items:flex-start;gap:5px}',
+    '.tp-reply:empty{display:none}',
+    '.tp-reply-who{font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#195D9C}',
+    '.tp-reply .tp-bubble{width:100%}',
+    '.tp-rxtag{font-size:12px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;border-radius:99px;padding:4px 11px}',
+    '.tp-rxtag.ok{background:#E6F2E7;color:#1E7A46}',
+    '.tp-rxtag.bad{background:#FBEAEA;color:#9B2C2C}',
+    /* My promise page keepsake (S38): a designed A4 sheet, printed like the certificate */
+    '.kw-keep-a4{padding:34px 42px 28px}',
+    '.kw-keep-a4 label.kw-cert-field{display:block}',
+    '.kw-keep-grid{display:flex;gap:22px;margin-top:4px}',
+    '.kw-keep-main{flex:1 1 0;min-width:0}',
+    '.kw-keep-side{flex:0 0 236px;background:#E8F1F9;border-radius:14px;padding:13px 15px;border:1.5px solid #195D9C;align-self:flex-start}',
+    '.kw-keep-looplab{font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#195D9C}',
+    '.kw-keep-moves{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}',
+    '.kw-keep-moves li{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:#11406E;line-height:1.25}',
+    '.kw-keep-n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#0E2A47;color:#fff;font-size:13px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}',
+    '.kw-keep-a4 textarea{display:block;width:100%;margin-top:5px;font-family:inherit;font-size:19px;font-weight:700;line-height:1.35;color:#17222E;',
+    'border:2px solid rgba(14,42,71,.35);border-radius:10px;background:#FBFDFF;padding:8px 10px;resize:vertical}',
+    '.kw-keep-done{margin-top:4px;font-size:17px;font-weight:700;line-height:1.35;color:#17222E;border-bottom:2px dotted #0E2A47;padding:5px 2px;min-height:30px}',
+    '.kw-keep-empty{color:#7A8794;font-weight:600}',
+    '.kw-keep-signrow{display:flex;gap:22px}',
+    '.kw-keep-sign{flex:1 1 auto}',
+    '.kw-keep-date{flex:0 0 230px}',
+    '.kw-keep-today{margin-top:12px;font-size:14px;font-weight:800;color:#5A6472;text-align:right}',
+    '.kw-keep-today b{color:#0E2A47}',
+    '.kw-keep-actions{flex-wrap:wrap}',
+    '@media (max-width:640px){',
+    '.kw-keep-a4{padding:24px 18px 20px}',
+    '.kw-keep-grid{display:block}',
+    '.kw-keep-side{margin-top:12px}',
+    '.kw-keep-signrow{display:block}',
+    '.kw-keep-date{flex:none}',
+    '.kw-cert-actions{flex-direction:column;align-items:stretch}',
+    '}',
+    '.wg-m .tp-ck-body{flex-direction:column-reverse}',
+    '.wg-m .tp-ck-right{flex:0 0 auto}',
+    '.wg-m .tp-switch{min-height:48px;font-size:16px}',
+    '.wg-m .tp-clock-day{min-height:46px}',
+    '.wg-m .tp-cell .tp-branchbtn{font-size:17px}',
+    '.wg-m .tp-ck-foot{flex-direction:column}'
   ].join('\n');
 
   function inject() {
@@ -910,6 +1005,7 @@
           msg.textContent = '';
           submitted = true;
           ok = lr.reflect ? true : (choice === lr.answer);
+          if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
           persist();
           render();
         });
@@ -1013,6 +1109,7 @@
           msg.textContent = '';
           submitted = true;
           ok = !!d.choices[pick].ok;
+          if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
           /* The scored checks write the LMS score from the same tap that grades the
              screen, so cmi.core.score.raw and the mark the learner sees cannot drift. */
           if (scored && d.checkId !== undefined && st.submitCheck) {
@@ -1035,6 +1132,296 @@
       }
     }
     render();
+    inner.appendChild(root);
+  }
+
+  /* ---------------- branch (S20b): one inbox moment, two replies, her answer changes ----------------
+     The learner steps into the manager's chair: her email is on screen, two replies sit under
+     the stem, one Send button. The chosen reply posts into the thread and her NEXT message
+     changes with it (trust falls / trust holds). Same graded contract as pick: prev.sub
+     keys the state, the answer is never pre-revealed, a wrong send offers Try again. */
+  function buildBranch(inner, s) {
+    var d = s.data || {};
+    var st = SC.state();
+    var root = SC.div('tp-root');
+    root.appendChild(head(s));
+    root.appendChild(intentBar(d.intent || 'Read the inbox. Pick one reply, then send it.'));
+    var cols = SC.div('tp-cols tight');
+    var left = SC.div('tp-col narrow');
+    var right = SC.div('tp-col');
+    cols.appendChild(left); cols.appendChild(right); root.appendChild(cols);
+    var ib = d.inbox || {};
+    left.appendChild(SC.div('tp-card tp-inbox',
+      '<div class="tp-lab">Her email to you</div>' +
+      '<div class="tp-inbox-top"><span class="tp-inbox-from">' + SC.esc(ib.from || '') + '</span>' +
+      '<span class="tp-inbox-when">' + SC.esc(ib.when || '') + '</span></div>' +
+      '<div class="tp-inbox-subj">' + SC.esc(ib.subject || '') + '</div>' +
+      '<div class="tp-inbox-body">' + SC.esc(ib.body || '') + '</div>'));
+    var replyBox = SC.div('tp-reply');
+    left.appendChild(replyBox);
+    if (d.glBranch) left.appendChild(gloss('The branch in plain words', d.glBranch));
+    if (d.stem) right.appendChild(SC.div('tp-stem', SC.esc(d.stem)));
+
+    var prev = st.resp ? st.resp(s.id) : undefined;
+    var pick = (prev && typeof prev.pick === 'number') ? prev.pick : null;
+    var submitted = !!(prev && prev.sub);
+    var ok = !!(prev && prev.ok);
+    var wrap = SC.div('tp-cellbtns tp-branchcells');
+    var msg = SC.div('tp-msg');
+    var fbWrap = SC.div(null);
+    var btnRow = SC.div('tp-row');
+    right.appendChild(wrap); right.appendChild(msg); right.appendChild(fbWrap); right.appendChild(btnRow);
+    var coach = d.coach ? coachCard(d.coach) : null;
+    var chkBtn = null;
+
+    function persist() {
+      if (st.resp) st.resp(s.id, { pick: pick, sub: submitted ? 1 : 0, ok: ok ? 1 : 0 });
+      st.save();
+    }
+    function paintReply() {
+      replyBox.innerHTML = '';
+      if (!submitted || pick === null) return;
+      var c = d.choices[pick];
+      replyBox.appendChild(SC.div('tp-reply-who', 'Her reply &middot; ' + SC.esc(c.replyWho || '')));
+      replyBox.appendChild(SC.div('tp-bubble', SC.esc(c.reply || '')));
+      replyBox.appendChild(SC.div('tp-rxtag ' + (ok ? 'ok' : 'bad'), SC.esc(c.rxTag || '')));
+    }
+    function renderCells() {
+      wrap.innerHTML = '';
+      for (var i = 0; i < d.choices.length; i++) {
+        (function (i) {
+          var c = d.choices[i];
+          var cell = SC.div('tp-cell');
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tp-cellbtn tp-branchbtn' + (pick === i ? ' sel' : '');
+          b.setAttribute('aria-pressed', pick === i ? 'true' : 'false');
+          b.textContent = c.v + (pick === i ? ' \u2713' : '');
+          b.addEventListener('click', function () {
+            if (submitted) return;
+            pick = (pick === i) ? null : i;
+            msg.textContent = '';
+            renderCells();
+            if (chkBtn) chkBtn.disabled = (pick === null);
+          });
+          cell.appendChild(b);
+          if (c.cap) cell.appendChild(SC.div('tp-cellcap', SC.esc(c.cap)));
+          wrap.appendChild(cell);
+        })(i);
+      }
+    }
+    function render() {
+      renderCells();
+      paintReply();
+      fbWrap.innerHTML = '';
+      btnRow.innerHTML = '';
+      if (coach && coach.parentNode) coach.parentNode.removeChild(coach);
+      /* on a wrong send the coach joins the reading column under her reply, never the
+         deciding column (measured: the deciding column is the binding height). */
+      if (coach && submitted && !ok) left.appendChild(coach);
+      if (!submitted) {
+        var chk = btn('Send my reply', '', function () {
+          if (pick === null) { msg.textContent = 'Select one reply first.'; return; }
+          msg.textContent = '';
+          submitted = true;
+          ok = !!d.choices[pick].ok;
+          if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
+          persist();
+          render();
+        });
+        chk.disabled = (pick === null);
+        chkBtn = chk;
+        btnRow.appendChild(chk);
+      } else if (ok) {
+        fbWrap.appendChild(SC.div('tp-fb ok', SC.esc(d.fbOk)));
+        btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
+      } else {
+        fbWrap.appendChild(SC.div('tp-fb no', SC.esc(d.fbNo)));
+        btnRow.appendChild(btn('Try again', 'sec', function () {
+          pick = null; submitted = false; persist(); render();
+        }));
+      }
+    }
+    render();
+    inner.appendChild(root);
+  }
+
+  /* ---------------- clock (S04c): the Promise Clock — one week, four switches, her trust ----------------
+     The learner runs one promised week (Mon..Fri). Four switches are the four moves of the
+     loop, on or off; her latest message and a 0-100 trust meter answer whatever the week
+     and the switches say. Nothing is scored and nothing is sent anywhere: it is a sandbox
+     with a stop (Continue), explored before the learner meets the loop's checks. */
+  function buildClock(inner, s) {
+    var d = s.data || {};
+    var st = SC.state();
+    var root = SC.div('tp-root');
+    root.appendChild(head(s));
+    root.appendChild(intentBar(d.intent || 'Tap a day, then flip the switches. Watch her trust.'));
+    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    var SW = [
+      { k: 'c', n: 1, v: 'Promise clearly' },
+      { k: 'w', n: 2, v: 'Write it down' },
+      { k: 't', n: 3, v: 'Do it, or tell them early' },
+      { k: 'r', n: 4, v: 'Report back' }
+    ];
+    function evaluate(x) {
+      var day = x.d, c = x.c, w = x.w, t = x.t, r = x.r;
+      var trust, msg, note;
+      if (!c) {
+        trust = [40, 36, 32, 28, 24][day];
+        msg = ['Sorry, what are you sending me? And when?',
+               'You said you would send something. When?',
+               'I still do not know what to expect.',
+               'Should I ask someone else?',
+               'I will ask someone else for it.'][day];
+        note = 'No clear promise was made. She does not know what to expect, or by when.';
+      } else if (day === 0) {
+        trust = 55;
+        msg = 'Thank you. I will look out for the schedule by Tuesday, 5 p.m.';
+        note = 'Monday morning. The promise is clear, and nothing is due yet.';
+      } else if (w && t) {
+        if (day === 1) { trust = r ? 82 : 72; msg = r ? 'The schedule has arrived. Thank you. It is done, as promised.' : 'The schedule has arrived. Thank you.'; }
+        else if (day === 2) { trust = r ? 88 : 72; msg = r ? 'I have what I need. Thank you.' : 'No new message.'; }
+        else if (day === 3) { trust = r ? 93 : 72; msg = r ? 'I have shared it with my team.' : 'No new message.'; }
+        else { trust = r ? 96 : 72; msg = r ? 'All done. Thank you for closing the loop.' : 'No new message.'; }
+        note = r ? 'The promise was kept and reported back. Nobody had to chase.'
+                 : 'She has the schedule, but nobody told her it was done. The report back is still missing.';
+      } else if (t && !w) {
+        if (day === 1) { trust = 58; msg = 'Thank you for telling me early. Thursday is fine.'; }
+        else if (day === 2) { trust = 58; msg = 'I will look out for it tomorrow.'; }
+        else if (day === 3) { trust = r ? 78 : 64; msg = r ? 'It has arrived. Thank you for telling me early. It came on the day you said.' : 'It has arrived. Thank you.'; }
+        else { trust = r ? 84 : 64; msg = r ? 'Thank you for keeping me informed.' : 'It has arrived. Thank you.'; }
+        note = day < 3 ? 'Telling her early protects trust. She knows when it will come.'
+             : (r ? 'Told early, delivered on the new day, and reported back.'
+                  : 'It arrived. She was told early, but nobody reported back that it was done.');
+      } else {
+        if (day === 1) { trust = 46; msg = 'It is five p.m. The schedule has not arrived.'; }
+        else if (day === 2) { trust = 34; msg = w ? 'You said Tuesday at five. It is Wednesday.' : 'Did you forget the schedule?'; }
+        else if (day === 3) { trust = 22; msg = 'I still need the schedule. Please reply.'; }
+        else { trust = 10; msg = 'I have asked someone else to send it.'; }
+        note = 'The deadline passed in silence. Telling her early is the move that was missed.';
+      }
+      var status, cls;
+      if (!c) { status = 'Unsure'; cls = 'st-warn'; }
+      else if (trust >= 85) { status = 'Calm'; cls = 'st-ok'; }
+      else if (trust >= 70) { status = 'Steady'; cls = 'st-ok'; }
+      else if (trust >= 48) { status = 'Waiting'; cls = 'st-warn'; }
+      else if (trust >= 30) { status = 'Chasing'; cls = 'st-warn'; }
+      else { status = 'Broken'; cls = 'st-bad'; }
+      return { trust: trust, status: status, cls: cls, msg: msg, note: note };
+    }
+
+    var prev = st.resp ? st.resp(s.id) : undefined;
+    var cur = { d: (prev && typeof prev.d === 'number') ? prev.d : 0,
+                c: prev ? (prev.c ? 1 : 0) : 1,
+                w: prev && prev.w ? 1 : 0, t: prev && prev.t ? 1 : 0, r: prev && prev.r ? 1 : 0 };
+
+    var ck = SC.div('tp-ck');
+    ck.innerHTML =
+      '<div class="tp-ck-promise"><div class="tp-ck-ptop"><span class="tp-ck-plab">The promise</span>' +
+      '<span class="tp-ck-from">' + SC.esc(d.fromWho || '') + '</span></div>' +
+      '<div class="tp-ck-ptext">&ldquo;' + SC.esc(d.promise || '') + '&rdquo;</div></div>';
+    var days = SC.div('tp-ck-days');
+    days.innerHTML = '<span class="tp-ck-dlab">The week</span>';
+    var dayBtns = [];
+    for (var di = 0; di < DAYS.length; di++) {
+      (function (i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tp-clock-day';
+        b.textContent = DAYS[i];
+        b.setAttribute('aria-label', 'Move the week to ' + DAYS[i]);
+        b.addEventListener('click', function () { act({ d: i }); });
+        days.appendChild(b);
+        dayBtns.push(b);
+      })(di);
+    }
+    ck.appendChild(days);
+
+    var body = SC.div('tp-ck-body');
+    var left = SC.div('tp-ck-left');
+    var meter = SC.div('tp-ck-meter',
+      '<div class="tp-ck-mrow"><span class="tp-ck-mlab">Her trust</span>' +
+      '<span class="tp-clock-trustnum">55</span><span class="tp-ck-of">of 100</span>' +
+      '<span class="tp-clock-status st-warn">Waiting</span></div>' +
+      '<div class="tp-ck-bar"><div class="tp-ck-barfill"></div></div>');
+    left.appendChild(meter);
+    var bcard = SC.div('tp-ck-bubblecard',
+      '<div class="tp-ck-bwho">Mrs. Bob &middot; her latest message</div>' +
+      '<div class="tp-bubble"></div><div class="tp-ck-note"></div>');
+    left.appendChild(bcard);
+    var right = SC.div('tp-ck-right');
+    right.appendChild(SC.div('tp-ck-rlab', 'The four moves &middot; on or off'));
+    var swBtns = {};
+    for (var si = 0; si < SW.length; si++) {
+      (function (sw) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tp-switch';
+        b.setAttribute('data-k', sw.k);
+        b.setAttribute('data-n', String(sw.n));
+        b.setAttribute('aria-label', 'Move ' + sw.n + ': ' + sw.v + '. Press to turn it on or off.');
+        b.textContent = sw.v;
+        b.addEventListener('click', function () {
+          var ch = {};
+          ch[sw.k] = cur[sw.k] ? 0 : 1;
+          act(ch);
+        });
+        right.appendChild(b);
+        swBtns[sw.k] = b;
+      })(SW[si]);
+    }
+    body.appendChild(left);
+    body.appendChild(right);
+    ck.appendChild(body);
+    root.appendChild(ck);
+
+    var foot = SC.div('tp-ck-foot');
+    if (d.glClock) foot.appendChild(gloss('How to use the clock', d.glClock));
+    if (d.coach) foot.appendChild(coachCard(d.coach));
+    if (foot.firstChild) root.appendChild(foot);
+
+    var row = SC.div('tp-row');
+    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
+    root.appendChild(row);
+
+    var tn = meter.querySelector('.tp-clock-trustnum');
+    var stEl = meter.querySelector('.tp-clock-status');
+    var fill = meter.querySelector('.tp-ck-barfill');
+    var bub = bcard.querySelector('.tp-bubble');
+    var note = bcard.querySelector('.tp-ck-note');
+
+    function sync() {
+      var v = evaluate(cur);
+      for (var i = 0; i < dayBtns.length; i++) {
+        dayBtns[i].className = 'tp-clock-day' + (cur.d === i ? ' sel' : '');
+        dayBtns[i].setAttribute('aria-pressed', cur.d === i ? 'true' : 'false');
+      }
+      for (var k in swBtns) if (Object.prototype.hasOwnProperty.call(swBtns, k)) {
+        swBtns[k].className = 'tp-switch' + (cur[k] ? ' on' : '');
+        swBtns[k].setAttribute('aria-pressed', cur[k] ? 'true' : 'false');
+      }
+      tn.textContent = String(v.trust);
+      stEl.textContent = v.status;
+      stEl.className = 'tp-clock-status ' + v.cls;
+      fill.style.width = v.trust + '%';
+      fill.style.background = v.trust >= 70 ? '#1E7A46' : (v.trust >= 48 ? '#D98E04' : '#C0392B');
+      bub.textContent = v.msg;
+      note.textContent = v.note;
+    }
+    function act(change) {
+      var before = evaluate(cur);
+      for (var k in change) if (Object.prototype.hasOwnProperty.call(change, k)) cur[k] = change[k];
+      var after = evaluate(cur);
+      if (window.KW_SOUND) {
+        if (after.status === 'Calm' && before.status !== 'Calm') window.KW_SOUND.sfx('kw_sting_right');
+        else if (after.status === 'Broken' && before.status !== 'Broken') window.KW_SOUND.sfx('kw_sting_wrong');
+      }
+      if (st.resp) st.resp(s.id, { d: cur.d, c: cur.c, w: cur.w, t: cur.t, r: cur.r });
+      st.save();
+      sync();
+    }
+    sync();
     inner.appendChild(root);
   }
 
@@ -1086,6 +1473,103 @@
     }
     render();
     inner.appendChild(root);
+  }
+
+  /* ---------------- S38 keepsake: "My promise page" — one printable sheet ----------------
+     Owner 2026-12-19: the promise page is a designed keepsake, not only a .txt. It opens
+     as an A4 sheet built from the learner's own answers (S33a, S33b, S34a, S34b): the
+     promise in their words, the four moves drawn beside it, a signature line and a check
+     date. Print it, add the check date to a calendar (.ics), or send it on WhatsApp.
+     Everything stays on the device; nothing is written to any LMS for it. */
+  function openPromiseSheet(s) {
+    var old = document.getElementById('kw-promise-sheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var st = SC.state();
+    var d = s.data || {};
+    var K = d.keep || {};
+    function g(id) { var r = st.resp ? st.resp(id) : null; return (r && r.text) ? r.text : ''; }
+    function iso(dt) {
+      return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
+    }
+    var today = new Date();
+    var todayIso = iso(today), soonIso = iso(new Date(today.getTime() + 7 * 24 * 3600 * 1000));
+    var said = g('S33a'), clear = g('S33b'), done = g('S34a'), rev = g('S34b');
+    var pre = rev || clear || said;
+    var moves = K.moves || [];
+    var mv = '';
+    for (var i = 0; i < moves.length; i++) {
+      mv += '<li><span class="kw-keep-n">' + (i + 1) + '</span>' + SC.esc(moves[i]) + '</li>';
+    }
+    var veil = SC.div('kw-cert-veil');
+    veil.id = 'kw-promise-sheet';
+    veil.innerHTML =
+      '<div class="kw-cert-a4 kw-keep-a4" role="dialog" aria-label="' + SC.esc(K.title || 'My promise page') + '">' +
+      '<div class="kw-cert-brand">' + SC.esc(K.brand || '') + '</div>' +
+      '<div class="kw-cert-rule"></div>' +
+      '<div class="kw-cert-title">' + SC.esc(K.title || 'My promise page') + '</div>' +
+      '<div class="kw-cert-sub">' + SC.esc(K.sub || '') + '</div>' +
+      '<div class="kw-keep-grid"><div class="kw-keep-main">' +
+      '<label class="kw-cert-field">' + SC.esc(K.nameLab || 'Your name') + '<input id="kwKeepName" type="text" ' +
+      'placeholder="' + SC.esc(K.namePh || '') + '"></label>' +
+      '<label class="kw-cert-field">' + SC.esc(K.promiseLab || 'My promise') + '<textarea id="kwKeepPromise" rows="2" ' +
+      'placeholder="' + SC.esc(K.promisePh || '') + '">' + SC.esc(pre) + '</textarea></label>' +
+      '<div class="kw-cert-field">' + SC.esc(K.doneLab || 'What counts as done') + '<div class="kw-keep-done" id="kwKeepDone">' +
+      (done ? SC.esc(done) : '<span class="kw-keep-empty">Write it when you complete the check above.</span>') +
+      '</div></div>' +
+      '</div><div class="kw-keep-side"><div class="kw-keep-looplab">' + SC.esc(K.loopLab || '') + '</div>' +
+      '<ol class="kw-keep-moves">' + mv + '</ol></div></div>' +
+      '<div class="kw-keep-signrow">' +
+      '<label class="kw-cert-field kw-keep-sign">' + SC.esc(K.signLab || 'Your signature') +
+      '<input id="kwKeepSign" type="text" placeholder="Sign here"></label>' +
+      '<label class="kw-cert-field kw-keep-date">' + SC.esc(K.dateLab || 'My check date') +
+      '<input id="kwKeepDate" type="date" value="' + soonIso + '"></label>' +
+      '</div>' +
+      '<div class="kw-keep-today">' + SC.esc(K.signDateLab || "Today's date") + ': <b>' + todayIso + '</b></div>' +
+      '<div class="kw-cert-actions kw-keep-actions">' +
+      '<button type="button" class="tp-btn cert" id="kwKeepPrint">' + SC.esc(K.print || 'Print') + '</button>' +
+      '<button type="button" class="tp-btn" id="kwKeepIcs">' + SC.esc(K.ics || 'Add to calendar') + '</button>' +
+      '<button type="button" class="tp-btn" id="kwKeepSend">' + SC.esc(K.send || 'Send') + '</button>' +
+      '<button type="button" class="tp-btn sec" id="kwKeepClose">' + SC.esc(K.close || 'Close') + '</button>' +
+      '</div>' +
+      '<div class="kw-cert-note">This page lives on your device. Printing, saving the date and sending are yours to do.</div>' +
+      '</div>';
+    document.body.appendChild(veil);
+    document.getElementById('kwKeepPrint').addEventListener('click', function () { window.print(); });
+    document.getElementById('kwKeepClose').addEventListener('click', function () {
+      if (veil.parentNode) veil.parentNode.removeChild(veil);
+    });
+    document.getElementById('kwKeepIcs').addEventListener('click', function () {
+      var dtEl = document.getElementById('kwKeepDate');
+      var dv = (dtEl && dtEl.value) ? dtEl.value : soonIso;
+      var p = dv.split('-');
+      var nxt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10) + 1);
+      var flat = dv.replace(/-/g, '');
+      var now = new Date();
+      var stamp = now.getUTCFullYear() + ('0' + (now.getUTCMonth() + 1)).slice(-2) + ('0' + now.getUTCDate()).slice(-2) +
+        'T' + ('0' + now.getUTCHours()).slice(-2) + ('0' + now.getUTCMinutes()).slice(-2) + ('0' + now.getUTCSeconds()).slice(-2) + 'Z';
+      var pr = ((document.getElementById('kwKeepPromise') || {}).value || '').replace(/\s+/g, ' ').trim();
+      pr = pr.replace(/[\\;,]/g, ' ').slice(0, 140);
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Keyway Training Consult//LD01-U02//EN',
+        'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:kw-ld01u02-' + flat + '@keyway-training',
+        'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + flat, 'DTEND;VALUE=DATE:' + iso(nxt),
+        'SUMMARY:' + (K.icsName || 'Check my promise'),
+        'DESCRIPTION:Report back on my promise' + (pr ? ': ' + pr : ''),
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+      var blob = new Blob([ics], { type: 'text/calendar' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'LD01-U02_my_check_date.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+    document.getElementById('kwKeepSend').addEventListener('click', function () {
+      var pr = ((document.getElementById('kwKeepPromise') || {}).value || '').replace(/\s+/g, ' ').trim();
+      var dv = (document.getElementById('kwKeepDate') || {}).value || '';
+      var msg = 'My promise: ' + (pr || 'I am keeping a promise this week.') +
+        (dv ? ' I will report back by ' + dv + '.' : '') + ' Keep this so you can check me on it.';
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
   }
 
   /* ---------------- recap: cards, table, gauge, commitment download ---------------- */
@@ -1156,7 +1640,8 @@
     }
     var row = SC.div('tp-row');
     if (d.download) {
-      row.appendChild(btn('Download my promise page', 'gold', function () {
+      row.appendChild(btn('Open my promise page', 'gold', function () { openPromiseSheet(s); }));
+      row.appendChild(btn('Download my promise page', 'sec', function () {
         var L = [];
         L.push('LD01-U02 - my promise page');
         L.push('The promise I made: ' + ((st.resp('S33a') || {}).text || ''));
@@ -1195,7 +1680,10 @@
     workbook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
     guide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     jobaid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-    commit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>'
+    commit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>',
+    deck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+    poster: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>'
   };
   var RES_DL_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
@@ -1402,9 +1890,13 @@
     v.addEventListener('play', function () {
       if (fadeT) clearTimeout(fadeT);
       fadeT = setTimeout(function () { intent.className = (intent.className + ' run').replace(/\s+run(\s+run)+/g, ' run'); }, 8000);
+      /* the film bed starts with the play press only, and stops with the film */
+      if (window.KW_SOUND) window.KW_SOUND.startBed('kw_bed_film');
     });
     v.addEventListener('pause', intentBack);
     v.addEventListener('ended', intentBack);
+    v.addEventListener('pause', function () { if (window.KW_SOUND) window.KW_SOUND.stopBed(); });
+    v.addEventListener('ended', function () { if (window.KW_SOUND) window.KW_SOUND.stopBed(); });
 
     /* transcript: collapsed by default, opens as an overlay panel (no layout shift) */
     var trBox = SC.div('tp-film-tr');
@@ -1551,6 +2043,7 @@
       root.appendChild(row);
 
       function showFeed(ok, it) {
+        if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
         feed.className = 'tp-fb ' + (ok ? 'ok' : 'no');
         feed.style.display = 'block';
         feed.innerHTML = '<b>' + (ok ? 'Right. ' : 'Not quite. ') + '</b>' + SC.esc(it.why);
@@ -1564,6 +2057,7 @@
      mark, client + producer branding, navy/gold). A fail offers the retry path and
      NEVER a certificate. The sheet writes nothing to any LMS. */
   function openCertificate(score, total, pass) {
+    if (window.KW_SOUND) window.KW_SOUND.sfx('kw_chord_close');
     var old = document.getElementById('kw-cert-sheet');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var veil = SC.div('kw-cert-veil');
@@ -1784,6 +2278,8 @@
     else if (kind === 'judge') buildJudge(inner, s);
     else if (kind === 'pick') buildPick(inner, s, false);
     else if (kind === 'quiz') buildPick(inner, s, true);
+    else if (kind === 'branch') buildBranch(inner, s);
+    else if (kind === 'clock') buildClock(inner, s);
     else if (kind === 'write') buildWrite(inner, s);
     else if (kind === 'recap') buildRecap(inner, s);
     else if (kind === 'resources') buildResources(inner, s);
