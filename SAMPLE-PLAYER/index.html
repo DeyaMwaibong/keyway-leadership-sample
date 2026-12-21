@@ -788,6 +788,10 @@ img{max-width:100%}
   #btnSound{order:5}
 }
 </style>
+<link rel="preload" as="script" href="content/widgets/sagacia-core.js">
+<link rel="preload" as="script" href="content/widgets/widget-teach-proof.js">
+<link rel="preload" as="image" href="content/plates/CINE_T01_title.jpg">
+<link rel="preload" as="image" href="brand/keyway-logo.jpg">
 </head>
 <body>
 
@@ -1326,13 +1330,35 @@ function renderWidget(c,s){
     container.style.height=Math.ceil(720*sc)+"px";
   }
 
-  // Load widget script with polling (more reliable than onload for file:// URLs)
+  // Load the widget: onload mounts the instant the script has run; the 100 ms poll stays as
+  // the file:// fallback; on a slow link the notice shows at 5 s but polling runs to 30 s and
+  // the widget mounts whenever it finally arrives (generation-guarded like the poll).
   widgetScript=document.createElement("script");
   widgetScript.src=s.widget;
-  var loaded=false;
-
+  var loaded=false, lateFb=false;
+  function mountWidget(){
+    if(loaded||widgetGen!==thisGen)return false;
+    if(!(window.SAGACIA_WIDGET&&typeof window.SAGACIA_WIDGET.init==="function"))return false;
+    loaded=true;
+    clearInterval(widgetPollInterval);
+    widgetPollInterval=null;
+    if(lateFb){container.innerHTML="";lateFb=false;}
+    try{
+      loading.style.display="none";
+      var inner=document.createElement("div");
+      inner.className="widget-inner";
+      container.appendChild(inner);
+      window.SAGACIA_WIDGET.init(inner,s);
+      if(isMobile())inner.classList.add("wg-m");
+      scaleWidget();requestAnimationFrame(function(){scaleWidget();});
+    }catch(e){
+      showWidgetFallback(container);
+    }
+    return true;
+  }
+  widgetScript.onload=mountWidget;
   widgetScript.onerror=function(){
-    if(widgetGen===thisGen) showWidgetFallback(container);
+    if(widgetGen===thisGen){clearInterval(widgetPollInterval);widgetPollInterval=null;showWidgetFallback(container);}
   };
   document.head.appendChild(widgetScript);
 
@@ -1341,32 +1367,20 @@ function renderWidget(c,s){
   // the widget loads, the stale polling callback won't grab a future widget.
   widgetPollInterval=setInterval(function(){
     if(widgetGen!==thisGen){clearInterval(widgetPollInterval);widgetPollInterval=null;return;}
-    if(window.SAGACIA_WIDGET&&typeof window.SAGACIA_WIDGET.init==="function"){
-      clearInterval(widgetPollInterval);
-      widgetPollInterval=null;
-      if(widgetGen!==thisGen)return;
-      loaded=true;
-      try{
-        loading.style.display="none";
-        var inner=document.createElement("div");
-        inner.className="widget-inner";
-        container.appendChild(inner);
-        window.SAGACIA_WIDGET.init(inner,s);
-        if(isMobile())inner.classList.add("wg-m");
-        scaleWidget();requestAnimationFrame(function(){scaleWidget();});
-      }catch(e){
-        showWidgetFallback(container);
-      }
-    }
+    mountWidget();
   },100);
 
-  // Hard timeout: if widget doesn't load in 5s
+  // Slow link: show the notice at 5 s, but keep polling to 30 s so a late file still mounts
   setTimeout(function(){
-    if(widgetGen!==thisGen)return;
+    if(widgetGen!==thisGen||loaded)return;
+    showWidgetFallback(container);
+    lateFb=true;
+  },5000);
+  setTimeout(function(){
+    if(widgetGen!==thisGen||loaded)return;
     clearInterval(widgetPollInterval);
     widgetPollInterval=null;
-    if(!loaded)showWidgetFallback(container);
-  },5000);
+  },30000);
 }
 function showWidgetFallback(container){
   container.innerHTML='<div class="widget-fallback" style="display:flex">'+
