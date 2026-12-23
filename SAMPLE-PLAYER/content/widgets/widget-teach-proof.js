@@ -8,9 +8,11 @@
  *   "case-prices" S02b — the two labels, and the gap between task and outcome.
  *   "watch"       S04a — mentor video (click-to-play, poster, captions) + the idea glossed.
  *   "moves"       S04b — tap-to-advance replay of the mentor's four moves, one coach note each.
- *   "model"       S11a — the pupil's script beside the mentor's model judgement of C1.
- *   "judge"       S11b — the learner's ONE judgement on C2; consequence feedback; retry
- *                  keeps correct rows.
+ *   "model"       S10  — the mentor's model judgement (rev-3 restyle: record card,
+ *                  three-row mark card, one plain-words popover).
+ *   "judge"       S11 S12a S12b S15 S16 S19 S23 S25 S36 — the learner's ONE judgement;
+ *                  one template: record card, criterion card with two word+meaning
+ *                  choice cells, consequence feedback, coach on the miss.
  *   "resources"   S38b — your resource pack: five designed download buttons (<a download>).
  * ES5 vanilla JS; offline file:// safe (no fetch/storage/external imports);
  * tap-only, widget controls >=64px; bold-content rule (body >=20px, headings
@@ -538,7 +540,129 @@
     '.wg-m .tp-switch{min-height:48px;font-size:16px}',
     '.wg-m .tp-clock-day{min-height:46px}',
     '.wg-m .tp-cell .tp-branchbtn{font-size:17px}',
-    '.wg-m .tp-ck-foot{flex-direction:column}'
+    '.wg-m .tp-ck-foot{flex-direction:column}',
+    /* pass 14 — the judgement restyle (S10 model rev-3 + the 9-screen judge template).
+       Desktop values are the approved study (1040px mock) scaled x1.18 to fill the
+       1280x720 stage; .wg-m values are the study's phone mock at its own scale. */
+    '.tp-jroot{width:100%;height:100%;display:flex;flex-direction:column;background:#F3F6FA;color:#17222E;font-family:Verdana,Geneva,sans-serif;overflow:auto;min-width:0;position:relative;text-align:left}',
+    '.tp-jroot *,.tp-jroot *::before,.tp-jroot *::after{box-sizing:border-box}',
+    '.tp-jroot [hidden]{display:none!important}',
+    '.tp-jwrap{width:100%;max-width:1228px;margin:0 auto;display:flex;gap:24px;padding:14px 0 12px}',
+    '.tp-jmain{flex:1;min-width:0;display:flex;flex-direction:column}',
+    '.tp-jrail{flex:0 0 260px;min-width:0}',
+    '.tp-jpostcard{margin:2px 2px 0 0;background:#fff;padding:6px 6px 0;border-radius:4px;box-shadow:0 6px 18px rgba(14,42,71,.22),0 1px 2px rgba(14,42,71,.18);transform:rotate(-1.6deg)}',
+    '.tp-jpostcard img{display:block;width:100%;height:auto;border-radius:1px}',
+    '.tp-jpostcap{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;line-height:1.35;color:#4E5B6A;text-align:center;padding:7px 4px 9px}',
+    '.tp-jpostart{max-width:248px}',
+    '.tp-jphase{font-size:12px;letter-spacing:1.9px;text-transform:uppercase;color:#5A6472;font-weight:bold}',
+    '.tp-jh1{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1.1;color:#0E2A47;margin:6px 0 0;font-weight:bold}',
+    '.tp-jjob{font-size:16.5px;line-height:1.5;color:#3B4857;margin:12px 0 0;padding-left:14px;border-left:3.5px solid #F2B33D}',
+    '.tp-jrecord{margin-top:16px;background:#FFFDF7;border:1px solid #E4DAC5;border-radius:6px;box-shadow:0 2px 10px rgba(14,42,71,.09);padding:16px 28px 18px;position:relative}',
+    '.tp-jrecj{margin-top:14px}',
+    '.tp-jrechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;letter-spacing:1.9px;text-transform:uppercase;color:#8B7E67;font-weight:bold;margin-bottom:7px}',
+    '.tp-jscript{font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1.5;color:#1B2430;margin:0}',
+    '.tp-jmarked{position:relative;display:inline-block;padding-bottom:3.5px;font-weight:bold}',
+    '.tp-jmarked svg{position:absolute;left:-2.5px;bottom:-3.5px;width:calc(100% + 5px);height:9.5px;display:block}',
+    '.tp-jcard{margin-top:14px;background:#fff;border:1px solid #D7E0EA;border-left:5px solid #0E2A47;border-radius:9px;padding:14px 21px 11px;box-shadow:0 2px 10px rgba(14,42,71,.07)}',
+    '.tp-jhead{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#3D4B5C;font-weight:bold;margin:0 0 5px}',
+    '.tp-jrow{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid #EDF2F7}',
+    '.tp-jhead + .tp-jrow{border-top:0;padding-top:5px}',
+    '.tp-jnum{flex:0 0 21px;width:21px;height:21px;border-radius:50%;background:#0E2A47;color:#fff;font-size:11px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;position:relative;top:-1px}',
+    '.tp-jlab{flex:0 0 137px;font-size:13.5px;font-weight:bold;color:#0E2A47;line-height:1.35}',
+    '.tp-jtxt{flex:1;min-width:0;font-family:Georgia,"Times New Roman",serif;font-size:17.5px;line-height:1.38;color:#1B2430}',
+    '.tp-jmark{flex:1;display:flex;align-items:baseline;gap:10px}',
+    '.tp-jvchip{display:inline-block;transform:rotate(-2deg);font-family:Verdana,Geneva,sans-serif;font-size:13.5px;font-weight:bold;letter-spacing:2.6px;text-transform:uppercase;color:#B8432F;border:2px solid #B8432F;border-radius:3.5px;padding:2px 8px 1px;line-height:1.15;position:relative;top:2px}',
+    '.tp-jmean{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;font-style:italic;color:#33404F}',
+    '.tp-jfoot{position:relative;margin-top:5px;padding-top:10px;border-top:1px solid #EDF2F7;display:flex;justify-content:space-between;align-items:center;gap:12px}',
+    '.tp-jrule{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:16px;color:#44515F;line-height:1.35}',
+    '.tp-gbtn{font:inherit;font-family:Verdana,Geneva,sans-serif;font-size:13.5px;color:#195D9C;background:#E8F1F9;border:1px solid #C9DDEE;border-radius:24px;padding:5px 13px;cursor:pointer;font-weight:bold;white-space:nowrap;line-height:1.3}',
+    '.tp-gbtn .tp-gmob{display:none}',
+    '.tp-jnote{display:none;position:absolute;left:0;bottom:calc(100% + 11px);width:640px;max-width:100%;background:#fff;border:1px solid #C9DDEE;border-left:3.5px solid #195D9C;border-radius:7px;box-shadow:0 10px 26px rgba(14,42,71,.2);padding:12px 15px;font-size:14.5px;line-height:1.5;color:#26323F;z-index:9;font-family:Georgia,"Times New Roman",serif;text-align:left}',
+    '.tp-jnote.on{display:block}',
+    '.tp-jnote b{display:block;font-family:Verdana,Geneva,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#195D9C;margin-bottom:4px}',
+    '.tp-jnote em{display:block;font-style:normal;font-family:Verdana,Geneva,sans-serif;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#8B7E67;font-weight:bold;margin-bottom:1px}',
+    '.tp-jnote p{margin:0 0 8px}',
+    '.tp-jnote p:last-child{margin:0}',
+    '.tp-jcoach{margin-top:14px;display:flex;align-items:center;gap:12px}',
+    '.tp-jcoach img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px;border:2.5px solid #F2B33D}',
+    '.tp-jconame{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#5A6472;font-weight:bold}',
+    '.tp-jcotext{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:16.5px;color:#33404F;line-height:1.4}',
+    '.tp-jnextrow{display:flex;align-items:center;gap:14px;margin-top:16px}',
+    '.tp-jnexthint{font-size:13.5px;color:#5A6472}',
+    '.tp-jcontinue{background:#0E2A47;color:#fff;border:0;border-radius:30px;padding:14px 35px;font-family:Verdana,Geneva,sans-serif;font-size:16.5px;font-weight:bold;cursor:pointer;line-height:1.25}',
+    '.tp-jcontinue[disabled]{background:#BCC8D6;cursor:default}',
+    '.tp-jcontinue.sec{background:#fff;color:#0E2A47;border:2px solid #0E2A47;padding:12px 33px}',
+    '.tp-jcheck{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.33;color:#1B2430}',
+    '.tp-jchoices{display:flex;gap:16px;margin-top:13px}',
+    '.tp-jchoice{flex:1;display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid #C3D2E2;border-radius:12px;padding:9px 12px 8px;cursor:pointer;font-family:Verdana,Geneva,sans-serif;color:#0E2A47;-webkit-appearance:none}',
+    '.tp-jchoice:hover{border-color:#195D9C}',
+    '.tp-jchword{font-size:21px;font-weight:bold;line-height:1.2;letter-spacing:.2px}',
+    '.tp-jchcap{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15.5px;line-height:1.3;color:#4A5868}',
+    '.tp-jchoice.sel{border-color:#0E2A47;background:#0E2A47;color:#fff}',
+    '.tp-jchoice.sel .tp-jchword:after{content:"\\00a0\\2713"}',
+    '.tp-jchoice.sel .tp-jchcap{color:#D5E1EE}',
+    '.tp-jchoice[disabled]{cursor:default}',
+    '.tp-jchoice[disabled]:not(.sel){opacity:.45}',
+    '.tp-jfb{margin-top:7px;padding:8px 15px 9px;border-radius:0 7px 7px 0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.42}',
+    '.tp-jfb.ok{background:#EDF6EE;border-left:4.5px solid #2F7D3B;color:#1D3A25}',
+    '.tp-jfb.no{background:#FBF0EC;border-left:4.5px solid #B8432F;color:#47231A}',
+    '.tp-jfb p{margin:0}',
+    '.tp-jroot.j-sub .tp-jrule{display:none}',
+    '.tp-jroot.j-sub .tp-jfoot{justify-content:flex-end}',
+    '.tp-jexhibit{margin-top:13px;background:#FFFDF7;border:1px solid #E4DAC5;border-radius:5px;box-shadow:0 2px 8px rgba(14,42,71,.07);padding:9px 13px 11px}',
+    '.tp-jexhhead{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#8B7E67;font-weight:bold;margin-bottom:5px}',
+    '.tp-jexhlist{list-style:none;margin:0;padding:0}',
+    '.tp-jexhlist li{position:relative;padding-left:13px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.34;color:#1B2430;margin-bottom:3.5px}',
+    '.tp-jexhlist li:last-child{margin-bottom:0}',
+    '.tp-jexhlist li:before{content:"";position:absolute;left:1px;top:.6em;width:4.5px;height:4.5px;border-radius:50%;background:#B8432F}',
+    '.wg-m .tp-jroot{height:auto;overflow:visible;padding:10px 12px 130px}',
+    '.wg-m .tp-jwrap{display:block;max-width:none;padding:0}',
+    '.wg-m .tp-jphase{font-size:9px;letter-spacing:1.4px}',
+    '.wg-m .tp-jh1{font-size:25px;margin-top:4px}',
+    '.wg-m .tp-jjob{font-size:11.5px;margin-top:7px;padding-left:9px;line-height:1.5}',
+    '.wg-m .tp-jrecord{padding:11px 14px;margin-top:9px}',
+    '.wg-m .tp-jrechead{font-size:8.5px;letter-spacing:1.3px}',
+    '.wg-m .tp-jscript{font-size:15.5px;line-height:1.48}',
+    '.wg-m .tp-jmarked{padding-bottom:2px}',
+    '.wg-m .tp-jmarked svg{height:6.5px;bottom:-2px}',
+    '.wg-m .tp-jcard{margin-top:8px;padding:8px 11px 7px;border-left-width:3px}',
+    '.wg-m .tp-jhead{font-size:8px;letter-spacing:1.2px;margin-bottom:2px}',
+    '.wg-m .tp-jcheck{font-size:15px}',
+    '.wg-m .tp-jchoices{gap:8px;margin-top:8px}',
+    '.wg-m .tp-jchoice{padding:7px 6px 6px;border-radius:8px;border-width:2px}',
+    '.wg-m .tp-jchword{font-size:14px}',
+    '.wg-m .tp-jchcap{font-size:10.5px}',
+    '.wg-m .tp-jfb{font-size:12.5px;margin-top:7px;padding:7px 10px 8px}',
+    '.wg-m .tp-jrow{flex-wrap:wrap;gap:0 7px;padding:4px 0}',
+    '.wg-m .tp-jhead + .tp-jrow{padding-top:3px}',
+    '.wg-m .tp-jnum{flex-basis:13px;width:13px;height:13px;font-size:8px}',
+    '.wg-m .tp-jlab{flex:0 0 auto;font-size:10px}',
+    '.wg-m .tp-jtxt{flex:1 1 100%;padding-left:20px;font-size:13px;line-height:1.38}',
+    '.wg-m .tp-jmark{flex:1 1 auto;gap:6px}',
+    '.wg-m .tp-jvchip{font-size:9px;letter-spacing:1.5px;padding:2px 5px;border-width:1.5px}',
+    '.wg-m .tp-jmean{font-size:12px}',
+    '.wg-m .tp-jfoot{flex-direction:column;align-items:flex-start;gap:5px;margin-top:2px;padding-top:6px}',
+    '.wg-m .tp-jrule{font-size:11px}',
+    '.wg-m .tp-gbtn{font-size:10.5px}',
+    '.wg-m .tp-jfoot .tp-gbtn{white-space:normal}',
+    '.wg-m .tp-gbtn .tp-gdesk{display:none}',
+    '.wg-m .tp-gbtn .tp-gmob{display:inline}',
+    '.wg-m .tp-jnote{width:330px;font-size:12px}',
+    '.wg-m .tp-jcoach{margin-top:8px;gap:8px}',
+    '.wg-m .tp-jcoach img{width:28px;height:28px;flex-basis:28px;border-width:2px}',
+    '.wg-m .tp-jcotext{font-size:11.5px}',
+    '.wg-m .tp-jnextrow{margin-top:9px;gap:9px}',
+    '.wg-m .tp-jnexthint{font-size:10px}',
+    '.wg-m .tp-jcontinue{padding:10px 22px;font-size:12px}',
+    '.wg-m .tp-jcontinue.sec{padding:8px 20px}',
+    '.wg-m .tp-jpostcard{margin:14px auto 0;width:264px;box-shadow:0 5px 14px rgba(14,42,71,.2),0 1px 2px rgba(14,42,71,.15);transform:rotate(-1.4deg)}',
+    '.wg-m .tp-jpostart{max-width:210px}',
+    '.wg-m .tp-jexhibit{margin:9px 4px 0}',
+    '.wg-m .tp-jexhlist li{font-size:11px}',
+    '.wg-m .tp-jroot.j-sub .tp-jfoot{justify-content:flex-start}',
+    '.wg-m .tp-jroot.j-sub .tp-jcoach{margin-top:6px}',
+    '.wg-m .tp-jroot.j-sub .tp-jnextrow{margin-top:7px}',
+    '.wg-m .tp-jroot.j-sub .tp-jfb{margin-top:6px}'
   ].join('\n');
 
   function inject() {
@@ -624,7 +748,7 @@
   }
 
   /* a gloss is the plain-words meaning of whatever sits above it: a concept, a
-     criterion, or a word of assessment grammar ("Met", "Missing", "evidence"). */
+     criterion, or a word of assessment grammar ("Met", "Not met", "evidence"). */
   function gloss(key, text) {
     var g = SC.div('tp-gloss');
     g.innerHTML = '<span class="gk">' + SC.esc(key) + '</span>' + SC.esc(text);
@@ -635,11 +759,11 @@
     return SC.div('tp-hint', SC.esc(text));
   }
   /* the professional words stay - they are what the course teaches - but they never
-     appear bare: every Met/Missing and every C-code travels with its plain meaning. */
-  var MEAN = { 'Met': 'the record shows it', 'Missing': 'it is not there' };
+     appear bare: every Met/Not met and every C-code travels with its plain meaning. */
+  var MEAN = { 'Met': 'the record shows it', 'Not met': 'it is not there' };
   function checkName(code) {
     var m = /^C(\d+)$/i.exec(code || '');
-    return m ? ('Check ' + m[1]) : (code || '');
+    return m ? ('Criterion ' + m[1]) : (code || '');
   }
 
   function scriptCard(d) {
@@ -862,66 +986,130 @@
     inner.appendChild(root);
   }
 
-  /* ---------------- S11a — the mentor's model judgement, beside the script ---------------- */
+  /* ---------------- pass 14: the judgement restyle (owner-approved studies) ----------------
+     S10 model rev-3: record card, a three-row mark card (quote / criterion / mark) and one
+     "Click/Tap for more explanation" popover holding the three plain-words notes.
+     The nine judge screens share ONE template: record card, criterion card with two
+     word + meaning choice cells, consequence feedback, coach only on the miss. */
+
+  var JMARK_SVG = '<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4.6 Q9 1.6 16 4.4 T30 4.5 T44 4.4 T58 4.5 T72 4.4 T86 4.5 T100 4.4 T114 4.5" fill="none" stroke="#B8432F" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+  function jHead(s) {
+    return '<div class="tp-jphase">' + SC.esc(s.lead || '') + '</div>' +
+      '<h1 class="tp-jh1">' + SC.esc(s.title || '') + '</h1>';
+  }
+
+  /* the record card; an optional phrase gets the pen stroke under it (S10 marks
+     "He did not call." on the model record). */
+  function jRecord(pupil, script, markPhrase, cls) {
+    var t = script || '';
+    var body;
+    var at = markPhrase ? t.indexOf(markPhrase) : -1;
+    if (at >= 0) {
+      body = SC.esc(t.slice(0, at)) +
+        '<span class="tp-jmarked">' + SC.esc(markPhrase) + JMARK_SVG + '</span>' +
+        SC.esc(t.slice(at + markPhrase.length));
+    } else {
+      body = SC.esc(t);
+    }
+    return '<section class="tp-jrecord' + (cls ? ' ' + cls : '') + '">' +
+      '<div class="tp-jrechead"><span>' + SC.esc(pupil || 'The record') + '</span></div>' +
+      '<p class="tp-jscript">' + body + '</p></section>';
+  }
+
+  function jGbtn() {
+    return '<button type="button" class="tp-gbtn"><span class="tp-gdesk">Click</span><span class="tp-gmob">Tap</span> for more explanation &mdash; in plain words</button>';
+  }
+
+  function jCoach(text) {
+    return '<div class="tp-jcoach">' +
+      '<img src="' + MENTOR_IMG + '" alt="Portrait of Mrs. Adaeze Nwosu, your leadership coach">' +
+      '<div><span class="tp-jconame">Mrs. Adaeze Nwosu &middot; your leadership coach</span>' +
+      '<span class="tp-jcotext">' + SC.esc(text) + '</span></div></div>';
+  }
+
+  /* "Next: ..." from the player's own screen list (gen_full.py publishes
+     window.SAGACIA_SCREEN_TITLES right after SCREENS; s.n is 1-based, so the next
+     screen's title sits at index s.n). Falls back to '' and the hint is omitted. */
+  function nextHint(s) {
+    var tt = window.SAGACIA_SCREEN_TITLES || [];
+    var t = tt[s.n] || '';
+    if (!t) return '';
+    return 'Next: ' + t.charAt(0).toLowerCase() + t.slice(1);
+  }
+
+  /* one listener on the root: the popover button toggles the screen's single note */
+  function wireJ(root) {
+    root.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== root && !(t.className && (' ' + t.className + ' ').indexOf(' tp-gbtn ') >= 0)) t = t.parentNode;
+      if (!t || t === root) return;
+      var n = root.querySelector('.tp-jnote');
+      if (!n) return;
+      n.className = 'tp-jnote' + ((' ' + n.className + ' ').indexOf(' on ') >= 0 ? '' : ' on');
+    });
+  }
+
+  function wireCoachImg(root) {
+    var ims = root.querySelectorAll('.tp-jcoach img');
+    for (var i = 0; i < ims.length; i++) {
+      ims[i].addEventListener('error', function () {
+        if (this.parentNode) this.parentNode.removeChild(this);
+      });
+    }
+  }
+
+  /* ---------------- S10 — the mentor's model judgement (rev-3 restyle) ---------------- */
   function buildModel(inner, s) {
     var d = s.data || {};
     var mo = d.model || {};
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read her script, then read my mark.'));
-
-    var cols = SC.div('tp-cols tight');
-    var left = SC.div('tp-col');
-    var right = SC.div('tp-col');
-    cols.appendChild(left); cols.appendChild(right);
-    root.appendChild(cols);
-
-    left.appendChild(scriptCard(d));
-    /* the vocabulary is introduced where the learner first meets it, not assumed. Both
-       glosses live in the LEFT column: at root or right level they push Continue under
-       the control deck (measured, 2026-11-24). */
-    if (d.glWords) left.appendChild(gloss('The two words and the numbers', d.glWords));
-    /* the criterion is QUOTED, not just labelled: "C1" on its own is assessment
-       grammar the learner would have to decode. */
-    var mc = SC.div('tp-card',
-      '<div class="tp-lab">' + SC.esc(checkName(mo.crit || 'C1')) + ' (' + SC.esc(mo.crit || 'C1') +
-      ') &mdash; marked for you by Mrs. Adaeze Nwosu</div>' +
-      '<div class="tp-big">' + SC.esc(mo.text || '') + '</div>' +
-      '<div style="margin-top:8px"><span class="tp-verdict' + (mo.verdict === 'Missing' ? ' miss' : '') + '">' + SC.esc(mo.verdict || 'Met') +
-      '</span><span class="tp-vmean">= ' + SC.esc(MEAN[mo.verdict || 'Met'] || '') + '</span></div>' +
-      '<div class="tp-ev">' + SC.esc(d.evLab || 'Proof, from the record') + ': &ldquo;' + SC.esc(mo.evidence) + '&rdquo;</div>');
-    if (d.glC1) mc.appendChild(gloss('Check 1 in plain words', d.glC1));
-    right.appendChild(mc);
-
-    if (d.glModel) left.appendChild(gloss('What a judgement looks like', d.glModel));
-
-    /* the coach marks beside you on the model screen too (design: P05 coach card).
-       She rides in the RIGHT column under the mark: the left (reading) column is the
-       binding one at 1280x720, and a full-width coach pushed Continue under the deck
-       (measured 781/720, 2026-12-15). Data-driven: no coach line, no card. */
-    if (d.coach) right.appendChild(coachCard(d.coach));
-
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    var crit = mo.crit || 'C1';
+    var verdict = mo.verdict || 'Met';
+    var nh = nextHint(s);
+    var root = SC.div('tp-jroot');
+    var rail = d.plateImg ? '<aside class="tp-jrail"><figure class="tp-jpostcard">' +
+      '<img src="' + SC.esc(d.plateImg) + '" alt="' + SC.esc(d.plateCap || '') + '">' +
+      (d.plateCap ? '<figcaption class="tp-jpostcap">' + SC.esc(d.plateCap) + '</figcaption>' : '') +
+      '</figure></aside>' : '';
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      jRecord(d.pupil, d.script, 'He did not call.', 'tp-jrecj') +
+      '<section class="tp-jcard">' +
+      '<div class="tp-jhead">' + SC.esc(checkName(crit)) + ' (' + SC.esc(crit) + ') &mdash; marked for you by Mrs. Adaeze Nwosu</div>' +
+      '<div class="tp-jrow"><span class="tp-jnum">1</span><span class="tp-jlab">Quote his record</span>' +
+      '<span class="tp-jtxt">&ldquo;' + SC.esc(mo.evidence || '') + '&rdquo;</span></div>' +
+      '<div class="tp-jrow"><span class="tp-jnum">2</span><span class="tp-jlab">State the criterion</span>' +
+      '<span class="tp-jtxt">' + SC.esc(mo.text || '') + '</span></div>' +
+      '<div class="tp-jrow"><span class="tp-jnum">3</span><span class="tp-jlab">Give your mark</span>' +
+      '<span class="tp-jmark"><span class="tp-jvchip">' + SC.esc(verdict) + '</span>' +
+      '<span class="tp-jmean">= ' + SC.esc(MEAN[verdict] || '') + '</span></span></div>' +
+      '<div class="tp-jfoot"><span class="tp-jrule">' + SC.esc(mo.words || '') + '</span>' + jGbtn() +
+      '<div class="tp-jnote"><b>Plain words &mdash; the three notes</b>' +
+      (d.glWords ? '<p><em>The two words and the numbers</em>' + SC.esc(d.glWords) + '</p>' : '') +
+      (d.glC1 ? '<p><em>' + SC.esc(checkName(crit)) + ' in plain words</em>' + SC.esc(d.glC1) + '</p>' : '') +
+      (d.glModel ? '<p><em>What a judgement looks like</em>' + SC.esc(d.glModel) + '</p>' : '') +
+      '</div></div></section>' +
+      (d.coach ? jCoach(d.coach) : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + rail + '</div>';
     inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
   }
 
-  /* ---------------- S11b — the learner's ONE judgement ---------------- */
+  /* ---------------- judge — the learner's ONE judgement (9-screen template) ----------------
+     Register-driven: S11, S12a, S12b, S15, S16, S19, S23, S25, S36. S36 reads its record
+     (scriptFrom) and its criterion (critFrom) from the learner's own earlier answers and
+     is a reflection (reflect: true), so any answer earns the ok state. */
   function buildJudge(inner, s) {
     var d = s.data || {};
     var st = SC.state();
     var lr = d.learner || {};
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Judge Check 2: Met or Missing?'));
-
-    var cols = SC.div('tp-cols');
-    var left = SC.div('tp-col');
-    var right = SC.div('tp-col');
-    cols.appendChild(left); cols.appendChild(right);
-    root.appendChild(cols);
-
     if (d.scriptFrom && st.resp) {
       var sv = st.resp(d.scriptFrom);
       if (sv && sv.text) d.script = sv.text;
@@ -930,104 +1118,119 @@
       var cv = st.resp(d.critFrom);
       if (cv && cv.text) lr.text = cv.text;
     }
-    left.appendChild(scriptCard(d));
-    var c2 = SC.div('tp-card',
-      '<div class="tp-lab">' + SC.esc(checkName(lr.crit || 'C2')) + ' (' + SC.esc(lr.crit || 'C2') +
-      ') &mdash; your judgement</div>' +
-      '<div class="tp-big">' + SC.esc(lr.text) + '</div>');
-    if (d.glC2) c2.appendChild(gloss(checkName(lr.crit || 'C2') + ' in plain words', d.glC2));
-    left.appendChild(c2);
-
-    /* the answer words are glossed BEFORE they are offered: "Met" and "Missing" are
-       assessment grammar, and a learner should never have to guess what they mean. */
-    if (d.hint) right.appendChild(hint(d.hint));
-
+    var crit = lr.crit || 'C2';
     var prev = st.resp ? st.resp(s.id) : undefined;
     var choice = (prev && prev.c2) ? prev.c2 : null;
     var submitted = !!(prev && prev.sub);
     var ok = !!(prev && prev.ok);
+    var nh = nextHint(s);
+    var root = SC.div('tp-jroot');
 
-    var cellWrap = SC.div('tp-cellbtns');
-    var msg = SC.div('tp-msg');
-    var fbWrap = SC.div(null);
-    var btnRow = SC.div('tp-row');
-    right.appendChild(cellWrap);
-    right.appendChild(msg);
-    right.appendChild(fbWrap);
-    right.appendChild(btnRow);
-    var coach = d.coach ? coachCard(d.coach) : null;
-    /* render() creates the Check button; picking a cell re-renders only the cells,
-       so the button's disabled flag must be synced here or it never re-enables. */
-    var chkBtn = null;
+    var rail = '';
+    if (d.artefact) {
+      var a = d.artefact;
+      rail = '<figure class="tp-jpostcard tp-jpostart">' +
+        '<img src="' + SC.esc(a.img || '') + '" alt="' + SC.esc(a.what || '') + '">' +
+        (a.what ? '<figcaption class="tp-jpostcap">' + SC.esc(a.what) + '</figcaption>' : '') +
+        '</figure><div class="tp-jexhibit"><div class="tp-jexhhead">What the record says</div><ul class="tp-jexhlist">';
+      for (var i = 0; i < (a.record || []).length; i++) rail += '<li>' + SC.esc(a.record[i]) + '</li>';
+      rail += '</ul></div>';
+    } else if (d.plateImg) {
+      rail = '<figure class="tp-jpostcard">' +
+        '<img src="' + SC.esc(d.plateImg) + '" alt="' + SC.esc(d.plateCap || '') + '">' +
+        (d.plateCap ? '<figcaption class="tp-jpostcap">' + SC.esc(d.plateCap) + '</figcaption>' : '') +
+        '</figure>';
+    }
+    if (rail) rail = '<aside class="tp-jrail">' + rail + '</aside>';
+
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      jRecord(d.pupil, d.script, null, 'tp-jrecj') +
+      '<section class="tp-jcard">' +
+      '<div class="tp-jhead">' + SC.esc(checkName(crit)) + ' (' + SC.esc(crit) + ') &mdash; your judgement</div>' +
+      '<p class="tp-jcheck">' + SC.esc(lr.text || '') + '</p>' +
+      '<div class="tp-jchoices">' +
+      '<button type="button" class="tp-jchoice" data-v="Met" aria-pressed="false"><span class="tp-jchword">Met</span><span class="tp-jchcap">' + SC.esc(MEAN['Met']) + '</span></button>' +
+      '<button type="button" class="tp-jchoice" data-v="Not met" aria-pressed="false"><span class="tp-jchword">Not met</span><span class="tp-jchcap">' + SC.esc(MEAN['Not met']) + '</span></button>' +
+      '</div>' +
+      '<div class="tp-jfb" hidden><p class="tp-jfbtxt"></p></div>' +
+      '<div class="tp-jfoot"><span class="tp-jrule">' + SC.esc(d.hint || '') + '</span>' + jGbtn() +
+      '<div class="tp-jnote"><b>Plain words</b>' +
+      (d.glC2 ? '<p><em>' + SC.esc(checkName(crit)) + ' in plain words</em>' + SC.esc(d.glC2) + '</p>' : '') +
+      '</div></div></section>' +
+      (d.coach ? jCoach(d.coach) : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue" disabled>Check my marking</button>' +
+      (nh ? '<span class="tp-jnexthint" hidden>' + SC.esc(nh) + '</span>' : '') +
+      '</div></main>' + rail + '</div>';
+
+    inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+
+    var cells = root.querySelectorAll('.tp-jchoice');
+    var fb = root.querySelector('.tp-jfb');
+    var fbTxt = root.querySelector('.tp-jfbtxt');
+    var coachEl = root.querySelector('.tp-jcoach');
+    var btn = root.querySelector('.tp-jcontinue');
+    var hintEl = root.querySelector('.tp-jnexthint');
 
     function persist() {
       if (st.resp) st.resp(s.id, { c2: choice, sub: submitted ? 1 : 0, ok: ok ? 1 : 0 });
       st.save();
     }
 
-    function renderCells() {
-      cellWrap.innerHTML = '';
-      ['Met', 'Missing'].forEach(function (v) {
-        var cell = SC.div('tp-cell');
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'tp-cellbtn' + (choice === v ? ' sel' : '');
-        b.setAttribute('aria-pressed', choice === v ? 'true' : 'false');
-        b.textContent = v + (choice === v ? ' \u2713' : '');
-        b.addEventListener('click', function () {
-          if (submitted) return;
-          choice = (choice === v) ? null : v;
-          msg.textContent = '';
-          renderCells();
-          if (chkBtn) chkBtn.disabled = !choice;
-        });
-        cell.appendChild(b);
-        /* the meaning rides under the word, at the point of decision, so the learner
-           never has to remember the gloss to press the right button. */
-        cell.appendChild(SC.div('tp-cellcap', SC.esc(MEAN[v] || '')));
-        cellWrap.appendChild(cell);
-      });
+    function paint() {
+      root.className = 'tp-jroot' + (submitted ? ' j-sub' : '');
+      for (var k = 0; k < cells.length; k++) {
+        var c = cells[k];
+        var on = (choice === c.getAttribute('data-v'));
+        c.className = 'tp-jchoice' + (on ? ' sel' : '');
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        c.disabled = submitted;
+      }
+      fb.hidden = !submitted;
+      if (submitted) {
+        fb.className = 'tp-jfb ' + (ok ? 'ok' : 'no');
+        fbTxt.textContent = ok ? (d.fbOk || '') : (d.fbNo || '');
+      }
+      /* the coach speaks only on the miss: on the asking state she would compete with
+         the one decision the learner must make. */
+      if (coachEl) coachEl.hidden = !(submitted && !ok);
+      btn.className = 'tp-jcontinue' + ((submitted && !ok) ? ' sec' : '');
+      btn.textContent = !submitted ? 'Check my marking' : (ok ? 'Continue' : 'Try again');
+      btn.disabled = (!submitted && !choice);
+      if (hintEl) hintEl.hidden = !(submitted && ok);
     }
 
-    function render() {
-      renderCells();
-      fbWrap.innerHTML = '';
-      btnRow.innerHTML = '';
-      /* the coach speaks only where there is something to correct: on the asking state
-         she would compete with the one decision the learner must make. render() runs on
-         every transition, so a coach added in the wrong state must be lifted again here. */
-      if (coach && coach.parentNode) coach.parentNode.removeChild(coach);
-      if (coach && submitted && !ok) left.appendChild(coach);
-      if (!submitted) {
-        /* greyed until a verdict is picked, so the next action is never a guess. */
-        var chk = btn('Check my marking', '', function () {
-          if (!choice) { msg.textContent = 'Select Met or Missing first \u2014 this is your one judgement for ' + checkName(lr.crit || 'C2') + '.'; return; }
-          msg.textContent = '';
-          submitted = true;
-          ok = lr.reflect ? true : (choice === lr.answer);
-          if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
-          persist();
-          render();
+    for (var ci = 0; ci < cells.length; ci++) {
+      (function (c) {
+        c.addEventListener('click', function () {
+          if (submitted) return;
+          var v = c.getAttribute('data-v');
+          choice = (choice === v) ? null : v;
+          paint();
         });
-        chk.disabled = !choice;
-        chkBtn = chk;
-        btnRow.appendChild(chk);
-      } else if (ok) {
-        fbWrap.appendChild(SC.div('tp-fb ok', SC.esc(d.fbOk)));
-        btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-      } else {
-        fbWrap.appendChild(SC.div('tp-fb no', SC.esc(d.fbNo)));
-        btnRow.appendChild(btn('Try again', 'sec', function () {
-          /* retry keeps correct rows: only the missed choice is cleared. */
-          choice = null;
-          submitted = false;
-          persist();
-          render();
-        }));
-      }
+      })(cells[ci]);
     }
-    render();
-    inner.appendChild(root);
+
+    btn.addEventListener('click', function () {
+      if (submitted) {
+        if (ok) { SC.goToScreen(s.n + 1); return; }
+        /* retry: the missed choice is cleared; the record stays in view */
+        choice = null; submitted = false; ok = false;
+        persist(); paint(); return;
+      }
+      if (!choice) return;
+      submitted = true;
+      ok = lr.reflect ? true : (choice === lr.answer);
+      if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
+      persist(); paint();
+    });
+
+    paint();
+    watchPlateRoot(root);
   }
 
 
@@ -1284,7 +1487,7 @@
         else if (day === 2) { trust = r ? 88 : 72; msg = r ? 'I have what I need. Thank you.' : 'No new message.'; }
         else if (day === 3) { trust = r ? 93 : 72; msg = r ? 'I have shared it with my team.' : 'No new message.'; }
         else { trust = r ? 96 : 72; msg = r ? 'All done. Thank you for closing the loop.' : 'No new message.'; }
-        note = r ? 'The promise was kept and reported back. Nobody had to chase.'
+        note = r ? 'The promise was kept and reported back. Nobody had to follow up.'
                  : 'She has the schedule, but nobody told her it was done. The report back is still missing.';
       } else if (t && !w) {
         if (day === 1) { trust = 58; msg = 'Thank you for telling me early. Thursday is fine.'; }
@@ -1306,7 +1509,7 @@
       else if (trust >= 85) { status = 'Calm'; cls = 'st-ok'; }
       else if (trust >= 70) { status = 'Steady'; cls = 'st-ok'; }
       else if (trust >= 48) { status = 'Waiting'; cls = 'st-warn'; }
-      else if (trust >= 30) { status = 'Chasing'; cls = 'st-warn'; }
+      else if (trust >= 30) { status = 'At risk'; cls = 'st-warn'; }
       else { status = 'Broken'; cls = 'st-bad'; }
       return { trust: trust, status: status, cls: cls, msg: msg, note: note };
     }
@@ -1653,7 +1856,7 @@
         var j36 = st.resp('S36') || {};
         L.push('My answer, with proof: ' + (j36.c2
           ? (j36.c2 === 'Met' ? 'Met - the record shows it'
-            : 'Missing - it is not there')
+            : 'Not met - it is not there')
           : 'not recorded yet'));
         L.push('Colleague review: ' + ((st.resp('S37') || {}).text || ''));
         var blob = new Blob([L.join('\n')], { type: 'text/plain' });
@@ -2237,6 +2440,8 @@
     var kind = d.kind || '';
     if (!d.plateImg && !d.artefact) return;
     if (kind === 'title' || kind === 'film' || kind === 'case-story') return;
+    /* model and judge (pass 14) paint their own record / postcard rail — never wrapped */
+    if (kind === 'model' || kind === 'judge') return;
     var root = inner.querySelector('.tp-root');
     if (!root) return;
     var wrap = SC.div('tp-platewrap');
