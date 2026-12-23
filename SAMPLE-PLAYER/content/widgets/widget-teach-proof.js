@@ -662,7 +662,128 @@
     '.wg-m .tp-jroot.j-sub .tp-jfoot{justify-content:flex-start}',
     '.wg-m .tp-jroot.j-sub .tp-jcoach{margin-top:6px}',
     '.wg-m .tp-jroot.j-sub .tp-jnextrow{margin-top:7px}',
-    '.wg-m .tp-jroot.j-sub .tp-jfb{margin-top:6px}'
+    '.wg-m .tp-jroot.j-sub .tp-jfb{margin-top:6px}',
+    /* ---- pass 15 (owner rollout): the editorial template on the remaining 41 screens ---- */
+    '.tp-jsub{margin:7px 0 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17.5px;line-height:1.42;color:#44515F}',
+    '.tp-jduo{display:flex;gap:16px;margin-top:14px;align-items:stretch}',
+    '.tp-jduo>.tp-jcard,.tp-jduo>.tp-jrecord{flex:1 1 0;min-width:0;margin-top:0}',
+    '.tp-jrowhead{display:block;font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold;color:#0E2A47;letter-spacing:.2px;margin-bottom:2px}',
+    '.tp-jfoot.bare{margin-top:10px;padding-top:0;border-top:0}',
+    '.tp-jfoot.solo{justify-content:flex-end}',
+    '.tp-titlefoot.solo{justify-content:flex-end}',
+    '.tp-jokwrap{margin-top:14px}',
+    '.tp-jalt{background:#fff;color:#0E2A47;border:2px solid #0E2A47;border-radius:30px;padding:12px 30px;font-family:Verdana,Geneva,sans-serif;font-size:16.5px;font-weight:bold;cursor:pointer;line-height:1.25}',
+    '.tp-jalt[disabled]{opacity:.45;cursor:default}',
+    '.tp-jops{display:flex;flex-direction:column;gap:8px;margin-top:11px}',
+    '.tp-jcell{background:#fff;border:2px solid #C3D2E2;border-radius:10px;padding:8px 15px 9px;cursor:pointer;transition:border-color .15s ease}',
+    '.tp-jcell:hover{border-color:#195D9C}',
+    '.tp-jcell .tp-cellbtn{display:block;width:100%;min-height:0;background:none;border:0;border-radius:0;padding:0;margin:0;font-family:Verdana,Geneva,sans-serif;font-size:20px;font-weight:bold;line-height:1.28;letter-spacing:.1px;color:#0E2A47;text-align:left;cursor:pointer;box-shadow:none;flex:none}',
+    '.tp-jcell .tp-cellbtn:disabled{cursor:default}',
+    '.tp-jcell .tp-jchcap{display:block;margin-top:3px}',
+    '.tp-jcell.sel{border-color:#0E2A47;background:#0E2A47}',
+    '.tp-jcell.sel .tp-cellbtn{color:#fff}',
+    '.tp-jcell.sel .tp-jchword:after{content:"\\00a0\\2713"}',
+    '.tp-jcell.sel .tp-jchcap{color:#D5E1EE}',
+    '.tp-jcell.dis{cursor:default}',
+    '.tp-jcell.dis:hover{border-color:#C3D2E2}',
+    '.tp-jcell.dis:not(.sel){opacity:.45}',
+    '.tp-jpromhap{margin:9px 0 0;padding-top:8px;border-top:1px dashed #E4DAC5;font-family:Georgia,"Times New Roman",serif;font-size:17.5px;line-height:1.4;color:#1B2430}',
+    '.tp-jpromhap em{display:block;font-style:normal;font-family:Verdana,Geneva,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#8B7E67;font-weight:bold;margin-bottom:1px}',
+    '.tp-jinbox-subj{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:bold;line-height:1.3;color:#0E2A47;margin:0 0 4px}',
+    '.tp-jqbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}',
+    '.tp-jqbar .tp-qprog{display:inline;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:#3D4B5C;font-weight:bold}',
+    '.tp-jroot .tp-fb{margin-top:12px;padding:8px 15px 9px;border:0;border-radius:0 7px 7px 0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.42;font-weight:normal}',
+    '.tp-jroot .tp-fb.ok{border-left:4.5px solid #2F7D3B;background:#EDF6EE;color:#1D3A25}',
+    '.tp-jroot .tp-fb.no{border-left:4.5px solid #B8432F;background:#FBF0EC;color:#47231A}',
+    '.tp-jroot .tp-scorebig{font-family:Georgia,"Times New Roman",serif;font-size:56px;font-weight:bold;color:#0E2A47;line-height:1.05}',
+    '.tp-jroot .tp-revq{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:bold;line-height:1.4;color:#1B2430}',
+    '.tp-jroot .tp-reva{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;font-weight:normal;line-height:1.42;color:#1B2430;margin-top:6px}',
+    '.tp-jroot .tp-reva b{font-family:Verdana,Geneva,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#3D4B5C;margin-right:5px;font-weight:bold}',
+    '.tp-jroot .tp-write{display:block;width:100%;font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.45;min-height:92px;padding:11px 15px;border:1px solid #E4DAC5;border-radius:6px;background:#FFFDF7;color:#1B2430;margin-top:10px;resize:none}',
+    '.tp-jroot .tp-table{width:100%;border-collapse:collapse;margin:0}',
+    '.tp-jroot .tp-table th{font-family:Verdana,Geneva,sans-serif;font-size:10.5px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#8B7E67;border:0;border-bottom:2px solid #D7E0EA;padding:2px 12px 6px;text-align:left;background:none}',
+    '.tp-jroot .tp-table td{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:normal;color:#1B2430;border:0;border-top:1px solid #EDF2F7;padding:7px 12px}',
+    '.tp-jroot .tp-table tbody tr:first-child td{border-top:0}',
+    '.tp-jroot .tp-stephead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:bold;letter-spacing:1.8px;text-transform:uppercase;color:#3D4B5C}',
+    '.tp-jroot .tp-dots{display:flex;align-items:center;gap:5px}',
+    '.tp-jroot .tp-dot{width:8px;height:8px;background:#D7E0EA}',
+    '.tp-jroot .tp-dot.on{background:#0E2A47}',
+    '.tp-jroot .tp-step-t{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:bold;line-height:1.25;color:#0E2A47;margin:3px 0 0}',
+    '.tp-jroot .tp-board{margin-top:10px;border-radius:6px;padding:12px 18px;font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1.4;font-weight:normal;box-shadow:none;background:#0E2A47;color:#FFFDF7}',
+    '.tp-jroot .tp-qopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}',
+    '.tp-jroot .tp-qopt{min-height:46px;width:100%;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:normal;line-height:1.32;border-radius:9px;border:2px solid #C3D2E2;background:#fff;cursor:pointer;color:#1B2430;padding:8px 15px;box-shadow:none}',
+    '.tp-jroot .tp-qopt:hover{border-color:#195D9C}',
+    '.tp-jroot .tp-qopt.sel{border-color:#0E2A47;background:#E8F1F9;box-shadow:none}',
+    '.tp-jroot .tp-qopt.right{border-color:#2F7D3B;background:#EDF6EE}',
+    '.tp-jroot .tp-qopt.wrong{border-color:#B8432F;background:#FBF0EC}',
+    '.tp-jroot .tp-qopt.lock{cursor:default}',
+    '.tp-jroot .tp-reslist{flex:0 0 auto;gap:8px;margin-top:14px}',
+    '.tp-jroot .tp-resbtn{flex:0 0 auto;min-height:70px;border:1px solid #D7E0EA;border-left:5px solid #0E2A47;border-radius:9px;box-shadow:0 2px 10px rgba(14,42,71,.07)}',
+    '.tp-jroot .tp-resname{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:bold;letter-spacing:0;color:#0E2A47}',
+    '.tp-jroot .tp-resdesc{font-family:Verdana,Geneva,sans-serif;font-size:12.5px;line-height:1.4;font-weight:normal;color:#5A6472}',
+    '.tp-jroot .tp-saved{font-weight:normal}',
+    '.tp-jroot .tp-ck-days{display:flex;align-items:center;gap:6px;margin-top:4px}',
+    '.tp-jroot .tp-ck-dlab{font-family:Verdana,Geneva,sans-serif;font-size:10.5px;font-weight:bold;letter-spacing:1.9px;text-transform:uppercase;color:#8B7E67;margin-right:4px}',
+    '.tp-jroot .tp-clock-day{flex:1 1 0;min-height:40px;border:1.5px solid #C3D2E2;border-radius:99px;background:#fff;color:#0E2A47;cursor:pointer;font-family:Verdana,Geneva,sans-serif;font-size:13.5px;font-weight:bold;box-shadow:none}',
+    '.tp-jroot .tp-clock-day.sel{background:#0E2A47;border-color:#0E2A47;color:#fff}',
+    '.tp-jroot .tp-ck-body{display:flex;gap:18px;align-items:stretch;margin-top:9px}',
+    '.tp-jroot .tp-ck-right{flex:0 0 250px;display:flex;flex-direction:column;gap:6px}',
+    '.tp-jroot .tp-ck-rlab,.tp-jroot .tp-ck-mlab,.tp-jroot .tp-ck-bwho{font-family:Verdana,Geneva,sans-serif;font-size:10.5px;font-weight:bold;letter-spacing:1.9px;text-transform:uppercase;color:#8B7E67}',
+    '.tp-jroot .tp-clock-trustnum{font-family:Georgia,"Times New Roman",serif;font-size:34px;font-weight:bold;color:#0E2A47;line-height:1}',
+    '.tp-jroot .tp-ck-of{font-family:Verdana,Geneva,sans-serif;font-size:11px;font-weight:bold;color:#5A6472}',
+    '.tp-jroot .tp-ck-meter{background:#FBFCFE;border:1px solid #D7E0EA;border-radius:9px;padding:10px 14px 11px;box-shadow:none}',
+    '.tp-jroot .tp-ck-bubblecard{background:#FBFCFE;border:1px solid #D7E0EA;border-radius:9px;padding:10px 14px 11px;box-shadow:none}',
+    '.tp-jroot .tp-ck-bubblecard .tp-bubble{background:#F3F6FA;border-radius:9px;border-bottom-left-radius:3px;padding:8px 12px;margin-top:5px;font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:normal;line-height:1.4;color:#1B2430}',
+    '.tp-jroot .tp-ck-note{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;line-height:1.4;font-weight:normal;color:#44515F;margin-top:6px}',
+    '.tp-jroot .tp-switch{min-height:42px;border-radius:9px;border:1.5px solid #C3D2E2;background:#fff;color:#0E2A47;font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold;line-height:1.2}',
+    '.tp-jroot .tp-switch.on{border-color:#0E2A47;background:#E8F1F9}',
+    '.tp-jroot .tp-reply{margin-top:14px}',
+    '.tp-jroot .tp-reply-who{font-family:Verdana,Geneva,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.9px;text-transform:uppercase;color:#8B7E67}',
+    '.tp-jroot .tp-reply .tp-bubble{display:block;width:auto;max-width:100%;background:#fff;border:1px solid #D7E0EA;border-left:5px solid #0E2A47;border-radius:9px;padding:11px 17px;margin:0;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:normal;line-height:1.45;color:#1B2430}',
+    '.tp-jroot .tp-rxtag{font-family:Verdana,Geneva,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;border-radius:4px;padding:3px 9px}',
+    '.tp-coverui .tp-cover-title{font-family:Georgia,"Times New Roman",serif;font-weight:bold;letter-spacing:-.3px}',
+    '.tp-coverui .tp-cover-badge{background:none;padding:0;color:#F2B33D;letter-spacing:2.4px;font-size:12.5px}',
+    '.tp-coverui .tp-cover-job{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.45;font-weight:bold;color:#F2F4F7;text-shadow:0 1px 8px rgba(0,0,0,.9);border-left:4px solid #F2B33D;padding-left:14px;margin:12px 0 0;max-width:62ch}',
+    '.wg-m .tp-jduo{display:block}',
+    '.wg-m .tp-jduo>*{margin-top:8px}',
+    '.wg-m .tp-jops{gap:6px;margin-top:7px}',
+    '.wg-m .tp-jcell{padding:6px 10px 7px;border-radius:8px}',
+    '.wg-m .tp-jcell .tp-cellbtn{font-size:14px}',
+    '.wg-m .tp-jalt{font-size:12px;padding:9px 18px}',
+    '.wg-m .tp-jnextrow{flex-wrap:wrap}',
+    '.wg-m .tp-jsub{font-size:12.5px;margin-top:5px}',
+    '.wg-m .tp-jrowhead{font-size:10px}',
+    '.wg-m .tp-jpromhap{font-size:13px}',
+    '.wg-m .tp-jpromhap em{font-size:8px}',
+    '.wg-m .tp-jinbox-subj{font-size:15px}',
+    '.wg-m .tp-jqbar{margin-top:9px}',
+    '.wg-m .tp-jqbar .tp-qprog{font-size:8.5px;letter-spacing:1.2px}',
+    '.wg-m .tp-jroot .tp-write{font-size:14px;min-height:76px;padding:8px 10px}',
+    '.wg-m .tp-jroot .tp-qopt{font-size:13px;padding:7px 10px;min-height:36px}',
+    '.wg-m .tp-jroot .tp-table th{font-size:8px;letter-spacing:1px;padding:2px 6px 4px}',
+    '.wg-m .tp-jroot .tp-table td{font-size:12.5px;padding:4px 6px}',
+    '.wg-m .tp-jroot .tp-scorebig{font-size:34px}',
+    '.wg-m .tp-jroot .tp-revq{font-size:14.5px}',
+    '.wg-m .tp-jroot .tp-reva{font-size:13px}',
+    '.wg-m .tp-jroot .tp-reva b{font-size:8.5px}',
+    '.wg-m .tp-jroot .tp-reslist{gap:8px;margin-top:8px}',
+    '.wg-m .tp-jroot .tp-resname{font-size:16px}',
+    '.wg-m .tp-jroot .tp-resdesc{font-size:11.5px}',
+    '.wg-m .tp-jroot .tp-resbtn{min-height:56px}',
+    '.wg-m .tp-jroot .tp-board{font-size:16px;padding:9px 12px}',
+    '.wg-m .tp-jroot .tp-step-t{font-size:16px}',
+    '.wg-m .tp-jroot .tp-clock-trustnum{font-size:24px}',
+    '.wg-m .tp-jroot .tp-clock-day{min-height:42px}',
+    '.wg-m .tp-jroot .tp-switch{min-height:44px}',
+    '.wg-m .tp-jroot .tp-ck-right{flex:0 0 auto}',
+    '.wg-m .tp-jroot .tp-ck-body{gap:8px;margin-top:7px}',
+    '.wg-m .tp-jroot .tp-ck-meter,.wg-m .tp-jroot .tp-ck-bubblecard{padding:8px 10px 9px}',
+    '.wg-m .tp-jroot .tp-ck-bubblecard .tp-bubble{font-size:13px;padding:7px 10px}',
+    '.wg-m .tp-jroot .tp-ck-note{font-size:11px}',
+    '.wg-m .tp-jroot .tp-reply .tp-bubble{font-size:13px;padding:8px 11px}',
+    '.wg-m .tp-jroot .tp-rxtag{font-size:8.5px;letter-spacing:1px}',
+    '.wg-m .tp-jroot .tp-fb{font-size:12.5px;margin-top:7px;padding:7px 10px 8px}',
+    '.wg-m .tp-coverui .tp-cover-job{font-size:12.5px;margin-top:8px;padding-left:10px}'
   ].join('\n');
 
   function inject() {
@@ -818,44 +939,65 @@
   /* ---------------- S02a — meet the lesson (story only, no decision) ---------------- */
   function buildCaseStory(inner, s) {
     var d = s.data || {};
-    var root = SC.div('tp-root');
-    /* chips dropped: they repeated the sub line and added reading with no job to do. */
-    var hero = SC.cineHero({ src: d.hero, badge: d.badge, title: s.title, sub: d.heroSub || s.copy, chips: null });
-    hero.className += ' tp-hero';
-    root.appendChild(hero);
-    root.appendChild(intentBar(d.intent || 'Read her lesson. No decision here yet.'));
-
-    var grid = SC.div('tp-casegrid');
-    var co = SC.div('tp-card',
-      '<div class="tp-lab">' + SC.esc(d.labOutcome || 'Her learning outcome') + '</div><div class="tp-big">' + SC.esc(d.outcome) + '</div>');
-    if (d.glOutcome) co.appendChild(gloss('In plain words', d.glOutcome));
-    var ct = SC.div('tp-card',
-      '<div class="tp-lab">' + SC.esc(d.labTask || 'Her pupil-facing task') + '</div><div class="tp-quote">&ldquo;' + SC.esc(d.task) + '&rdquo;</div>');
-    if (d.glTask) ct.appendChild(gloss('In plain words', d.glTask));
-    grid.appendChild(co);
-    grid.appendChild(ct);
-    root.appendChild(grid);
-
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    var nh = nextHint(s);
+    var root = SC.div('tp-jroot');
+    var lo = d.labOutcome || 'Her learning outcome';
+    var lt = d.labTask || 'Her pupil-facing task';
+    var rail = d.hero ? '<aside class="tp-jrail"><figure class="tp-jpostcard">' +
+      '<img src="' + SC.esc(d.hero) + '" alt="' + SC.esc(s.title || '') + '">' +
+      '</figure></aside>' : '';
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      jRecord(d.badge || 'The case', d.heroSub || s.copy || '', null, 'tp-jrecj') +
+      '<div class="tp-jduo">' +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(lo) + '</div>' +
+      '<p class="tp-jcheck">' + SC.esc(d.outcome || '') + '</p></section>' +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(lt) + '</div>' +
+      '<p class="tp-jcheck">&ldquo;' + SC.esc(d.task || '') + '&rdquo;</p></section>' +
+      '</div>' +
+      jFoot('', 'Plain words', [
+        { k: lo + ', in plain words', t: d.glOutcome },
+        { k: lt + ', in plain words', t: d.glTask }
+      ], true) +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + rail + '</div>';
     inner.appendChild(root);
+    wireJ(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
   }
 
   /* ---------------- S02b — the two labels, and the gap they expose ---------------- */
   function buildCasePrices(inner, s) {
     var d = s.data || {};
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Look at both labels, then select Continue.'));
+    var nh = nextHint(s);
     var items = priceItems(d);
-    if (items.length) root.appendChild(pricesRow(items));
-    if (d.glPrices) root.appendChild(gloss('What this pair is for', d.glPrices));
-    if (d.coach) root.appendChild(coachCard(d.coach));
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    var duo = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      duo += '<section class="tp-jrecord tp-jprom"><div class="tp-jrechead"><span>' + SC.esc(it.name || '') + '</span></div>' +
+        '<p class="tp-jscript">&ldquo;' + SC.esc(it.said || '') + '&rdquo;</p>' +
+        '<p class="tp-jpromhap"><em>' + SC.esc(it.labHappened || 'What happened') + '</em>' + SC.esc(it.happened || '') + '</p></section>';
+    }
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<div class="tp-jduo">' + duo + '</div>' +
+      jFoot('', 'Plain words', [{ k: 'What this pair is for', t: d.glPrices }], true) +
+      (d.coach ? jCoach(d.coach) : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
     inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
   }
 
   /* ---------------- S04a — mentor video: one idea, watched once ---------------- */
@@ -936,54 +1078,63 @@
     var d = s.data || {};
     var st = SC.state();
     var steps = d.steps || [];
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Select Next move.'));
-    if (d.glHow) root.appendChild(gloss('How to follow', d.glHow));
+    var nh = nextHint(s);
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard">' +
+      '<div class="tp-jhead tp-stephead"><span class="tp-steplab"></span><span class="tp-dots" aria-hidden="true"></span></div>' +
+      '<p class="tp-jcheck tp-step-t"></p>' +
+      '<div class="tp-board"></div>' +
+      jFoot('', 'How to follow', [{ k: 'How to follow', t: d.glHow }], true) +
+      '</section>' +
+      '<div class="tp-jcoachwrap"></div>' +
+      '<div class="tp-jnextrow"></div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
 
     var prev = st.resp ? st.resp(s.id) : undefined;
     var idx = (prev && typeof prev.st === 'number') ? prev.st : 0;
     if (idx < 0 || idx >= steps.length) idx = 0;
 
-    var stepHead = SC.div('tp-stephead');
-    var stepCard = SC.div('tp-card');
-    var coachWrap = SC.div(null);
-    var btnRow = SC.div('tp-row');
-    root.appendChild(stepHead);
-    root.appendChild(stepCard);
-    root.appendChild(coachWrap);
-    root.appendChild(btnRow);
+    var labEl = root.querySelector('.tp-steplab');
+    var dotsEl = root.querySelector('.tp-dots');
+    var tEl = root.querySelector('.tp-step-t');
+    var boardEl = root.querySelector('.tp-board');
+    var coachWrap = root.querySelector('.tp-jcoachwrap');
+    var row = root.querySelector('.tp-jnextrow');
 
     function render() {
-      var sp = steps[idx];
+      var sp = steps[idx] || { t: '', board: [] };
       var dots = '';
       for (var i = 0; i < steps.length; i++) dots += '<span class="tp-dot' + (i <= idx ? ' on' : '') + '"></span>';
-      stepHead.innerHTML = 'Mentor move ' + (idx + 1) + ' of ' + steps.length +
-        '<span class="tp-dots" aria-hidden="true">' + dots + '</span>';
+      labEl.textContent = 'Mentor move ' + (idx + 1) + ' of ' + steps.length;
+      dotsEl.innerHTML = dots;
+      tEl.textContent = sp.t || '';
       var bh = '';
-      for (var j = 0; j < (sp.board || []).length; j++) {
-        bh += '<span class="ln">' + SC.esc(sp.board[j]) + '</span>';
-      }
-      stepCard.innerHTML = '<div class="tp-step-t">' + SC.esc(sp.t) + '</div>' +
-        '<div class="tp-board">' + bh + '</div>';
-      coachWrap.innerHTML = '';
-      coachWrap.appendChild(coachCard(sp.coach));
-      btnRow.innerHTML = '';
+      for (var j = 0; j < (sp.board || []).length; j++) bh += '<span class="ln">' + SC.esc(sp.board[j]) + '</span>';
+      boardEl.innerHTML = bh;
+      coachWrap.innerHTML = sp.coach ? jCoach(sp.coach) : '';
+      wireCoachImg(coachWrap);
+      row.innerHTML = '';
       if (idx < steps.length - 1) {
-        btnRow.appendChild(btn('Next move', 'gold', function () {
+        row.appendChild(jBtn('Next move', '', function () {
           idx++;
           if (st.resp) st.resp(s.id, { st: idx });
           st.save();
           render();
         }));
       } else {
-        btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
+        row.appendChild(jBtn('Continue', '', function () { SC.goToScreen(s.n + 1); }));
+        if (nh) row.appendChild(SC.div('tp-jnexthint', SC.esc(nh)));
       }
-      /* forward-only: the think-aloud is linear and the video can be replayed on the
-         screen before, so a Back button would be a second decision with nothing to teach. */
+      fitPlateNow(root);
     }
     render();
-    inner.appendChild(root);
+    watchPlateRoot(root);
   }
 
   /* ---------------- pass 14: the judgement restyle (owner-approved studies) ----------------
@@ -1057,6 +1208,73 @@
         if (this.parentNode) this.parentNode.removeChild(this);
       });
     }
+  }
+
+  /* ---- pass 15: shared pieces of the editorial template (the 41 rolled-out screens) ---- */
+
+  /* postcard rail: the artefact exhibit when the screen carries one, else the plate photo */
+  function jRail(d) {
+    var rail = '';
+    if (d.artefact) {
+      var a = d.artefact;
+      rail = '<figure class="tp-jpostcard tp-jpostart">' +
+        '<img src="' + SC.esc(a.img || '') + '" alt="' + SC.esc(a.what || '') + '">' +
+        (a.what ? '<figcaption class="tp-jpostcap">' + SC.esc(a.what) + '</figcaption>' : '') +
+        '</figure><div class="tp-jexhibit"><div class="tp-jexhhead">What the record says</div><ul class="tp-jexhlist">';
+      for (var i = 0; i < (a.record || []).length; i++) rail += '<li>' + SC.esc(a.record[i]) + '</li>';
+      rail += '</ul></div>';
+    } else if (d.plateImg) {
+      rail = '<figure class="tp-jpostcard">' +
+        '<img src="' + SC.esc(d.plateImg) + '" alt="' + SC.esc(d.plateCap || '') + '">' +
+        (d.plateCap ? '<figcaption class="tp-jpostcap">' + SC.esc(d.plateCap) + '</figcaption>' : '') +
+        '</figure>';
+    }
+    return rail ? '<aside class="tp-jrail">' + rail + '</aside>' : '';
+  }
+
+  /* the plain-words popover: items = [{k: label, t: text}, ...] */
+  function jNote(title, items) {
+    var h = '<div class="tp-jnote"><b>' + SC.esc(title || 'Plain words') + '</b>';
+    for (var i = 0; i < items.length; i++) {
+      if (items[i] && items[i].t) {
+        h += '<p>' + (items[i].k ? '<em>' + SC.esc(items[i].k) + '</em>' : '') + SC.esc(items[i].t) + '</p>';
+      }
+    }
+    return h + '</div>';
+  }
+
+  /* the foot of the editorial card: the italic rule line + the explanation button when
+     there is at least one note. bare = no top divider (card already ends in a row). */
+  function jFoot(rule, title, items, bare) {
+    var notes = [];
+    for (var i = 0; i < (items || []).length; i++) if (items[i] && items[i].t) notes.push(items[i]);
+    if (!rule && !notes.length) return '';
+    return '<div class="tp-jfoot' + (bare ? ' bare' : '') + (rule ? '' : ' solo') + '">' +
+      (rule ? '<span class="tp-jrule">' + SC.esc(rule) + '</span>' : '') +
+      (notes.length ? jGbtn() + jNote(title, notes) : '') +
+      '</div>';
+  }
+
+  /* the word + caption choice cells, editorial style: navy cell when selected */
+  function jOps(choices) {
+    var h = '<div class="tp-jops">';
+    for (var i = 0; i < (choices || []).length; i++) {
+      var c = choices[i];
+      h += '<div class="tp-jcell" data-i="' + i + '"><button type="button" class="tp-cellbtn" aria-pressed="false">' +
+        '<span class="tp-jchword">' + SC.esc(c.v) + '</span></button>' +
+        (c.cap ? '<span class="tp-jchcap">' + SC.esc(c.cap) + '</span>' : '') + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  /* the editorial pill button; variant: '' navy, 'sec' quiet, 'alt' outlined */
+  function jBtn(label, variant, fn) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = variant === 'alt' ? 'tp-jalt' : ('tp-jcontinue' + (variant === 'sec' ? ' sec' : ''));
+    b.textContent = label;
+    if (fn) b.addEventListener('click', fn);
+    return b;
   }
 
   /* ---------------- S10 — the mentor's model judgement (rev-3 restyle) ---------------- */
@@ -1238,104 +1456,115 @@
   function buildPick(inner, s, scored) {
     var d = s.data || {};
     var st = SC.state();
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Pick one.'));
-    /* two columns whenever case material sits beside the decision: stacked at root the
-       prices + script + choices push Check under the control deck (measured 2026-11-24). */
+    var nh = nextHint(s);
+    var notes = [];
+    if (d.glChoices) notes.push({ k: 'The choices in plain words', t: d.glChoices });
+    if (d.glOutcome) notes.push({ k: 'In plain words', t: d.glOutcome });
+    var recs = '';
+    if (d.script) recs += jRecord(d.pupil, d.script, null, 'tp-jrecj');
     var items = priceItems(d);
-    var hasCase = !!(d.script || items.length || d.passage || d.bench);
-    var cols = hasCase ? SC.div('tp-cols tight') : null;
-    var left = hasCase ? SC.div('tp-col narrow') : root;
-    var right = hasCase ? SC.div('tp-col') : root;
-    if (cols) { cols.appendChild(left); cols.appendChild(right); root.appendChild(cols); }
-    if (d.script) left.appendChild(scriptCard(d));
-    if (items.length) left.appendChild(pricesRow(items));
-    if (d.passage) left.appendChild(SC.div('tp-saved', SC.esc(d.passage)));
-    if (d.bench) left.appendChild(SC.div('tp-saved', SC.esc(d.bench)));
-    if (scored) right.appendChild(SC.div('tp-lab', 'Check ' + (d.check || 1) + ' of 3 &mdash; scored'));
-    if (d.stem) right.appendChild(SC.div('tp-stem', SC.esc(d.stem)));
-    /* the choice glosses sit under the case material, not under the choices: the deciding
-       column is the binding one (S05 submitted was 36 px over, measured 2026-11-24). */
-    if (d.glChoices) left.appendChild(gloss('The choices in plain words', d.glChoices));
-    if (d.glOutcome) left.appendChild(gloss('In plain words', d.glOutcome));
+    for (var pi = 0; pi < items.length; pi++) {
+      var it = items[pi];
+      recs += '<section class="tp-jrecord tp-jrecj"><div class="tp-jrechead"><span>' + SC.esc(it.name || '') + '</span></div>' +
+        '<p class="tp-jscript">&ldquo;' + SC.esc(it.said || '') + '&rdquo;</p>' +
+        (it.happened ? '<p class="tp-jpromhap"><em>' + SC.esc(it.labHappened || 'What happened') + '</em>' + SC.esc(it.happened) + '</p>' : '') + '</section>';
+    }
+    if (d.passage) recs += jRecord('The passage', d.passage, null, 'tp-jrecj');
+    if (d.bench) recs += jRecord('The bench', d.bench, null, 'tp-jrecj');
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      recs +
+      '<section class="tp-jcard">' +
+      '<div class="tp-jhead">' + (scored ? 'Check ' + (d.check || 1) + ' of 3 &mdash; scored' : 'Your choice') + '</div>' +
+      '<p class="tp-jcheck">' + SC.esc(d.stem || d.q || '') + '</p>' +
+      jOps(d.choices) +
+      '<div class="tp-jfb" hidden><p class="tp-jfbtxt"></p></div>' +
+      jFoot('', 'Plain words', notes, true) +
+      '</section>' +
+      '<div class="tp-jcoachwrap"></div>' +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue" disabled>' + (scored ? 'Submit my answer' : 'Check my choice') + '</button>' +
+      (nh ? '<span class="tp-jnexthint" hidden>' + SC.esc(nh) + '</span>' : '') +
+      '</div></main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
 
     var prev = st.resp ? st.resp(s.id) : undefined;
     var pick = (prev && typeof prev.pick === 'number') ? prev.pick : null;
     var submitted = !!(prev && prev.sub);
     var ok = !!(prev && prev.ok);
-    var wrap = SC.div('tp-cellbtns');
-    var msg = SC.div('tp-msg');
-    var fbWrap = SC.div(null);
-    var btnRow = SC.div('tp-row');
-    right.appendChild(wrap); right.appendChild(msg); right.appendChild(fbWrap); right.appendChild(btnRow);
-    var coach = d.coach ? coachCard(d.coach) : null;
-    var chkBtn = null;
+
+    var cells = root.querySelectorAll('.tp-jcell');
+    var fb = root.querySelector('.tp-jfb');
+    var fbTxt = root.querySelector('.tp-jfbtxt');
+    var coachWrap = root.querySelector('.tp-jcoachwrap');
+    var btn = root.querySelector('.tp-jcontinue');
+    var hintEl = root.querySelector('.tp-jnexthint');
 
     function persist() {
       if (st.resp) st.resp(s.id, { pick: pick, sub: submitted ? 1 : 0, ok: ok ? 1 : 0 });
       st.save();
     }
-    function renderCells() {
-      wrap.innerHTML = '';
-      for (var i = 0; i < d.choices.length; i++) {
-        (function (i) {
-          var c = d.choices[i];
-          var cell = SC.div('tp-cell');
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'tp-cellbtn' + (pick === i ? ' sel' : '');
-          b.setAttribute('aria-pressed', pick === i ? 'true' : 'false');
-          b.textContent = c.v + (pick === i ? ' \u2713' : '');
-          b.addEventListener('click', function () {
-            if (submitted) return;
-            pick = (pick === i) ? null : i;
-            msg.textContent = '';
-            renderCells();
-            if (chkBtn) chkBtn.disabled = (pick === null);
-          });
-          cell.appendChild(b);
-          if (c.cap) cell.appendChild(SC.div('tp-cellcap', SC.esc(c.cap)));
-          wrap.appendChild(cell);
-        })(i);
+
+    function paint() {
+      for (var k = 0; k < cells.length; k++) {
+        var cell = cells[k];
+        var cb = cell.querySelector('.tp-cellbtn');
+        var on = (pick === k);
+        cell.className = 'tp-jcell' + (on ? ' sel' : '') + (submitted ? ' dis' : '');
+        cb.className = 'tp-cellbtn' + (on ? ' sel' : '');
+        cb.setAttribute('aria-pressed', on ? 'true' : 'false');
+        cb.disabled = submitted;
       }
+      fb.hidden = !submitted;
+      if (submitted) {
+        fb.className = 'tp-jfb ' + (ok ? 'ok' : 'no');
+        fbTxt.textContent = ok ? (d.fbOk || '') : (d.fbNo || '');
+      }
+      /* the coach speaks only on the miss: asking state stays one decision. */
+      coachWrap.innerHTML = (submitted && !ok && d.coach) ? jCoach(d.coach) : '';
+      wireCoachImg(coachWrap);
+      btn.className = 'tp-jcontinue' + ((submitted && !ok) ? ' sec' : '');
+      btn.textContent = !submitted ? (scored ? 'Submit my answer' : 'Check my choice') : (ok ? 'Continue' : 'Retry');
+      btn.disabled = (!submitted && pick === null);
+      if (hintEl) hintEl.hidden = !(submitted && ok);
+      fitPlateNow(root);
     }
-    function render() {
-      renderCells();
-      fbWrap.innerHTML = '';
-      btnRow.innerHTML = '';
-      if (coach && coach.parentNode) coach.parentNode.removeChild(coach);
-      if (coach && submitted && !ok) right.appendChild(coach);
-      if (!submitted) {
-        var chk = btn(scored ? 'Submit my answer' : 'Check my choice', '', function () {
-          if (pick === null) { msg.textContent = 'Select one choice first.'; return; }
-          msg.textContent = '';
-          submitted = true;
-          ok = !!d.choices[pick].ok;
-          if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
-          /* The scored checks write the LMS score from the same tap that grades the
-             screen, so cmi.core.score.raw and the mark the learner sees cannot drift. */
-          if (scored && d.checkId !== undefined && st.submitCheck) {
-            st.submitCheck(String(d.checkId), d.choices[pick].v, d.answer);
-          }
-          persist();
-          render();
+
+    for (var ci = 0; ci < cells.length; ci++) {
+      (function (c, i) {
+        c.querySelector('.tp-cellbtn').addEventListener('click', function () {
+          if (submitted) return;
+          pick = (pick === i) ? null : i;
+          paint();
         });
-        chk.disabled = (pick === null);
-        chkBtn = chk;
-        btnRow.appendChild(chk);
-      } else if (ok) {
-        fbWrap.appendChild(SC.div('tp-fb ok', SC.esc(d.fbOk)));
-        btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-      } else {
-        fbWrap.appendChild(SC.div('tp-fb no', SC.esc(d.fbNo)));
-        btnRow.appendChild(btn('Retry', 'sec', function () {
-          pick = null; submitted = false; persist(); render();
-        }));
-      }
+      })(cells[ci], ci);
     }
-    render();
-    inner.appendChild(root);
+
+    btn.addEventListener('click', function () {
+      if (submitted) {
+        if (ok) { SC.goToScreen(s.n + 1); return; }
+        /* retry: the missed choice is cleared; the record stays in view */
+        pick = null; submitted = false; ok = false;
+        persist(); paint(); return;
+      }
+      if (pick === null) return;
+      submitted = true;
+      ok = !!d.choices[pick].ok;
+      if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
+      /* The scored checks write the LMS score from the same tap that grades the
+         screen, so cmi.core.score.raw and the mark the learner sees cannot drift. */
+      if (scored && d.checkId !== undefined && st.submitCheck) {
+        st.submitCheck(String(d.checkId), d.choices[pick].v, d.answer);
+      }
+      persist();
+      paint();
+    });
+
+    paint();
+    watchPlateRoot(root);
   }
 
   /* ---------------- branch (S20b): one inbox moment, two replies, her answer changes ----------------
@@ -1346,107 +1575,111 @@
   function buildBranch(inner, s) {
     var d = s.data || {};
     var st = SC.state();
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read the inbox. Pick one reply, then send it.'));
-    var cols = SC.div('tp-cols tight');
-    var left = SC.div('tp-col narrow');
-    var right = SC.div('tp-col');
-    cols.appendChild(left); cols.appendChild(right); root.appendChild(cols);
+    var nh = nextHint(s);
     var ib = d.inbox || {};
-    left.appendChild(SC.div('tp-card tp-inbox',
-      '<div class="tp-lab">Her email to you</div>' +
-      '<div class="tp-inbox-top"><span class="tp-inbox-from">' + SC.esc(ib.from || '') + '</span>' +
-      '<span class="tp-inbox-when">' + SC.esc(ib.when || '') + '</span></div>' +
-      '<div class="tp-inbox-subj">' + SC.esc(ib.subject || '') + '</div>' +
-      '<div class="tp-inbox-body">' + SC.esc(ib.body || '') + '</div>'));
-    var replyBox = SC.div('tp-reply');
-    left.appendChild(replyBox);
-    if (d.glBranch) left.appendChild(gloss('The branch in plain words', d.glBranch));
-    if (d.stem) right.appendChild(SC.div('tp-stem', SC.esc(d.stem)));
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jrecord tp-jrecj tp-inbox">' +
+      '<div class="tp-jrechead"><span>Her email to you &middot; from ' + SC.esc(ib.from || '') + '</span><span>' + SC.esc(ib.when || '') + '</span></div>' +
+      '<p class="tp-jinbox-subj">' + SC.esc(ib.subject || '') + '</p>' +
+      '<p class="tp-jscript">' + SC.esc(ib.body || '') + '</p></section>' +
+      '<section class="tp-jcard">' +
+      '<div class="tp-jhead">Your reply</div>' +
+      '<p class="tp-jcheck">' + SC.esc(d.stem || '') + '</p>' +
+      jOps(d.choices) +
+      '<div class="tp-jfb" hidden><p class="tp-jfbtxt"></p></div>' +
+      jFoot('', 'Plain words', [{ k: 'The branch in plain words', t: d.glBranch }], true) +
+      '</section>' +
+      '<div class="tp-reply"></div>' +
+      '<div class="tp-jcoachwrap"></div>' +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue" disabled>Send my reply</button>' +
+      (nh ? '<span class="tp-jnexthint" hidden>' + SC.esc(nh) + '</span>' : '') +
+      '</div></main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
 
     var prev = st.resp ? st.resp(s.id) : undefined;
     var pick = (prev && typeof prev.pick === 'number') ? prev.pick : null;
     var submitted = !!(prev && prev.sub);
     var ok = !!(prev && prev.ok);
-    var wrap = SC.div('tp-cellbtns tp-branchcells');
-    var msg = SC.div('tp-msg');
-    var fbWrap = SC.div(null);
-    var btnRow = SC.div('tp-row');
-    right.appendChild(wrap); right.appendChild(msg); right.appendChild(fbWrap); right.appendChild(btnRow);
-    var coach = d.coach ? coachCard(d.coach) : null;
-    var chkBtn = null;
+
+    var cells = root.querySelectorAll('.tp-jcell');
+    var fb = root.querySelector('.tp-jfb');
+    var fbTxt = root.querySelector('.tp-jfbtxt');
+    var replyBox = root.querySelector('.tp-reply');
+    var coachWrap = root.querySelector('.tp-jcoachwrap');
+    var btn = root.querySelector('.tp-jcontinue');
+    var hintEl = root.querySelector('.tp-jnexthint');
 
     function persist() {
       if (st.resp) st.resp(s.id, { pick: pick, sub: submitted ? 1 : 0, ok: ok ? 1 : 0 });
       st.save();
     }
+
     function paintReply() {
       replyBox.innerHTML = '';
       if (!submitted || pick === null) return;
       var c = d.choices[pick];
-      replyBox.appendChild(SC.div('tp-reply-who', 'Her reply &middot; ' + SC.esc(c.replyWho || '')));
-      replyBox.appendChild(SC.div('tp-bubble', SC.esc(c.reply || '')));
-      replyBox.appendChild(SC.div('tp-rxtag ' + (ok ? 'ok' : 'bad'), SC.esc(c.rxTag || '')));
+      replyBox.innerHTML =
+        '<div class="tp-reply-who">Her reply &middot; ' + SC.esc(c.replyWho || '') + '</div>' +
+        '<div class="tp-bubble">' + SC.esc(c.reply || '') + '</div>' +
+        '<div class="tp-rxtag ' + (ok ? 'ok' : 'bad') + '">' + SC.esc(c.rxTag || '') + '</div>';
     }
-    function renderCells() {
-      wrap.innerHTML = '';
-      for (var i = 0; i < d.choices.length; i++) {
-        (function (i) {
-          var c = d.choices[i];
-          var cell = SC.div('tp-cell');
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'tp-cellbtn tp-branchbtn' + (pick === i ? ' sel' : '');
-          b.setAttribute('aria-pressed', pick === i ? 'true' : 'false');
-          b.textContent = c.v + (pick === i ? ' \u2713' : '');
-          b.addEventListener('click', function () {
-            if (submitted) return;
-            pick = (pick === i) ? null : i;
-            msg.textContent = '';
-            renderCells();
-            if (chkBtn) chkBtn.disabled = (pick === null);
-          });
-          cell.appendChild(b);
-          if (c.cap) cell.appendChild(SC.div('tp-cellcap', SC.esc(c.cap)));
-          wrap.appendChild(cell);
-        })(i);
+
+    function paint() {
+      for (var k = 0; k < cells.length; k++) {
+        var cell = cells[k];
+        var cb = cell.querySelector('.tp-cellbtn');
+        var on = (pick === k);
+        cell.className = 'tp-jcell' + (on ? ' sel' : '') + (submitted ? ' dis' : '');
+        cb.className = 'tp-cellbtn' + (on ? ' sel' : '');
+        cb.setAttribute('aria-pressed', on ? 'true' : 'false');
+        cb.disabled = submitted;
       }
-    }
-    function render() {
-      renderCells();
       paintReply();
-      fbWrap.innerHTML = '';
-      btnRow.innerHTML = '';
-      if (coach && coach.parentNode) coach.parentNode.removeChild(coach);
-      /* on a wrong send the coach joins the reading column under her reply, never the
-         deciding column (measured: the deciding column is the binding height). */
-      if (coach && submitted && !ok) left.appendChild(coach);
-      if (!submitted) {
-        var chk = btn('Send my reply', '', function () {
-          if (pick === null) { msg.textContent = 'Select one reply first.'; return; }
-          msg.textContent = '';
-          submitted = true;
-          ok = !!d.choices[pick].ok;
-          if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
-          persist();
-          render();
-        });
-        chk.disabled = (pick === null);
-        chkBtn = chk;
-        btnRow.appendChild(chk);
-      } else if (ok) {
-        fbWrap.appendChild(SC.div('tp-fb ok', SC.esc(d.fbOk)));
-        btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-      } else {
-        fbWrap.appendChild(SC.div('tp-fb no', SC.esc(d.fbNo)));
-        btnRow.appendChild(btn('Try again', 'sec', function () {
-          pick = null; submitted = false; persist(); render();
-        }));
+      fb.hidden = !submitted;
+      if (submitted) {
+        fb.className = 'tp-jfb ' + (ok ? 'ok' : 'no');
+        fbTxt.textContent = ok ? (d.fbOk || '') : (d.fbNo || '');
       }
+      coachWrap.innerHTML = (submitted && !ok && d.coach) ? jCoach(d.coach) : '';
+      wireCoachImg(coachWrap);
+      btn.className = 'tp-jcontinue' + ((submitted && !ok) ? ' sec' : '');
+      btn.textContent = !submitted ? 'Send my reply' : (ok ? 'Continue' : 'Try again');
+      btn.disabled = (!submitted && pick === null);
+      if (hintEl) hintEl.hidden = !(submitted && ok);
+      fitPlateNow(root);
     }
-    render();
-    inner.appendChild(root);
+
+    for (var ci = 0; ci < cells.length; ci++) {
+      (function (c, i) {
+        c.querySelector('.tp-cellbtn').addEventListener('click', function () {
+          if (submitted) return;
+          pick = (pick === i) ? null : i;
+          paint();
+        });
+      })(cells[ci], ci);
+    }
+
+    btn.addEventListener('click', function () {
+      if (submitted) {
+        if (ok) { SC.goToScreen(s.n + 1); return; }
+        pick = null; submitted = false; ok = false;
+        persist(); paint(); return;
+      }
+      if (pick === null) return;
+      submitted = true;
+      ok = !!d.choices[pick].ok;
+      if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
+      persist();
+      paint();
+    });
+
+    paint();
+    watchPlateRoot(root);
   }
 
   /* ---------------- clock (S04c): the Promise Clock — one week, four switches, her trust ----------------
@@ -1457,9 +1690,7 @@
   function buildClock(inner, s) {
     var d = s.data || {};
     var st = SC.state();
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Tap a day, then flip the switches. Watch her trust.'));
+    var nh = nextHint(s);
     var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
     var SW = [
       { k: 'c', n: 1, v: 'Promise clearly' },
@@ -1519,13 +1750,39 @@
                 c: prev ? (prev.c ? 1 : 0) : 1,
                 w: prev && prev.w ? 1 : 0, t: prev && prev.t ? 1 : 0, r: prev && prev.r ? 1 : 0 };
 
-    var ck = SC.div('tp-ck');
-    ck.innerHTML =
-      '<div class="tp-ck-promise"><div class="tp-ck-ptop"><span class="tp-ck-plab">The promise</span>' +
-      '<span class="tp-ck-from">' + SC.esc(d.fromWho || '') + '</span></div>' +
-      '<div class="tp-ck-ptext">&ldquo;' + SC.esc(d.promise || '') + '&rdquo;</div></div>';
-    var days = SC.div('tp-ck-days');
-    days.innerHTML = '<span class="tp-ck-dlab">The week</span>';
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jrecord tp-jrecj"><div class="tp-jrechead"><span>The promise &middot; ' + SC.esc(d.fromWho || '') + '</span></div>' +
+      '<p class="tp-jscript">&ldquo;' + SC.esc(d.promise || '') + '&rdquo;</p></section>' +
+      '<section class="tp-jcard tp-jclock">' +
+      '<div class="tp-jhead">One week &middot; the four moves &middot; her trust</div>' +
+      '<div class="tp-ck-days"><span class="tp-ck-dlab">The week</span></div>' +
+      '<div class="tp-ck-body">' +
+      '<div class="tp-ck-left">' +
+      '<div class="tp-ck-meter"><div class="tp-ck-mrow"><span class="tp-ck-mlab">Her trust</span>' +
+      '<span class="tp-clock-trustnum">55</span><span class="tp-ck-of">of 100</span>' +
+      '<span class="tp-clock-status st-warn">Waiting</span></div>' +
+      '<div class="tp-ck-bar"><div class="tp-ck-barfill"></div></div></div>' +
+      '<div class="tp-ck-bubblecard"><div class="tp-ck-bwho">Mrs. Bob &middot; her latest message</div>' +
+      '<div class="tp-bubble"></div><div class="tp-ck-note"></div></div>' +
+      '</div>' +
+      '<div class="tp-ck-right"><div class="tp-ck-rlab">The four moves &middot; on or off</div></div>' +
+      '</div>' +
+      jFoot('', 'Plain words', [{ k: 'How to use the clock', t: d.glClock }], true) +
+      '</section>' +
+      (d.coach ? jCoach(d.coach) : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+
+    var days = root.querySelector('.tp-ck-days');
     var dayBtns = [];
     for (var di = 0; di < DAYS.length; di++) {
       (function (i) {
@@ -1539,22 +1796,7 @@
         dayBtns.push(b);
       })(di);
     }
-    ck.appendChild(days);
-
-    var body = SC.div('tp-ck-body');
-    var left = SC.div('tp-ck-left');
-    var meter = SC.div('tp-ck-meter',
-      '<div class="tp-ck-mrow"><span class="tp-ck-mlab">Her trust</span>' +
-      '<span class="tp-clock-trustnum">55</span><span class="tp-ck-of">of 100</span>' +
-      '<span class="tp-clock-status st-warn">Waiting</span></div>' +
-      '<div class="tp-ck-bar"><div class="tp-ck-barfill"></div></div>');
-    left.appendChild(meter);
-    var bcard = SC.div('tp-ck-bubblecard',
-      '<div class="tp-ck-bwho">Mrs. Bob &middot; her latest message</div>' +
-      '<div class="tp-bubble"></div><div class="tp-ck-note"></div>');
-    left.appendChild(bcard);
-    var right = SC.div('tp-ck-right');
-    right.appendChild(SC.div('tp-ck-rlab', 'The four moves &middot; on or off'));
+    var right = root.querySelector('.tp-ck-right');
     var swBtns = {};
     for (var si = 0; si < SW.length; si++) {
       (function (sw) {
@@ -1574,19 +1816,8 @@
         swBtns[sw.k] = b;
       })(SW[si]);
     }
-    body.appendChild(left);
-    body.appendChild(right);
-    ck.appendChild(body);
-    root.appendChild(ck);
-
-    var foot = SC.div('tp-ck-foot');
-    if (d.glClock) foot.appendChild(gloss('How to use the clock', d.glClock));
-    if (d.coach) foot.appendChild(coachCard(d.coach));
-    if (foot.firstChild) root.appendChild(foot);
-
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    var meter = root.querySelector('.tp-ck-meter');
+    var bcard = root.querySelector('.tp-ck-bubblecard');
 
     var tn = meter.querySelector('.tp-clock-trustnum');
     var stEl = meter.querySelector('.tp-clock-status');
@@ -1625,34 +1856,48 @@
       sync();
     }
     sync();
-    inner.appendChild(root);
+    watchPlateRoot(root);
   }
 
   /* ---------------- write: one saved sentence, model beside it ---------------- */
   function buildWrite(inner, s) {
     var d = s.data || {};
     var st = SC.state();
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Write one sentence, then save.'));
-    if (d.stem) root.appendChild(SC.div('tp-stem', SC.esc(d.stem)));
-    if (d.glWrite) root.appendChild(gloss('In plain words', d.glWrite));
+    var nh = nextHint(s);
+    var notes = [];
+    if (d.glWrite) notes.push({ k: 'In plain words', t: d.glWrite });
+    if (d.model && d.glModel) notes.push({ k: 'How to compare', t: d.glModel });
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard">' +
+      '<div class="tp-jhead">Your sentence</div>' +
+      (d.stem ? '<p class="tp-jcheck">' + SC.esc(d.stem) + '</p>' : '') +
+      '<textarea class="tp-write" aria-label="' + SC.esc(s.title || 'Your answer') + '"></textarea>' +
+      jFoot('', 'Plain words', notes, true) +
+      '</section>' +
+      '<div class="tp-jout"></div>' +
+      '<div class="tp-jnextrow"></div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+
     var prev = st.resp ? st.resp(s.id) : undefined;
     var txt = (prev && prev.text) ? prev.text : '';
     var saved = !!txt;
-    var ta = document.createElement('textarea');
-    ta.className = 'tp-write';
+    var ta = root.querySelector('.tp-write');
+    var out = root.querySelector('.tp-jout');
+    var row = root.querySelector('.tp-jnextrow');
     ta.value = txt;
-    ta.setAttribute('aria-label', s.title || 'Your answer');
-    var out = SC.div(null);
-    var btnRow = SC.div('tp-row');
-    root.appendChild(ta); root.appendChild(out); root.appendChild(btnRow);
+
     function render() {
       out.innerHTML = '';
-      btnRow.innerHTML = '';
+      row.innerHTML = '';
       if (!saved) {
         ta.style.display = '';
-        btnRow.appendChild(btn('Save my sentence', 'gold', function () {
+        row.appendChild(jBtn('Save my sentence', '', function () {
           txt = ta.value.replace(/^\s+|\s+$/g, '');
           if (!txt) { return; }
           saved = true;
@@ -1662,20 +1907,21 @@
         }));
       } else {
         ta.style.display = 'none';
-        out.appendChild(SC.div('tp-saved', 'You wrote: ' + SC.esc(txt)));
-        if (d.model) {
-          out.appendChild(SC.div('tp-card', '<div class="tp-lab">Beside yours, mine</div>' +
-            '<div class="tp-big" style="font-size:18px">' + SC.esc(d.model) + '</div>'));
-          if (d.glModel) out.appendChild(gloss('How to compare', d.glModel));
-        }
-        btnRow.appendChild(btn('Edit my sentence', 'sec', function () {
+        out.innerHTML =
+          '<section class="tp-jrecord tp-jrecj tp-saved"><div class="tp-jrechead"><span>You wrote</span></div>' +
+          '<p class="tp-jscript">' + SC.esc(txt) + '</p></section>' +
+          (d.model ? '<section class="tp-jrecord tp-jrecj"><div class="tp-jrechead"><span>Beside yours, mine</span><span>Mrs. Adaeze Nwosu</span></div>' +
+            '<p class="tp-jscript">' + SC.esc(d.model) + '</p></section>' : '');
+        row.appendChild(jBtn('Edit my sentence', 'alt', function () {
           saved = false; render();
         }));
-        btnRow.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
+        row.appendChild(jBtn('Continue', '', function () { SC.goToScreen(s.n + 1); }));
+        if (nh) row.appendChild(SC.div('tp-jnexthint', SC.esc(nh)));
       }
+      fitPlateNow(root);
     }
     render();
-    inner.appendChild(root);
+    watchPlateRoot(root);
   }
 
   /* ---------------- S38 keepsake: "My promise page" — one printable sheet ----------------
@@ -1779,72 +2025,57 @@
   function buildRecap(inner, s) {
     var d = s.data || {};
     var st = SC.state();
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read, then select Continue.'));
-    /* A table stacked above its cards overflowed the stage by 147 px, and side-by-side
-       cards alone still left 58 px over (S28, measured 2026-11-24): when a table exists
-       the table takes the narrow left column and the cards + glosses the right one, so
-       the screen height is the taller of the two, not their sum. */
-    var cols = null, left = root, right = root;
+    var nh = nextHint(s);
+    var body = '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '');
     if (d.table) {
-      cols = SC.div('tp-cols tight');
-      left = SC.div('tp-col narrow');
-      right = SC.div('tp-col');
-      cols.appendChild(left); cols.appendChild(right);
-      root.appendChild(cols);
-    }
-    if (d.table) {
-      var t = document.createElement('table');
-      t.className = 'tp-table';
-      var hh = document.createElement('tr');
-      for (var h = 0; h < d.table.header.length; h++) {
-        var th = document.createElement('th'); th.textContent = d.table.header[h]; hh.appendChild(th);
-      }
-      t.appendChild(hh);
+      var tt = '<section class="tp-jcard"><div class="tp-jhead">The week in one table</div><table class="tp-table"><thead><tr>';
+      for (var h = 0; h < d.table.header.length; h++) tt += '<th>' + SC.esc(d.table.header[h]) + '</th>';
+      tt += '</tr></thead><tbody>';
       for (var r = 0; r < d.table.rows.length; r++) {
-        var tr = document.createElement('tr');
-        for (var c2 = 0; c2 < d.table.rows[r].length; c2++) {
-          var td = document.createElement('td'); td.textContent = d.table.rows[r][c2]; tr.appendChild(td);
-        }
-        t.appendChild(tr);
+        tt += '<tr>';
+        for (var c2 = 0; c2 < d.table.rows[r].length; c2++) tt += '<td>' + SC.esc(d.table.rows[r][c2]) + '</td>';
+        tt += '</tr>';
       }
-      left.appendChild(t);
+      body += tt + '</tbody></table></section>';
     }
     if (d.gauge) {
       /* one source of truth: the same scored state the LMS receives, never a second
          count kept beside it. */
       var sc = (st.scores ? st.scores() : null) || { first: 0, latest: 0 };
       var allIn = st.allSubmitted ? st.allSubmitted() : false;
-      var g = SC.div('tp-card', '<div class="tp-lab">Your scored checks</div>' +
-        '<div class="tp-big">' + (allIn
+      body += '<section class="tp-jcard"><div class="tp-jhead">Your scored checks</div>' +
+        '<p class="tp-jcheck">' + (allIn
           ? (sc.latest + ' of 3 correct on your latest attempt')
-          : 'Not all three checks are submitted yet') + '</div>' +
-        '<div class="tp-ev">' + (allIn
+          : 'Not all three checks are submitted yet') + '</p>' +
+        '<p class="tp-jsub">' + (allIn
           ? ('First attempt: ' + sc.first + ' of 3. A retry that improves is the whole point of practice.')
-          : 'Answer Check 1, Check 2 and Check 3, then come back. Your score appears here and is sent to your LMS.') + '</div>');
-      left.appendChild(g);
+          : 'Answer Check 1, Check 2 and Check 3, then come back. Your score appears here and is sent to your LMS.') + '</p></section>';
     }
-    var cardsN = (d.cards || []).length;
-    var cardCols = (!cols && cardsN > 1) ? SC.div('tp-cols tight') : null;
-    if (cardCols) root.appendChild(cardCols);
-    for (var i = 0; i < cardsN; i++) {
-      var cd = d.cards[i];
-      var card = SC.div('tp-card', '<div class="tp-lab">' + SC.esc(cd.lab) + '</div>' +
-        '<div class="tp-big" style="font-size:20px">' + SC.esc(cd.big) + '</div>' +
-        (cd.sub ? '<div class="tp-ev">' + SC.esc(cd.sub) + '</div>' : ''));
-      if (cardCols) { cardCols.appendChild(SC.div('tp-col')).appendChild(card); }
-      else { right.appendChild(card); }
+    function recapCard(cd) {
+      return '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(cd.lab) + '</div>' +
+        '<p class="tp-jcheck">' + SC.esc(cd.big) + '</p>' +
+        (cd.sub ? '<p class="tp-jsub">' + SC.esc(cd.sub) + '</p>' : '') + '</section>';
     }
-    for (var k = 0; k < (d.glosses || []).length; k++) {
-      /* glosses join the reading column when there is one: the card column was the
-         binding height on S28 (29 px over, measured 2026-11-24). */
-      (cols ? left : right).appendChild(gloss(d.glosses[k].k, d.glosses[k].t));
+    var cards = d.cards || [];
+    if (cards.length === 1) body += recapCard(cards[0]);
+    else if (cards.length > 1) {
+      body += '<div class="tp-jduo">';
+      for (var i = 0; i < cards.length; i++) body += recapCard(cards[i]);
+      body += '</div>';
     }
-    var row = SC.div('tp-row');
+    var gls = [];
+    for (var k = 0; k < (d.glosses || []).length; k++) gls.push({ k: d.glosses[k].k, t: d.glosses[k].t });
+    body += jFoot('', 'Plain words', gls, true) + '</main>' + jRail(d) + '</div>';
+    var root = SC.div('tp-jroot');
+    root.innerHTML = body;
+    inner.appendChild(root);
+    wireJ(root);
+    var row = SC.div('tp-jnextrow');
     if (d.download) {
-      row.appendChild(btn('Open my promise page', 'gold', function () { openPromiseSheet(s); }));
-      row.appendChild(btn('Download my promise page', 'sec', function () {
+      row.appendChild(jBtn('Open my promise page', '', function () { openPromiseSheet(s); }));
+      row.appendChild(jBtn('Download my promise page', 'alt', function () {
         var L = [];
         L.push('LD01-U02 - my promise page');
         L.push('The promise I made: ' + ((st.resp('S33a') || {}).text || ''));
@@ -1868,9 +2099,10 @@
         document.body.removeChild(a);
       }));
     }
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
-    inner.appendChild(root);
+    row.appendChild(jBtn('Continue', '', function () { SC.goToScreen(s.n + 1); }));
+    if (nh) row.appendChild(SC.div('tp-jnexthint', SC.esc(nh)));
+    root.querySelector('.tp-jmain').appendChild(row);
+    watchPlateRoot(root);
   }
 
   /* ---------------- S38b — your resource pack: five designed download buttons ----------------
@@ -1892,10 +2124,20 @@
 
   function buildResources(inner, s) {
     var d = s.data || {};
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Download any file you want to keep. Then select Continue.'));
-    var list = SC.div('tp-reslist');
+    var nh = nextHint(s);
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<div class="tp-reslist"></div>' +
+      jFoot('', 'Plain words', [{ k: 'What these files are', t: d.glPack }], true) +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+    var list = root.querySelector('.tp-reslist');
     (d.cards || []).forEach(function (c) {
       var a = document.createElement('a');
       a.className = 'tp-resbtn';
@@ -1912,12 +2154,8 @@
         '<span class="tp-resdl" aria-hidden="true">' + RES_DL_IC + '<span>Download</span></span>';
       list.appendChild(a);
     });
-    root.appendChild(list);
-    if (d.glPack) root.appendChild(gloss('What these files are', d.glPack));
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
-    inner.appendChild(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
   }
 
   /* ---------------- T01 — title screen: authoring-tool cover, one Begin ---------------- */
@@ -1940,9 +2178,7 @@
     ui.appendChild(logo);
     ui.appendChild(SC.div('tp-cover-badge', SC.esc(d.badgeLine || d.unit)));
     ui.appendChild(SC.div('tp-cover-title', SC.esc(d.name)));
-    if (d.sub) ui.appendChild(SC.div('tp-cover-sub', SC.esc(d.sub)));
-    if (d.promise) ui.appendChild(SC.div('tp-cover-promise', SC.esc(d.promise)));
-    if (d.glPromise) ui.appendChild(SC.div('tp-cover-gloss', SC.esc(d.glPromise)));
+    ui.appendChild(SC.div('tp-cover-job tp-jjob', SC.esc(d.intent || 'Select Begin.')));
     ui.appendChild(SC.div('tp-cover-spacer'));
     var grid = SC.div('tp-phasegrid tp-titlegrid');
     (d.phases || []).forEach(function (p) {
@@ -1954,8 +2190,7 @@
     meta.innerHTML = '<b>' + SC.esc(d.sponsor) + '</b> \u00b7 ' + SC.esc(d.mentor) +
       ' \u00b7 ' + SC.esc(d.producer);
     ui.appendChild(meta);
-    var foot = SC.div('tp-titlefoot');
-    foot.appendChild(intentBar(d.intent || 'Select Begin.'));
+    var foot = SC.div('tp-titlefoot solo');
     foot.appendChild(btn('Begin', 'gold', function () { SC.goToScreen(s.n + 1); }));
     ui.appendChild(foot);
     root.appendChild(ui);
@@ -1965,30 +2200,34 @@
   /* ---------------- O01 — learning outcomes: one outcome, three moves, glossed ---------------- */
   function buildOutcomes(inner, s) {
     var d = s.data || {};
-    var root = SC.div('tp-root tp-compact');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read, then select Continue.'));
+    var nh = nextHint(s);
     var lo = d.lo || {};
-    var loCard = SC.div('tp-card',
-      '<div class="tp-lab">The unit outcome \u00b7 ' + SC.esc(lo.code || '') + '</div>' +
-      '<div class="tp-big">' + SC.esc(lo.text || '') + '</div>');
-    if (lo.plain) loCard.appendChild(gloss('In plain words', lo.plain));
-    root.appendChild(loCard);
-    var grid = SC.div('tp-casegrid');
+    var notes = [];
+    if (lo.plain) notes.push({ k: 'The outcome in plain words', t: lo.plain });
+    var rows = '';
     (d.pcs || []).forEach(function (p, i) {
-      var c = SC.div('tp-card',
-        '<div class="tp-lab">Goal ' + (i + 1) + ' \u00b7 ' + SC.esc(p.code) + '</div>' +
-        '<div class="tp-pchead">' + SC.esc(p.head) + '</div>' +
-        '<div class="tp-pctext">' + SC.esc(p.text) + '</div>');
-      if (p.plain) c.appendChild(gloss('In plain words', p.plain));
-      grid.appendChild(c);
+      if (p.plain) notes.push({ k: 'Goal ' + (i + 1) + ' in plain words', t: p.plain });
+      rows += '<div class="tp-jrow"><span class="tp-jnum">' + (i + 1) + '</span>' +
+        '<span class="tp-jlab">' + SC.esc(p.head || p.code || '') + '</span>' +
+        '<span class="tp-jtxt">' + SC.esc(p.text || '') + '</span></div>';
     });
-    root.appendChild(grid);
-    if (d.ev) root.appendChild(SC.div('tp-note', SC.esc(d.ev)));
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      jRecord('The unit outcome \u00b7 ' + (lo.code || ''), lo.text || '', null, 'tp-jrecj') +
+      '<section class="tp-jcard"><div class="tp-jhead">Three goals &mdash; what you will be able to do</div>' +
+      rows +
+      jFoot(d.ev || '', 'Plain words', notes) +
+      '</section>' +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
     inner.appendChild(root);
+    wireJ(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
   }
 
   /* ---------------- W01 — why this matters: topic, context, why YOU study it ----------------
@@ -1996,27 +2235,32 @@
      before the case, so Mr. Tamuno's problem lands as their own problem. */
   function buildWhy(inner, s) {
     var d = s.data || {};
-    var root = SC.div('tp-root tp-compact');
-    root.appendChild(head(s));
-    root.appendChild(intentBar(d.intent || 'Read why this matters, then select Continue.'));
-    var grid = SC.div('tp-whyrows');
+    var nh = nextHint(s);
+    var notes = [];
+    var rows = '';
     (d.beats || []).forEach(function (b, i) {
-      var c = SC.div('tp-card',
-        '<div class="tp-whynum">0' + (i + 1) + '</div>' +
-        '<div class="tp-whymid">' +
-        '<div class="tp-lab">' + SC.esc(b.k) + '</div>' +
-        '<div class="tp-pchead">' + SC.esc(b.head) + '</div>' +
-        '<div class="tp-pctext">' + SC.esc(b.text) + '</div>' +
-        '</div>');
-      if (b.plain) c.appendChild(gloss('In plain words', b.plain));
-      grid.appendChild(c);
+      if (b.plain) notes.push({ k: (b.k || 'Beat ' + (i + 1)) + ', in plain words', t: b.plain });
+      rows += '<div class="tp-jrow"><span class="tp-jnum">' + (i + 1) + '</span>' +
+        '<span class="tp-jlab">' + SC.esc(b.k || '') + '</span>' +
+        '<span class="tp-jtxt"><span class="tp-jrowhead">' + SC.esc(b.head || '') + '</span>' +
+        SC.esc(b.text || '') + '</span></div>';
     });
-    root.appendChild(grid);
-    if (d.handover) root.appendChild(SC.div('tp-note tp-whynote', SC.esc(d.handover)));
-    var row = SC.div('tp-row');
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard"><div class="tp-jhead">Three beats &mdash; the topic, the context, why you study it</div>' +
+      rows +
+      jFoot(d.handover || '', 'Plain words', notes) +
+      '</section>' +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
     inner.appendChild(root);
+    wireJ(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
   }
 
   /* ---------------- film — the mentor FILLS the whole visible stage (owner 2026-12-15) ----
@@ -2130,56 +2374,56 @@
     var d = s.data || {};
     var items = d.items || [];
     var st = SC.state();
-    var root = SC.div('tp-root tp-compact');
+    var root = SC.div('tp-jroot');
     inner.innerHTML = '';
     inner.appendChild(root);
+    wireJ(root);
 
     if (st.data.qd) {
-      root.appendChild(head(s));
-      root.appendChild(intentBar('You have already submitted this quiz.'));
-      root.appendChild(SC.div('tp-card',
-        '<div class="tp-lab">Your quiz score</div><div class="tp-scorebig">' +
-        (st.data.qc || 0) + ' of ' + items.length + '</div>'));
-      var r0 = SC.div('tp-row');
-      r0.appendChild(btn('Review my result', 'gold', function () { SC.goToScreen(s.n + 1); }));
-      r0.appendChild(btn('Try the quiz again', 'sec', function () {
-        st.retryQuiz(); buildModuleQuiz(inner, s);
-      }));
-      root.appendChild(r0);
+      root.innerHTML =
+        '<div class="tp-jwrap"><main class="tp-jmain">' +
+        jHead(s) +
+        '<p class="tp-jjob">You have already submitted this quiz.</p>' +
+        '<section class="tp-jcard"><div class="tp-jhead">Your quiz score</div>' +
+        '<div class="tp-scorebig">' + (st.data.qc || 0) + ' of ' + items.length + '</div></section>' +
+        '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Review my result</button>' +
+        '<button type="button" class="tp-jalt">Try the quiz again</button></div>' +
+        '</main>' + jRail(d) + '</div>';
+      var rbtns = root.querySelectorAll('.tp-jnextrow button');
+      rbtns[0].addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+      rbtns[1].addEventListener('click', function () { st.retryQuiz(); buildModuleQuiz(inner, s); });
+      watchPlateRoot(root);
       return;
     }
 
     var qi = 0, answers = {}, locked = false, multiSel = {};
 
-    function optText(item, val) {
-      if (val === undefined || val === null) return '(no answer)';
-      if (({}).toString.call(val) === '[object Array]') {
-        var parts = [];
-        for (var i = 0; i < val.length; i++) parts.push(item.options[val[i]]);
-        return parts.join('; ');
-      }
-      return item.options[val];
-    }
-
     function renderQ() {
-      root.innerHTML = '';
       var item = items[qi];
-      root.appendChild(head(s));
-      var prog = SC.div('tp-qprog');
-      var dots = '<span class="tp-dots">';
+      if (root.__fit) root.__fit = { holder: null, box: null };
+      var dots = '<span class="tp-dots" aria-hidden="true">';
       for (var i = 0; i < items.length; i++) dots += '<span class="tp-dot' + (i <= qi ? ' on' : '') + '"></span>';
       dots += '</span>';
-      prog.innerHTML = 'Question ' + (qi + 1) + ' of ' + items.length +
-        ' · pass mark ' + (d.pass || 8) + ' ' + dots;
-      root.appendChild(prog);
-      var ib = intentBar(item.type === 'multi'
-        ? 'Select every option that applies, then select Check answer.'
-        : 'Select your answer. Your first choice is the one that counts.');
-      root.appendChild(ib);
-      var qc = SC.div('tp-card', '<div class="tp-big">' + SC.esc(item.q) + '</div>');
-      if (item.gloss) qc.appendChild(gloss('In plain words', item.gloss));
-      root.appendChild(qc);
-      var opts = SC.div('tp-qopts');
+      root.innerHTML =
+        '<div class="tp-jwrap"><main class="tp-jmain">' +
+        jHead(s) +
+        '<p class="tp-jjob">' + (item.type === 'multi'
+          ? 'Select every option that applies, then select Check answer.'
+          : 'Select your answer. Your first choice is the one that counts.') + '</p>' +
+        '<div class="tp-jqbar"><span class="tp-qprog">Question ' + (qi + 1) + ' of ' + items.length +
+        ' &middot; pass mark ' + (d.pass || 8) + '</span>' + dots + '</div>' +
+        '<section class="tp-jcard">' +
+        '<p class="tp-jcheck">' + SC.esc(item.q) + '</p>' +
+        '<div class="tp-qopts"></div>' +
+        '<div class="tp-feedbox" hidden></div>' +
+        (item.gloss ? jFoot('', 'Plain words', [{ k: 'In plain words', t: item.gloss }], true) : '') +
+        '</section>' +
+        '<div class="tp-jnextrow"></div>' +
+        '</main>' + jRail(d) + '</div>';
+
+      var opts = root.querySelector('.tp-qopts');
+      var feed = root.querySelector('.tp-feedbox');
+      var row = root.querySelector('.tp-jnextrow');
       var btns = [];
       item.options.forEach(function (op, oi) {
         var b = document.createElement('button');
@@ -2203,20 +2447,19 @@
         btns.push(b);
         opts.appendChild(b);
       });
-      root.appendChild(opts);
-      /* feedback REPLACES the intent bar in the same slot once answered: a separate
-         feedback box below the options pushed the action row under the control deck
-         (measured 2026-11-25). The instruction has done its job by then. */
-      var feed = ib;
-      var row = SC.div('tp-row');
       var checkBtn = null;
       if (item.type === 'multi') {
-        checkBtn = btn('Check answer', 'sec', function () {
+        checkBtn = jBtn('Check answer', 'alt', function () {
           if (locked) return;
           var sel = [];
           for (var k in multiSel) if (Object.prototype.hasOwnProperty.call(multiSel, k)) sel.push(parseInt(k, 10));
           sel.sort(function (a, b) { return a - b; });
-          if (!sel.length) { feed.className = 'tp-fb no'; feed.style.display = 'block'; feed.textContent = 'Select at least one option first.'; return; }
+          if (!sel.length) {
+            feed.className = 'tp-fb no'; feed.hidden = false;
+            feed.textContent = 'Select at least one option first.';
+            fitPlateNow(root);
+            return;
+          }
           locked = true;
           answers[String(qi)] = sel;
           var ok = SC.score.ansEq(sel, item.answer);
@@ -2231,7 +2474,7 @@
         });
         row.appendChild(checkBtn);
       }
-      var nextBtn = btn(qi === items.length - 1 ? 'Submit quiz' : 'Next question', 'gold', function () {
+      var nextBtn = jBtn(qi === items.length - 1 ? 'Submit quiz' : 'Next question', '', function () {
         if (!locked) return;
         if (qi === items.length - 1) {
           st.submitQuiz(answers);
@@ -2243,16 +2486,18 @@
       });
       nextBtn.disabled = true;
       row.appendChild(nextBtn);
-      root.appendChild(row);
+      fitPlateNow(root);
 
       function showFeed(ok, it) {
         if (window.KW_SOUND) window.KW_SOUND.sfx(ok ? 'kw_sting_right' : 'kw_sting_wrong');
+        feed.hidden = false;
         feed.className = 'tp-fb ' + (ok ? 'ok' : 'no');
-        feed.style.display = 'block';
         feed.innerHTML = '<b>' + (ok ? 'Right. ' : 'Not quite. ') + '</b>' + SC.esc(it.why);
+        fitPlateNow(root);
       }
     }
     renderQ();
+    watchPlateRoot(root);
   }
 
   /* ---------------- Q02 — quiz result: score, plain verdict, one note per missed item ----------------
@@ -2300,35 +2545,11 @@
     var pass = d.pass || 8;
     var st = SC.state();
     var dd = st.data;
-    var root = SC.div('tp-root');
-    root.appendChild(head(s));
+    var nh = nextHint(s);
+    var root = SC.div('tp-jroot');
     inner.appendChild(root);
+    wireJ(root);
 
-    if (!dd.qd) {
-      root.appendChild(intentBar('The quiz has not been submitted yet.'));
-      var r = SC.div('tp-row');
-      r.appendChild(btn('Go to the quiz', 'gold', function () { SC.goToScreen(s.n - 1); }));
-      root.appendChild(r);
-      return;
-    }
-    root.appendChild(intentBar(d.intent || 'Read your result, then select Continue.'));
-    var score = dd.qc || 0;
-    var ok = score >= pass;
-    var sc = SC.div('tp-card',
-      '<div class="tp-lab">Your quiz score</div><div class="tp-scorebig">' + score + ' of ' + items.length + '</div>');
-    sc.appendChild(SC.div('tp-fb ' + (ok ? 'ok' : 'no'),
-      ok ? 'A pass \u2014 ' + pass + ' or more shows the habit is yours. Well done.'
-         : 'Below the pass mark of ' + pass + '. Read each note below, then try again \u2014 your three checks are safe and your first quiz score is kept.'));
-    if (st.allSubmitted()) {
-      sc.appendChild(SC.div('tp-note', 'Your unit score: ' + st.scores().latest + ' of ' +
-        (SC.CHECK_IDS.length + SC.QUIZ_TOTAL) + ' \u2014 the three checks plus this quiz, sent to your LMS.'));
-    }
-    root.appendChild(sc);
-
-    var missed = [];
-    for (var i = 0; i < items.length; i++) {
-      if (!SC.score.ansEq(dd.q[String(i)], items[i].answer)) missed.push(i);
-    }
     function optText(item, val) {
       if (val === undefined || val === null) return '(no answer)';
       if (({}).toString.call(val) === '[object Array]') {
@@ -2338,43 +2559,83 @@
       }
       return item.options[val];
     }
+
+    if (!dd.qd) {
+      root.innerHTML =
+        '<div class="tp-jwrap"><main class="tp-jmain">' +
+        jHead(s) +
+        '<p class="tp-jjob">The quiz has not been submitted yet.</p>' +
+        '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Go to the quiz</button></div>' +
+        '</main>' + jRail(d) + '</div>';
+      root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n - 1); });
+      watchPlateRoot(root);
+      return;
+    }
+    var score = dd.qc || 0;
+    var ok = score >= pass;
+    var verdict = ok
+      ? 'A pass \u2014 ' + pass + ' or more shows the habit is yours. Well done.'
+      : 'Below the pass mark of ' + pass + '. Read each note below, then try again \u2014 your three checks are safe and your first quiz score is kept.';
+    var missed = [];
+    for (var i = 0; i < items.length; i++) {
+      if (!SC.score.ansEq(dd.q[String(i)], items[i].answer)) missed.push(i);
+    }
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard"><div class="tp-jhead">Your quiz score</div>' +
+      '<div class="tp-scorebig">' + score + ' of ' + items.length + '</div>' +
+      '<div class="tp-jfb ' + (ok ? 'ok' : 'no') + '"><p>' + SC.esc(verdict) + '</p></div>' +
+      (st.allSubmitted() ? '<p class="tp-jsub">Your unit score: ' + st.scores().latest + ' of ' +
+        (SC.CHECK_IDS.length + SC.QUIZ_TOTAL) + ' \u2014 the three checks plus this quiz, sent to your LMS.</p>' : '') +
+      '</section>' +
+      '<div class="tp-jrev"></div>' +
+      (missed.length ? '<div class="tp-jnextrow tp-jrevnav"></div>' : '') +
+      '<div class="tp-jnextrow tp-jact"></div>' +
+      '</main>' + jRail(d) + '</div>';
+
+    var rev = root.querySelector('.tp-jrev');
     if (missed.length) {
       var ri = 0;
-      var rev = SC.div('tp-card');
-      root.appendChild(rev);
-      var nav = SC.div('tp-row');
-      var prev = btn('Previous note', 'sec', function () { if (ri > 0) { ri--; renderRev(); } });
-      var next = btn('Next note', 'sec', function () { if (ri < missed.length - 1) { ri++; renderRev(); } });
+      var nav = root.querySelector('.tp-jrevnav');
+      var prev = jBtn('Previous note', 'alt', function () { if (ri > 0) { ri--; renderRev(); } });
+      var next = jBtn('Next note', 'alt', function () { if (ri < missed.length - 1) { ri++; renderRev(); } });
       nav.appendChild(prev); nav.appendChild(next);
-      root.appendChild(nav);
-      function renderRev() {
-        var idx = missed[ri], it = items[idx];
-        rev.innerHTML = '<div class="tp-lab">Note ' + (ri + 1) + ' of ' + missed.length +
-          ' \u00b7 Question ' + (idx + 1) + '</div>' +
-          '<div class="tp-revq">' + SC.esc(it.q) + '</div>' +
-          '<div class="tp-reva"><b>Your answer:</b> ' + SC.esc(optText(it, dd.q[String(idx)])) + '</div>' +
-          '<div class="tp-reva"><b>The correct answer:</b> ' + SC.esc(optText(it, it.answer)) + '</div>';
-        rev.appendChild(gloss('Why', it.why));
-        prev.disabled = ri === 0;
-        next.disabled = ri === missed.length - 1;
-      }
       renderRev();
     } else {
-      root.appendChild(SC.div('tp-fb ok', 'All ten correct \u2014 the habit is yours.'));
+      rev.className = 'tp-jrev tp-jokwrap';
+      rev.innerHTML = '<div class="tp-jfb ok"><p>All ten correct \u2014 the habit is yours.</p></div>';
     }
-    var row = SC.div('tp-row');
+    function renderRev() {
+      var idx = missed[ri], it = items[idx];
+      rev.className = 'tp-jcard tp-card tp-jrev';
+      rev.innerHTML = '<div class="tp-jhead tp-lab">Note ' + (ri + 1) + ' of ' + missed.length +
+        ' \u00b7 Question ' + (idx + 1) + '</div>' +
+        '<p class="tp-revq">' + SC.esc(it.q) + '</p>' +
+        '<div class="tp-reva"><b>Your answer:</b> ' + SC.esc(optText(it, dd.q[String(idx)])) + '</div>' +
+        '<div class="tp-reva"><b>The correct answer:</b> ' + SC.esc(optText(it, it.answer)) + '</div>' +
+        jFoot('', 'Why this answer', [{ k: 'Why', t: it.why }], true);
+      prev.disabled = ri === 0;
+      next.disabled = ri === missed.length - 1;
+      fitPlateNow(root);
+    }
+
+    var act = root.querySelector('.tp-jact');
     if (!ok) {
-      row.appendChild(btn('Try the quiz again', 'sec', function () {
+      act.appendChild(jBtn('Try the quiz again', 'alt', function () {
         st.retryQuiz(); SC.goToScreen(s.n - 1);
       }));
     } else {
       /* a pass offers the certificate; a fail offers retry and never a certificate */
-      row.appendChild(btn('Print my certificate', 'cert', function () {
+      act.appendChild(jBtn('Print my certificate', 'alt', function () {
         openCertificate(score, items.length, pass);
       }));
     }
-    row.appendChild(btn('Continue', 'gold', function () { SC.goToScreen(s.n + 1); }));
-    root.appendChild(row);
+    act.appendChild(jBtn('Continue', '', function () { SC.goToScreen(s.n + 1); }));
+    if (nh) act.appendChild(SC.div('tp-jnexthint', SC.esc(nh)));
+    fitPlateNow(root);
+    watchPlateRoot(root);
   }
 
   /* ---------------- D3/D4 mount: photographic column (desktop) or top band (mobile) ----
@@ -2436,32 +2697,10 @@
   }
 
   function mountVisuals(inner, s) {
-    var d = s.data || {};
-    var kind = d.kind || '';
-    if (!d.plateImg && !d.artefact) return;
-    if (kind === 'title' || kind === 'film' || kind === 'case-story') return;
-    /* model and judge (pass 14) paint their own record / postcard rail — never wrapped */
-    if (kind === 'model' || kind === 'judge') return;
-    var root = inner.querySelector('.tp-root');
-    if (!root) return;
-    var wrap = SC.div('tp-platewrap');
-    var col = SC.div('tp-platecol');
-    var band;
-    if (d.artefact) {
-      col.appendChild(plateFrame(d.artefact.img, d.artefact.what, 'tp-plateframe tp-artframe'));
-      col.appendChild(artefactPanel(d.artefact, 'tp-artrec'));
-      band = plateFrame(d.artefact.img, d.artefact.what, 'tp-plateband tp-artframe');
-      root.insertBefore(artefactPanel(d.artefact, 'tp-artrec tp-artrec-m'), root.firstChild);
-    } else {
-      col.appendChild(plateFrame(d.plateImg, d.plateCap, 'tp-plateframe'));
-      band = plateFrame(d.plateImg, d.plateCap, 'tp-plateband');
-    }
-    root.insertBefore(band, root.firstChild);
-    inner.removeChild(root);
-    wrap.appendChild(col);
-    wrap.appendChild(root);
-    inner.appendChild(wrap);
-    watchPlateRoot(root);
+    /* Pass 15: every remaining screen paints its own postcard rail (jRail) inside its
+       own root and watches that root (watchPlateRoot), so the shared plate column has
+       nothing left to mount. plateFrame / artefactPanel stay defined above. */
+    return;
   }
 
   function build(inner, s) {
