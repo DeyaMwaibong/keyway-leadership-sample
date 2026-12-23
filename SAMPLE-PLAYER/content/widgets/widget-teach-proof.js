@@ -547,13 +547,17 @@
     '.tp-jroot{width:100%;height:100%;display:flex;flex-direction:column;background:#F3F6FA;color:#17222E;font-family:Verdana,Geneva,sans-serif;overflow:auto;min-width:0;position:relative;text-align:left}',
     '.tp-jroot *,.tp-jroot *::before,.tp-jroot *::after{box-sizing:border-box}',
     '.tp-jroot [hidden]{display:none!important}',
-    '.tp-jwrap{width:100%;max-width:1228px;margin:0 auto;display:flex;gap:24px;padding:14px 0 12px}',
+    /* pass 16 — the photo page (owner: "images seem small ... not clear"): the rail is
+       now a true photograph column. Desktop ~ 38% of the spread; phone full width ABOVE
+       the text (order:-1) so the picture is seen first, never hidden under the deck. */
+    '.tp-jwrap{width:100%;max-width:1228px;margin:0 auto;display:flex;gap:26px;padding:14px 0 12px;align-items:flex-start}',
     '.tp-jmain{flex:1;min-width:0;display:flex;flex-direction:column}',
-    '.tp-jrail{flex:0 0 260px;min-width:0}',
-    '.tp-jpostcard{margin:2px 2px 0 0;background:#fff;padding:6px 6px 0;border-radius:4px;box-shadow:0 6px 18px rgba(14,42,71,.22),0 1px 2px rgba(14,42,71,.18);transform:rotate(-1.6deg)}',
-    '.tp-jpostcard img{display:block;width:100%;height:auto;border-radius:1px}',
-    '.tp-jpostcap{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;line-height:1.35;color:#4E5B6A;text-align:center;padding:7px 4px 9px}',
-    '.tp-jpostart{max-width:248px}',
+    '.tp-jrail{flex:0 0 400px;min-width:0}',
+    '.tp-jpostcard{margin:0;background:#fff;padding:7px 7px 0;border-radius:5px;box-shadow:0 10px 26px rgba(14,42,71,.22),0 2px 5px rgba(14,42,71,.14)}',
+    '.tp-jpostcard img{display:block;width:100%;height:auto;border-radius:2px}',
+    '.tp-jpostcap{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15.5px;line-height:1.4;color:#44515F;text-align:left;padding:9px 3px 11px}',
+    '.tp-jpostart{max-width:none}',
+    '.tp-jpostart img{width:auto;height:auto;max-width:100%;max-height:430px;margin:0 auto}',
     '.tp-jphase{font-size:12px;letter-spacing:1.9px;text-transform:uppercase;color:#5A6472;font-weight:bold}',
     '.tp-jh1{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1.1;color:#0E2A47;margin:6px 0 0;font-weight:bold}',
     '.tp-jjob{font-size:16.5px;line-height:1.5;color:#3B4857;margin:12px 0 0;padding-left:14px;border-left:3.5px solid #F2B33D}',
@@ -603,6 +607,8 @@
     '.tp-jchoice.sel .tp-jchcap{color:#D5E1EE}',
     '.tp-jchoice[disabled]{cursor:default}',
     '.tp-jchoice[disabled]:not(.sel){opacity:.45}',
+    '.tp-jchoice.ro{cursor:default}',
+    '.tp-jchoice.ro:hover{border-color:#C3D2E2}',
     '.tp-jfb{margin-top:7px;padding:8px 15px 9px;border-radius:0 7px 7px 0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.42}',
     '.tp-jfb.ok{background:#EDF6EE;border-left:4.5px solid #2F7D3B;color:#1D3A25}',
     '.tp-jfb.no{background:#FBF0EC;border-left:4.5px solid #B8432F;color:#47231A}',
@@ -616,7 +622,8 @@
     '.tp-jexhlist li:last-child{margin-bottom:0}',
     '.tp-jexhlist li:before{content:"";position:absolute;left:1px;top:.6em;width:4.5px;height:4.5px;border-radius:50%;background:#B8432F}',
     '.wg-m .tp-jroot{height:auto;overflow:visible;padding:10px 12px 130px}',
-    '.wg-m .tp-jwrap{display:block;max-width:none;padding:0}',
+    '.wg-m .tp-jwrap{display:flex;flex-direction:column;gap:0;max-width:none;padding:0}',
+    '.wg-m .tp-jrail{order:-1;width:100%;flex:none;margin:0 0 11px}',
     '.wg-m .tp-jphase{font-size:9px;letter-spacing:1.4px}',
     '.wg-m .tp-jh1{font-size:25px;margin-top:4px}',
     '.wg-m .tp-jjob{font-size:11.5px;margin-top:7px;padding-left:9px;line-height:1.5}',
@@ -655,8 +662,10 @@
     '.wg-m .tp-jnexthint{font-size:10px}',
     '.wg-m .tp-jcontinue{padding:10px 22px;font-size:12px}',
     '.wg-m .tp-jcontinue.sec{padding:8px 20px}',
-    '.wg-m .tp-jpostcard{margin:14px auto 0;width:264px;box-shadow:0 5px 14px rgba(14,42,71,.2),0 1px 2px rgba(14,42,71,.15);transform:rotate(-1.4deg)}',
-    '.wg-m .tp-jpostart{max-width:210px}',
+    '.wg-m .tp-jpostcard{margin:0;width:100%;padding:5px 5px 0;border-radius:4px;box-shadow:0 6px 16px rgba(14,42,71,.2),0 1px 2px rgba(14,42,71,.15)}',
+    '.wg-m .tp-jpostart{max-width:100%}',
+    '.wg-m .tp-jpostart img{max-height:420px}',
+    '.wg-m .tp-jpostcap{font-size:12.5px;text-align:left;padding:6px 3px 7px}',
     '.wg-m .tp-jexhibit{margin:9px 4px 0}',
     '.wg-m .tp-jexhlist li{font-size:11px}',
     '.wg-m .tp-jroot.j-sub .tp-jfoot{justify-content:flex-start}',
@@ -665,6 +674,7 @@
     '.wg-m .tp-jroot.j-sub .tp-jfb{margin-top:6px}',
     /* ---- pass 15 (owner rollout): the editorial template on the remaining 41 screens ---- */
     '.tp-jsub{margin:7px 0 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17.5px;line-height:1.42;color:#44515F}',
+    '.tp-jhand{margin:11px 0 0;font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:17.5px;line-height:1.4;color:#0E2A47}',
     '.tp-jduo{display:flex;gap:16px;margin-top:14px;align-items:stretch}',
     '.tp-jduo>.tp-jcard,.tp-jduo>.tp-jrecord{flex:1 1 0;min-width:0;margin-top:0}',
     '.tp-jrowhead{display:block;font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold;color:#0E2A47;letter-spacing:.2px;margin-bottom:2px}',
@@ -752,6 +762,7 @@
     '.wg-m .tp-jalt{font-size:12px;padding:9px 18px}',
     '.wg-m .tp-jnextrow{flex-wrap:wrap}',
     '.wg-m .tp-jsub{font-size:12.5px;margin-top:5px}',
+    '.wg-m .tp-jhand{font-size:12.5px;margin-top:6px}',
     '.wg-m .tp-jrowhead{font-size:10px}',
     '.wg-m .tp-jpromhap{font-size:13px}',
     '.wg-m .tp-jpromhap em{font-size:8px}',
@@ -2263,6 +2274,113 @@
     watchPlateRoot(root);
   }
 
+  /* ---------------- pass 16 lead-in — I01 about / U01 uses / C01 criteria ----------------
+     The teacher's order: Introduction -> Why -> Uses -> Application -> Criteria -> Outcomes
+     -> main body. Each kind is one editorial card on the photo page (rail = plate photo).
+     C01 teaches Criterion 1, Criterion 2 and the two marks BEFORE O01 names them. */
+
+  function buildAbout(inner, s) {
+    var d = s.data || {};
+    var nh = nextHint(s);
+    var notes = [];
+    if (d.glAbout) notes.push({ k: 'The topic in plain words', t: d.glAbout });
+    var rows = '';
+    (d.rows || []).forEach(function (r, i) {
+      rows += '<div class="tp-jrow"><span class="tp-jnum">' + (i + 1) + '</span>' +
+        '<span class="tp-jlab">' + SC.esc(r.k || '') + '</span>' +
+        '<span class="tp-jtxt">' + SC.esc(r.text || '') + '</span></div>';
+    });
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(d.head || '') + '</div>' +
+      rows +
+      jFoot(d.rule || '', 'Plain words', notes) +
+      '</section>' +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
+  }
+
+  function buildUses(inner, s) {
+    var d = s.data || {};
+    var nh = nextHint(s);
+    var notes = [];
+    if (d.glUses) notes.push({ k: 'In plain words', t: d.glUses });
+    var rows = '';
+    (d.rows || []).forEach(function (r, i) {
+      rows += '<div class="tp-jrow"><span class="tp-jnum">' + (i + 1) + '</span>' +
+        '<span class="tp-jlab">' + SC.esc(r.k || '') + '</span>' +
+        '<span class="tp-jtxt">' + SC.esc(r.text || '') + '</span></div>';
+    });
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(d.head || '') + '</div>' +
+      rows +
+      jFoot(d.rule || '', 'Plain words', notes) +
+      '</section>' +
+      (d.coach ? jCoach(d.coach) : '') +
+      (d.handover ? '<p class="tp-jhand">' + SC.esc(d.handover) + '</p>' : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
+  }
+
+  function buildCriteria(inner, s) {
+    var d = s.data || {};
+    var nh = nextHint(s);
+    var notes = [];
+    if (d.glC1) notes.push({ k: 'Criterion 1 in plain words', t: d.glC1 });
+    if (d.glC2) notes.push({ k: 'Criterion 2 in plain words', t: d.glC2 });
+    if (d.glMean) notes.push({ k: 'Met and Not met in plain words', t: d.glMean });
+    var rows = '';
+    (d.rows || []).forEach(function (r, i) {
+      rows += '<div class="tp-jrow"><span class="tp-jnum">' + (i + 1) + '</span>' +
+        '<span class="tp-jlab">' + SC.esc(r.k || '') + '</span>' +
+        '<span class="tp-jtxt"><span class="tp-jrowhead">' + SC.esc(r.head || '') + '</span>' +
+        SC.esc(r.text || '') + '</span></div>';
+    });
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(d.head || '') + '</div>' +
+      rows +
+      '</section>' +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(d.marksHead || '') + '</div>' +
+      '<div class="tp-jchoices">' +
+      '<div class="tp-jchoice ro"><span class="tp-jchword">Met</span><span class="tp-jchcap">' + SC.esc(MEAN['Met']) + '</span></div>' +
+      '<div class="tp-jchoice ro"><span class="tp-jchword">Not met</span><span class="tp-jchcap">' + SC.esc(MEAN['Not met']) + '</span></div>' +
+      '</div>' +
+      jFoot(d.why || '', 'Plain words', notes) +
+      '</section>' +
+      (d.uses ? '<p class="tp-jsub">' + SC.esc(d.uses) + '</p>' : '') +
+      (d.coach ? jCoach(d.coach) : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
+  }
+
   /* ---------------- film — the mentor FILLS the whole visible stage (owner 2026-12-15) ----
      Click-to-play only, native controls (real fullscreen), poster, captions track.
      Title/tag ride as a thin overlay chip on a scrim; the intent line is a fading
@@ -2714,6 +2832,9 @@
     else if (kind === 'title') buildTitle(inner, s);
     else if (kind === 'outcomes') buildOutcomes(inner, s);
     else if (kind === 'why') buildWhy(inner, s);
+    else if (kind === 'about') buildAbout(inner, s);
+    else if (kind === 'uses') buildUses(inner, s);
+    else if (kind === 'criteria') buildCriteria(inner, s);
     else if (kind === 'film') buildFilm(inner, s);
     else if (kind === 'modulequiz') buildModuleQuiz(inner, s);
     else if (kind === 'quizresult') buildQuizResult(inner, s);
