@@ -2340,6 +2340,38 @@
     watchPlateRoot(root);
   }
 
+  function buildIconic(inner, s) {
+    var d = s.data || {};
+    var nh = nextHint(s);
+    var notes = [];
+    if (d.glIconic) notes.push({ k: 'In plain words', t: d.glIconic });
+    var rows = '';
+    (d.rows || []).forEach(function (r, i) {
+      rows += '<div class="tp-jrow"><span class="tp-jnum">' + (i + 1) + '</span>' +
+        '<span class="tp-jlab">' + SC.esc(r.k || '') + '</span>' +
+        '<span class="tp-jtxt">' + SC.esc(r.text || '') + '</span></div>';
+    });
+    var root = SC.div('tp-jroot');
+    root.innerHTML =
+      '<div class="tp-jwrap"><main class="tp-jmain">' +
+      jHead(s) +
+      (d.intent ? '<p class="tp-jjob">' + SC.esc(d.intent) + '</p>' : '') +
+      '<section class="tp-jcard"><div class="tp-jhead">' + SC.esc(d.head || '') + '</div>' +
+      rows +
+      jFoot(d.rule || '', 'Plain words', notes) +
+      '</section>' +
+      (d.coach ? jCoach(d.coach) : '') +
+      (d.handover ? '<p class="tp-jhand">' + SC.esc(d.handover) + '</p>' : '') +
+      '<div class="tp-jnextrow"><button type="button" class="tp-jcontinue">Continue</button>' +
+      (nh ? '<span class="tp-jnexthint">' + SC.esc(nh) + '</span>' : '') + '</div>' +
+      '</main>' + jRail(d) + '</div>';
+    inner.appendChild(root);
+    wireJ(root);
+    wireCoachImg(root);
+    root.querySelector('.tp-jcontinue').addEventListener('click', function () { SC.goToScreen(s.n + 1); });
+    watchPlateRoot(root);
+  }
+
   function buildCriteria(inner, s) {
     var d = s.data || {};
     var nh = nextHint(s);
@@ -2835,6 +2867,7 @@
     else if (kind === 'about') buildAbout(inner, s);
     else if (kind === 'uses') buildUses(inner, s);
     else if (kind === 'criteria') buildCriteria(inner, s);
+    else if (kind === 'iconic') buildIconic(inner, s);
     else if (kind === 'film') buildFilm(inner, s);
     else if (kind === 'modulequiz') buildModuleQuiz(inner, s);
     else if (kind === 'quizresult') buildQuizResult(inner, s);
