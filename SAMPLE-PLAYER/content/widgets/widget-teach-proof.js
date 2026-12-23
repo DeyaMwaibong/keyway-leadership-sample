@@ -2054,7 +2054,8 @@
 
   /* ---------------- Q02 — quiz result: score, plain verdict, one note per missed item ----------------
      D7: a PASS offers a printable A4 certificate (name, date, score/10, stated pass
-     mark, client + producer branding, navy/gold). A fail offers the retry path and
+     mark, Keyway branding only — owner 2026-12-23: Keyway owns the training,
+     Sagacia only built it — navy/gold). A fail offers the retry path and
      NEVER a certificate. The sheet writes nothing to any LMS. */
   function openCertificate(score, total, pass) {
     if (window.KW_SOUND) window.KW_SOUND.sfx('kw_chord_close');
@@ -2067,7 +2068,7 @@
       ('0' + today.getDate()).slice(-2);
     veil.innerHTML =
       '<div class="kw-cert-a4" role="dialog" aria-label="Your certificate">' +
-      '<div class="kw-cert-brand">Keyway Training Consult Ltd <b>&middot;</b> Sagacia Catalyst Consulting</div>' +
+      '<div class="kw-cert-brand">Keyway Training Consult Ltd</div>' +
       '<div class="kw-cert-rule"></div>' +
       '<div class="kw-cert-title">Certificate of Completion</div>' +
       '<div class="kw-cert-sub">LD01-U02 Building trust through consistency and communication. ' +
