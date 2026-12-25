@@ -1064,6 +1064,10 @@ window.KW_SOUND=(function(){
 })();
 var audioEl=null;
 var audioPlaying=false;
+var narrPending=false;
+var narrStopped=false;
+var narrMuted=false;
+var narrKickTimer=null;
 var widgetScript=null;
 var widgetTimeout=null;
 var widgetPollInterval=null;
@@ -1165,11 +1169,10 @@ function goTo(idx){
   visited.add(SCREENS[cur].id);
   renderScreen();
   updateProgress();
-  // Narration audio NEVER auto-plays; text-only use is supported throughout.
-  // Narration (btnPlay) loads audio on explicit demand only.
+  // Narration starts automatically on entry (renderScreen -> autoNarrate); the
+  // Narration button stops it, or replays it after a stop. Text-only use stays supported.
   window.SAGACIA_STATE.save();
   checkUnitComplete();
-  if(cur===0&&window.KW_SOUND&&window.KW_SOUND.isOn()){window.KW_SOUND.startBed("kw_bed_title");}
 }
 btnPrev.addEventListener("click",function(){goTo(cur-1)});
 btnNext.addEventListener("click",function(){goTo(cur+1)});
@@ -1181,29 +1184,80 @@ function getAudioPath(s){
 function stopAudio(){
   if(audioEl){audioEl.pause();audioEl.src="";audioEl=null;}
   audioPlaying=false;
+  narrPending=false;narrStopped=false;narrMuted=false;
+  if(narrKickTimer){clearTimeout(narrKickTimer);narrKickTimer=null;}
   updatePlayIcon();
 }
+function startNarration(explicit){
+  var s=SCREENS[cur];
+  if(!s.narration)return;
+  if(!window.SAGACIA_MEDIA_AVAILABLE.audio)return;
+  if(!audioEl){
+    var el=new Audio(getAudioPath(s));
+    el.addEventListener("ended",function(){
+      if(el!==audioEl)return;
+      audioPlaying=false;updatePlayIcon();
+      if(cur===0&&window.KW_SOUND&&window.KW_SOUND.isOn())window.KW_SOUND.startBed("kw_bed_title");
+    });
+    el.addEventListener("error",function(){
+      if(el!==audioEl)return;
+      audioPlaying=false;audioEl=null;updatePlayIcon();
+      if(explicit)openNarrSheet();
+    });
+    audioEl=el;
+  }
+  var el2=audioEl;
+  narrPending=false;
+  var p=el2.play();
+  if(p&&p.then){
+    p.then(function(){
+      if(el2!==audioEl)return;
+      audioPlaying=true;narrPending=false;updatePlayIcon();
+      if(cur===0&&window.KW_SOUND)window.KW_SOUND.stopBed();
+    },function(){
+      if(el2!==audioEl)return;
+      audioPlaying=false;
+      if(!explicit)narrPending=true;
+      updatePlayIcon();
+    });
+  }else{
+    audioPlaying=true;updatePlayIcon();
+    if(cur===0&&window.KW_SOUND)window.KW_SOUND.stopBed();
+  }
+}
+function autoNarrate(){
+  narrStopped=false;narrPending=false;
+  var s=SCREENS[cur];
+  if(!s.narration)return;
+  if(!window.SAGACIA_MEDIA_AVAILABLE.audio)return;
+  if(window.KW_SOUND&&!window.KW_SOUND.isOn())return;
+  startNarration(false);
+}
+function narrKick(){
+  if(!narrPending)return;
+  if(narrKickTimer)clearTimeout(narrKickTimer);
+  var at=cur;
+  narrKickTimer=setTimeout(function(){
+    narrKickTimer=null;
+    if(narrPending&&cur===at&&!narrStopped&&!audioPlaying&&!(window.KW_SOUND&&!window.KW_SOUND.isOn()))startNarration(false);
+  },250);
+}
+document.addEventListener("pointerdown",narrKick,true);
+document.addEventListener("keydown",narrKick,true);
+document.addEventListener("touchstart",narrKick,true);
 function toggleAudio(){
   var s=SCREENS[cur];
   if(!s.narration)return;
   if(audioPlaying&&audioEl){
-    audioEl.pause();audioPlaying=false;updatePlayIcon();return;
+    audioEl.pause();audioPlaying=false;narrStopped=true;narrPending=false;updatePlayIcon();return;
   }
   if(!window.SAGACIA_MEDIA_AVAILABLE.audio){
     // Stage A: narration audio not yet bundled — transcript carries the same words.
     openNarrSheet();
     return;
   }
-  if(!audioEl){
-    audioEl=new Audio(getAudioPath(s));
-    audioEl.addEventListener("ended",function(){audioPlaying=false;updatePlayIcon();});
-    audioEl.addEventListener("error",function(){
-      audioPlaying=false;audioEl=null;updatePlayIcon();openNarrSheet();
-    });
-  }
-  audioEl.play().catch(function(){});
-  audioPlaying=true;
-  updatePlayIcon();
+  narrStopped=false;narrMuted=false;
+  startNarration(true);
 }
 function updatePlayIcon(){
   var lbl=document.getElementById("playLabel");
@@ -1216,7 +1270,7 @@ function updatePlayIcon(){
   }
 }
 btnPlay.addEventListener("click",toggleAudio);
-/* KW SOUND wiring - gesture-only: the title bed starts on the first pointerdown */
+/* KW SOUND wiring - gesture-only: the title bed starts on the first pointerdown when no narration is starting */
 var btnSound=document.getElementById("btnSound");
 var soundLabel=document.getElementById("soundLabel");
 function updateSoundUi(){
@@ -1232,12 +1286,18 @@ if(btnSound){
     if(!window.KW_SOUND)return;
     window.KW_SOUND.setOn(!window.KW_SOUND.isOn());
     updateSoundUi();
-    if(window.KW_SOUND.isOn()&&cur===0){window.KW_SOUND.startBed("kw_bed_title");}
+    if(!window.KW_SOUND.isOn()){
+      if(audioPlaying&&audioEl){audioEl.pause();audioPlaying=false;narrMuted=true;narrPending=false;updatePlayIcon();}
+    }else{
+      if(audioEl&&narrMuted){narrMuted=false;startNarration(false);}
+      else if(!audioEl&&!narrStopped&&SCREENS[cur].narration){startNarration(false);}
+      else if(cur===0&&!audioPlaying&&!narrPending){window.KW_SOUND.startBed("kw_bed_title");}
+    }
   });
   updateSoundUi();
 }
 document.addEventListener("pointerdown",function(){
-  if(window.KW_SOUND&&window.KW_SOUND.isOn()&&cur===0){window.KW_SOUND.startBed("kw_bed_title");}
+  if(window.KW_SOUND&&window.KW_SOUND.isOn()&&cur===0&&!narrPending&&!audioPlaying){window.KW_SOUND.startBed("kw_bed_title");}
 },true);
 
 /* ── Transcript sheet ── */
@@ -1292,6 +1352,7 @@ function renderScreen(){
 
   window.SAGACIA_XAPI.send({actor:{},verb:{id:"http://adlnet.gov/expapi/verbs/experienced"},
     object:{id:"urn:sagacia:ld01u02:"+s.id,definition:{name:{"en-US":s.title}}}});
+  autoNarrate();
 }
 
 /* ── WIDGET ── */
